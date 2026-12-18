@@ -1,10 +1,30 @@
 {
   "eyebrow": "Experience",
   "title": "Work Experience",
-  "subtitle": "My impact over the years.",
+  "subtitle": "Where the work has happened.",
   "entries": [
     {
-      "date": "2024 – Present",
+      "date": "2026 – Present",
+      "role": "National Service, Works Department",
+      "org": "Kumasi Metropolitan Assembly"
+    },
+    {
+      "date": "2026",
+      "role": "GIS Intern (Mentorship Program)",
+      "org": "GeoKloud Consulting"
+    },
+    {
+      "date": "2026 – Present",
+      "role": "Creator",
+      "org": "Build With Gyasi (YouTube)"
+    },
+    {
+      "date": "2020 – Present",
+      "role": "Founder & Creative Director",
+      "org": "Eon Designs"
+    },
+    {
+      "date": "2024 – 2026",
       "role": "Public Relations Officer",
       "org": "Australasian Institute of Mining and Metallurgy (AusIMM) Tarkwa Student Chapter"
     },
@@ -12,11 +32,6 @@
       "date": "Summer 2024",
       "role": "Geotechnical Intern",
       "org": "CSIR Building & Road Research Institute"
-    },
-    {
-      "date": "2023 – Present",
-      "role": "Founder & Creative Director",
-      "org": "Eon Designs"
     },
     {
       "date": "Summer 2023",

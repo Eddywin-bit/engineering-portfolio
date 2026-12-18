@@ -169,5 +169,68 @@ export const vaultItems = [
         "title": "Typography Study",
         "src": "Assets/Alumini-Spotlight.webp",
         "full": "Assets/Alumini-Spotlight.webp"
+    },
+    {
+        "id": 13,
+        "category": "Social Media",
+        "title": "Birthday Design",
+        "src": "/designs/images/1344409.webp",
+        "full": "/designs/images/1344409.webp"
+    },
+    {
+        "id": 14,
+        "category": "Food",
+        "title": "Silver & Gold Store",
+        "src": "/designs/images/silver-gold-store.webp",
+        "full": "/designs/images/silver-gold-store.webp"
+    },
+    {
+        "id": 15,
+        "category": "Academic",
+        "title": "General Meeting Design",
+        "src": "/designs/images/fmcesa-general-meeting.webp",
+        "full": "/designs/images/fmcesa-general-meeting.webp"
+    },
+    {
+        "id": 16,
+        "category": "Academic",
+        "title": "Back to School",
+        "src": "/designs/images/noah.webp",
+        "full": "/designs/images/noah.webp"
+    },
+    {
+        "id": 17,
+        "category": "Academic",
+        "title": "Leadership Campaign",
+        "src": "/designs/images/kojo_eleesa-1.5x.webp",
+        "full": "/designs/images/kojo_eleesa-1.5x.webp"
+    },
+    {
+        "id": 18,
+        "category": "Academic",
+        "title": "Seminar 1",
+        "src": "/designs/images/biney-3x.webp",
+        "full": "/designs/images/biney-3x.webp"
+    },
+    {
+        "id": 19,
+        "category": "Academic",
+        "title": "Eid-Ul-Adha",
+        "src": "/designs/images/ausimm-eid-2x.webp",
+        "full": "/designs/images/ausimm-eid-2x.webp"
+    },
+    {
+        "id": 20,
+        "category": "Food",
+        "title": "Sip & Paint",
+        "src": "/designs/images/sip-paint-gess-2x.webp",
+        "full": "/designs/images/sip-paint-gess-2x.webp"
+    },
+    {
+        "id": 21,
+        "category": "Social Media",
+        "title": "Vintage Cars",
+        "src": "/designs/images/vintage-cars.webp",
+        "full": "/designs/images/vintage-cars.webp"
     }
 ];

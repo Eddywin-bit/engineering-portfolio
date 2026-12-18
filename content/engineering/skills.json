@@ -1,35 +1,37 @@
 {
   "eyebrow": "Toolkit",
   "title": "Skills & Certifications.",
-  "subtitle": "The tools, methods, and credentials I lean on across engineering, data, and creative work.",
+  "subtitle": "The tools, methods and credentials I lean on across data, geoscience and design.",
   "blocks": [
     {
-      "heading": "Engineering",
-      "note": "Field, mapping, and geotechnical practice.",
-      "theme": "emerald",
-      "icon": "layers",
-      "badges": [
-        "Geological Mapping",
-        "GIS",
-        "QGIS",
-        "AutoCAD",
-        "Geotechnical Investigation",
-        "Geological Analysis"
-      ]
-    },
-    {
-      "heading": "Data & AI",
-      "note": "Turning raw site data into decisions.",
+      "heading": "Data & Analysis",
+      "note": "From raw data to a clear finding.",
       "theme": "dark",
       "icon": "code",
       "badges": [
-        "Python",
-        "SQL",
         "Excel",
+        "Power Query",
         "Power BI",
-        "Data Analytics",
-        "AI Automation",
-        "Spatial Modeling"
+        "Pivot Tables",
+        "Data Cleaning",
+        "Data Visualisation",
+        "SQL · learning",
+        "Python · learning"
+      ]
+    },
+    {
+      "heading": "GIS & Geoscience",
+      "note": "Spatial data and field practice.",
+      "theme": "emerald",
+      "icon": "layers",
+      "badges": [
+        "GIS",
+        "QGIS",
+        "ArcGIS StoryMaps",
+        "Remote Sensing",
+        "Geological Mapping",
+        "Geotechnical Investigation",
+        "AutoCAD"
       ]
     },
     {
@@ -51,7 +53,9 @@
       "icon": "check-circle",
       "badges": [
         "Google Data Analytics Certificate",
+        "GeoKloud GIS Internship & Mentorship",
         "AusIMM Member",
+        "WAIMM Member",
         "AI for Creatives · Google Accra"
       ]
     }

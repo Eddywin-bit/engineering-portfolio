@@ -1523,3 +1523,19 @@ Outside the repo, and only the owner can do these:
 - 2026-05-19: Built designs/ v2 but looked too similar to old site because brief said "preserve existing brand identity." New build (eon/) starts completely fresh with no reference to old site structure.
 - 2026-07-30: Fixed `Failed to load config.yml (404)`. Cause was relative path resolution, not a missing or blocked file. Vercel serves the panel at `/admin` without a trailing slash, so Decap's default relative `config.yml` resolved to `/config.yml` at the site root. Fixed with an absolute `cms-config-url` link. Also pinned all absolute CMS URLs to the canonical `www` host, since the apex 307-redirects and an OAuth popup should not travel through a redirect.
 - 2026-07-30: Added Decap CMS covering both live sites. Chose build-time injection over client-side hydration so edited content stays in the static HTML for SEO and link previews. This required marking regions in `index.html` and `designs/index.html` and switching the root Vercel project from pure-static to `node build.js`. Verified the rendered output is byte-identical to the pre-CMS pages. Superseded the old "never modify root / never touch /designs/" rules, which are incompatible with a CMS that edits both sites.
+
+- 2026-12-18: **Repositioned the root site from geological engineer to
+  geo-data analyst**, content only, no layout or CSS changes. The owner is
+  moving into data analytics and GIS roles and said an engineering portfolio
+  is not something engineering hiring uses, so geology is now the context for
+  the data work rather than the product. Hero labels, meta, About (title,
+  stats, copy), Skills (Data & Analysis first; SQL and Python marked
+  "learning" because he treats them as skills in progress), Experience (KMA
+  national service, GeoKloud GIS program, Build With Gyasi, Eon Designs since
+  2020, AusIMM PRO ended 2026) and Projects. **GeoField was taken off the
+  projects grid at his request**, since it is an AI-built prototype nobody uses;
+  its case study page still generates and is reachable by URL. Both remaining
+  cards are narrow, because one wide card beside a lone narrow one left a gap.
+  The Eon strip label "Visit edwingyasi.me" was wrong for a /designs/ link and
+  is now "Visit the studio". Data projects (critical minerals, Rivers of Life
+  StoryMap) are to be added as cards once they have a link and a cover image.

@@ -1,30 +1,30 @@
 {
   "eyebrow": "Projects",
-  "title": "Selected engineering work.",
-  "subtitle": "Real projects, and how each one was solved.",
+  "title": "Selected work.",
+  "subtitle": "Real data, real problems, and how each one was worked through.",
   "items": [
     {
-      "image_alt": "GeoField Android app: Locate screen and offline Ghana geological map",
-      "href": "case-studies/geofield",
+      "image_alt": "Geotechnical borehole drilling on site",
+      "href": "case-studies/geotechnical",
       "link_label": "Case Study",
-      "wide": true,
-      "title": "GeoField — Offline Field Geology Companion",
-      "image": "images/geofield/hero.png",
+      "wide": false,
+      "title": "Geotechnical Site Characterization from Field & Lab Data",
+      "image": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&q=80&auto=format&fit=crop",
       "tools": [
-        "React + TypeScript",
-        "Capacitor",
-        "MapLibre GL",
-        "GeoJSON"
+        "SPT Analysis",
+        "Lab Soil Testing",
+        "Soil Profiling",
+        "Foundation Design"
       ],
-      "description": "An offline-first Android app that identifies the geological unit under your feet from GPS alone, covering all 17 mapped units of Ghana, with a 92 MB offline basemap and structured field logging for photos, voice and notes.",
-      "category": "Mobile & Geospatial Software"
+      "description": "Standard Penetration Test results and laboratory soil data from a three-month internship at CSIR-BRRI, worked through into a geotechnical report and foundation recommendations for a proposed building.",
+      "category": "Geotechnical Data · CSIR-BRRI"
     },
     {
       "image_alt": "AusIMM Tarkwa Student Chapter Certificate Studio, with the chapter's appreciation and participation certificates",
       "href": "case-studies/certibatch",
       "link_label": "Case Study",
       "wide": false,
-      "title": "AusIMM Certificate Studio — Bulk Certificate Generation",
+      "title": "AusIMM Certificate Studio, Bulk Certificate Generation",
       "image": "images/certibatch/card.webp",
       "tools": [
         "Python + FastAPI",
@@ -32,31 +32,16 @@
         "React + TypeScript",
         "Docker"
       ],
-      "description": "Built during my tenure as PRO of the Australasian Institute of Mining and Metallurgy (AusIMM) Tarkwa Student Chapter, which needed 500+ certificates for its 11th Annual Conference. A spreadsheet and a design go in; every attendee's certificate comes out, print-ready and named after them, in under two minutes. Carries the chapter's own branding and certificate designs, and is handed to each incoming PRO with no scripting required.",
-      "category": "Web Applications & Automation"
-    },
-    {
-      "image_alt": "Geotechnical borehole drilling on site",
-      "href": "case-studies/geotechnical",
-      "link_label": "Case Study",
-      "wide": false,
-      "title": "Geotechnical Site Characterization from Borehole Data",
-      "image": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&q=80&auto=format&fit=crop",
-      "tools": [
-        "SPT Analysis",
-        "Soil Profiling",
-        "Foundation Design"
-      ],
-      "description": "Translating subsurface investigation data into actionable foundation design recommendations, covering SPT correction, soil profiling, and bearing capacity calculations across six borehole locations.",
-      "category": "Geotechnical Engineering"
+      "description": "The AusIMM Tarkwa Student Chapter needed 500+ named certificates for its 11th Annual Conference. A spreadsheet and a design go in, and every attendee's print-ready certificate comes out in under two minutes. Still used by each incoming PRO, with no scripting needed.",
+      "category": "Data Automation"
     }
   ],
   "eon_strip": {
     "enabled": true,
     "eyebrow": "Creative Studio",
     "title": "Eon Designs",
-    "description": "My design studio, covering brand identity, event collateral, and print production for organisations across Ghana. See the Full studio site and portfolio.",
-    "link_label": "Visit edwingyasi.me",
+    "description": "My design studio since 2020, covering brand identity, event collateral and print production for organisations across Ghana.",
+    "link_label": "Visit the studio",
     "link_href": "/designs/"
   }
 }
