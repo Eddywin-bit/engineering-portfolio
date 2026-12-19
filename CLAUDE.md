@@ -1546,7 +1546,8 @@ Outside the repo, and only the owner can do these:
 - 2026-12-19: **The home page is the costoma.io-style redesign now, live on
   main.** Built from the Claude Design mockup as plain HTML/CSS/JS, owner's
   request ("push this to main... Decap should be updated as well so I can make
-  edits anytime"). `main` before this change is tagged **`pre-redesign`**, so
+  edits anytime"). `main` before this change is saved as the branch **`pre-redesign`** (a
+  tag push was refused by this session's proxy, a branch was not), so
   the whole thing reverts with `git revert` of the merge, or by redeploying
   that commit in Vercel.
 

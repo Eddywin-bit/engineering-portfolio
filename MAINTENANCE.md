@@ -297,7 +297,8 @@ what carries your Google ranking across.
 
 **The site looks broken after a change.**
 To go back to the site exactly as it was before the December 2026 redesign,
-ask Copilot: "revert main to the tag pre-redesign and push". Otherwise, every
+ask Copilot: "revert the commit titled Home page redesign and push". The old
+version is also kept on the branch pre-redesign. Otherwise, every
 version is saved. In GitHub, open the repository, click **Commits**, find
 the last one that was fine, and revert the ones after it. Or ask Copilot: "revert
 the last commit and push". The site returns to its previous state in about a
