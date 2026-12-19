@@ -1816,3 +1816,11 @@ Outside the repo, and only the owner can do these:
   is skipped. On phones its credit line is a single 8.5px line under the map,
   which stays because CC BY requires the attribution. `--tkh` remains as a
   safety net: if CMS text ever overflows the ratio, every card grows together.
+
+- 2026-12-19: **GeoField is in AI Crafts**, beside Certificate Studio, at the
+  owner's request. It links to the existing `/case-studies/geofield`, whose
+  back link now reads "All AI Crafts" automatically. The card image,
+  `images/geofield/card.webp` (1600x1000, the 16:10 crafts frame), is three
+  real app screens (Map, Locate, Log) on the site's pale teal, rendered from an
+  HTML page in headless Chrome like the share cards. Regenerate it the same way
+  if the app screens change.

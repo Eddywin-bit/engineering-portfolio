@@ -15,6 +15,20 @@
         "FastAPI",
         "React"
       ]
+    },
+    {
+      "title": "GeoField",
+      "text": "An offline Android app that tells a geologist which rock unit they are standing on from GPS alone, with no signal needed, and turns field observations into structured notes. Built for KNUST geology students.",
+      "image": "/images/geofield/card.webp",
+      "image_alt": "GeoField app screens: Ghana geology map, Locate, and Log Observation",
+      "href": "/case-studies/geofield",
+      "link_label": "See how it works",
+      "tools": [
+        "React",
+        "TypeScript",
+        "Capacitor",
+        "MapLibre"
+      ]
     }
   ]
 }
