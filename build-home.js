@@ -190,7 +190,9 @@ function projects(p) {
         `<p class="cbody">${esc(x.text)}</p>\n` +
         (href ? `<a class="clink" href="${attr(href)}"${ext(href)} style="color: ${c[6]}">${esc(x.link_label || 'View case study')}</a>\n` : '') +
         `</div>\n` +
-        `<figure class="pn2 fig2" style="background: ${c[1]}"><div class="figin">\n${figure(x)}\n</div></figure>\n` +
+        // The animated pictures are illustrations full of sample numbers, so screen
+        // readers skip them; an uploaded image keeps its own alt text.
+        `<figure class="pn2 fig2" style="background: ${c[1]}"><div class="figin"${pick(FIGURES, x.visual, null) ? ' aria-hidden="true"' : ''}>\n${figure(x)}\n</div></figure>\n` +
         `</div>`
       );
     })
