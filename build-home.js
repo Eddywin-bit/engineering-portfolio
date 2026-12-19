@@ -20,11 +20,21 @@ const FIGURES = require('./build-figures.js');
 const esc = (s) =>
   String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = (s) => esc(s).replace(/"/g, '&quot;');
-const list = (x) => (Array.isArray(x) ? x : []);
+// Lists keep only real items, so a stray null in hand-edited JSON cannot fail
+// the deploy. Strings stay (hero words, tools); everything else must be an object.
+const list = (x) => (Array.isArray(x) ? x.filter((i) => i != null && (typeof i === 'object' || typeof i === 'string')) : []);
+/** Table lookup that ignores inherited names such as "constructor". */
+const pick = (table, key, fallback) => (Object.prototype.hasOwnProperty.call(table, key) ? table[key] : fallback);
 const str = (x) => String(x == null ? '' : x).trim();
 /** A title field may carry a line break; each line renders on its own. */
 const lines = (s) => str(s).split(/\n+/).map(esc).join('<br>');
 /** Links that leave the site open in a new tab. */
+/** Only web, mail, phone and same-site links are written; anything else (for
+ * example a javascript: address) is dropped and the link is not rendered. */
+const safeUrl = (u) => {
+  const s = str(u);
+  return /^(https?:|mailto:|tel:|\/|#)/i.test(s) || !/^[a-z][a-z0-9+.-]*:/i.test(s) ? s : '';
+};
 const ext = (href) => (/^https?:\/\//i.test(href) ? ' target="_blank" rel="noopener"' : '');
 
 const LOGO = '/images/logo-mark.png';
@@ -50,7 +60,7 @@ const ICONS = {
   leaf: 'M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 16-10 16M4 21c3-6 6-9 11-12',
   city: 'M3 21h18M5 21V7l6-4v18M19 21V11l-8-4',
 };
-const iconPath = (name, fallback = 'chart') => ICONS[name] || ICONS[fallback];
+const iconPath = (name, fallback = 'chart') => pick(ICONS, name, ICONS[fallback]);
 const svgIcon = (name, size, stroke, width = '2', extra = '') =>
   `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"${extra}><path d="${iconPath(name)}"/></svg>`;
 const ARROW = (size = 18, stroke = 'currentColor') =>
@@ -84,10 +94,10 @@ const pill = (text, dark = false) =>
 /* ---------------------------------------------------------- regions --- */
 
 function nav(n) {
-  const links = list(n.links).filter((l) => str(l.href));
-  const cta = str(n.cta_href);
-  const dock = links.filter((l) => str(l.href) !== cta);
-  const li = str(n.linkedin);
+  const links = list(n.links).filter((l) => safeUrl(l.href));
+  const cta = safeUrl(n.cta_href);
+  const dock = links.filter((l) => safeUrl(l.href) !== cta);
+  const li = safeUrl(n.linkedin);
   return (
     `<header class="topbar">\n` +
     `<a href="#top" class="tb-brand"><img src="${LOGO}" alt="" aria-hidden="true" style="width: 22px; height: 26px; display: block; flex-shrink: 0">` +
@@ -146,23 +156,29 @@ function hero(h, brand) {
 }
 
 function projects(p) {
-  const items = list(p.items).filter((x) => str(x.title));
-  const n = Math.max(items.length, 1);
-  const pal = (x) => SHOW[x.colour] || SHOW.teal;
+  const items = list(p.items).filter((x) => typeof x === 'object' && str(x.title));
+  // With no projects the pinned section would be a tall empty box, so it is
+  // hidden entirely (links to #work then simply land at the toolkit).
+  if (!items.length) return `<style>#work{display:none}</style>`;
+  const n = items.length;
+  const pal = (x) => pick(SHOW, x.colour, SHOW.teal);
   const first = pal(items[0] || {});
   const figure = (x) => {
-    if (x.visual === 'image' || !FIGURES[x.visual]) {
-      const img = str(x.image);
-      return img
-        ? `<img class="kb" src="${attr(img)}" alt="${attr(x.image_alt || x.title)}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">`
-        : '';
+    const fig = pick(FIGURES, x.visual, null);
+    if (fig) return fig;
+    const img = str(x.image);
+    if (img) {
+      return `<img class="kb" src="${attr(img)}" alt="${attr(x.image_alt || x.title)}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">`;
     }
-    return FIGURES[x.visual];
+    // No picture chosen yet: show the project's own icon large, rather than
+    // an empty white panel.
+    const c = pal(x);
+    return `<div style="position: absolute; inset: 0; display: grid; place-items: center; background: ${c[1]}">${svgIcon(x.icon, 96, c[0], '1.4')}</div>`;
   };
   const projs = items
     .map((x, i) => {
       const c = pal(x);
-      const href = str(x.href);
+      const href = safeUrl(x.href);
       return (
         `<div class="proj" data-i="${i}" data-c="${attr(c.join('|'))}"${i ? ' hidden' : ''}>\n` +
         `<div class="pn2 ctext">\n` +
@@ -242,8 +258,8 @@ function toolkit(s) {
   const cards = list(s.cards)
     .filter((k) => str(k.title))
     .map((k) => {
-      const c = TOOL[k.colour] || TOOL.teal;
-      const href = str(k.href);
+      const c = pick(TOOL, k.colour, TOOL.teal);
+      const href = safeUrl(k.href);
       return (
         `<article class="stack tk" style="background: ${c[0]}">\n` +
         `<div class="ill" aria-hidden="true" style="background-image: linear-gradient(${c[1]} 1px, transparent 1px), linear-gradient(90deg, ${c[1]} 1px, transparent 1px)">${toolArt(k.visual, c[2])}</div>\n` +
@@ -278,7 +294,7 @@ function crafts(s) {
   const items = list(s.items).filter((x) => str(x.title));
   const cards = items
     .map((x) => {
-      const href = str(x.href);
+      const href = safeUrl(x.href);
       const img = str(x.image);
       const tools = list(x.tools).map(str).filter(Boolean);
       const open = href ? `<a class="craft ap" href="${attr(href)}"${ext(href)}>` : `<div class="craft ap">`;
@@ -319,7 +335,7 @@ function certs(s) {
     .filter((c) => str(c.title))
     .map((c) => {
       const img = str(c.image);
-      const href = str(c.href);
+      const href = safeUrl(c.href);
       return (
         `<article class="cert ap${img ? '' : ' noimg'}">` +
         (img ? `<div class="cert-img"><img src="${attr(img)}" alt="${attr(c.image_alt || c.title)}" loading="lazy"></div>` : '') +
@@ -352,8 +368,8 @@ function journal(j, posts) {
 }
 
 function contact(c) {
-  const href = str(c.button_href);
-  const cv = str(c.cv_file);
+  const href = safeUrl(c.button_href);
+  const cv = safeUrl(c.cv_file);
   return (
     `<div class="stripes" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>\n` +
     `<div class="cta-in">\n<h2>${lines(c.title)}</h2>\n` +
@@ -374,13 +390,13 @@ const FAB_ICON = {
 };
 
 function fab(c) {
-  const links = list(c.chat_links).filter((l) => str(l.href));
+  const links = list(c.chat_links).filter((l) => safeUrl(l.href));
   if (!links.length) return '';
   return (
     `<div class="fab">\n<div class="fab-links" id="fab-links" hidden>\n` +
     links
       .map((l) => {
-        const f = FAB_ICON[l.icon] || FAB_ICON.email;
+        const f = pick(FAB_ICON, l.icon, FAB_ICON.email);
         return `<a class="fabi" href="${attr(l.href)}"${ext(l.href)} aria-label="${attr(l.label)}" style="background: ${f[0]}; box-shadow: inset 0 -4px 8px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.45), 0 10px 20px -8px ${f[1]}">${f[2]}</a>`;
       })
       .join('\n') +
@@ -403,7 +419,7 @@ function footer(f) {
       .map(
         (col) =>
           `<div><span>${esc(col.title)}</span>` +
-          list(col.links).filter((l) => str(l.href)).map((l) => `<a href="${attr(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`).join('') +
+          list(col.links).filter((l) => safeUrl(l.href)).map((l) => `<a href="${attr(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`).join('') +
           `</div>`
       )
       .join('\n') +

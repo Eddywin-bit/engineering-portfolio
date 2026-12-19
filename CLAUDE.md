@@ -1596,3 +1596,18 @@ Outside the repo, and only the owner can do these:
     has its own small renderer. Verified against `npx decap-server`: all 12
     entries open and preview with no errors.
 
+  Checked by two independent agents before going live (build/CMS review and
+  browser QA at 390, 768 and 1440). Fixes from that pass: a missing `</div>`
+  in the spt picture's third scene; a project with no picture now shows its
+  icon instead of an empty panel; zero projects hides #work; lookups ignore
+  inherited names ("constructor") and null list items; javascript: links are
+  dropped by `safeUrl()`; the 641-899px range now uses the stacked card layout
+  (the picture spilled out of the card on tablets); the hero corner dots
+  caused sideways scroll below 1320px and are hidden there; the glass top bar
+  switches to light text over the dark Sectors section and footer
+  (`.on-dark`, set by the page script); the chat button fades out on phones
+  and tablets while the showcase is pinned, since it sat on the project dock;
+  the "Chat with me" tip is hidden under reduced motion, where its fade-out
+  animation never runs. The case study back link goes to #crafts when an AI
+  Crafts app links to that case study.
+

@@ -139,7 +139,8 @@ collections:
         description: >-
           Each project gets a coloured card and an icon in the round dock
           under it. Visitors move between projects by scrolling or by
-          tapping an icon. Drag to reorder.
+          tapping an icon. Drag to reorder. Keep it to eight or fewer, so
+          the icon dock still fits on a phone.
         fields:
           - label: Projects
             name: items

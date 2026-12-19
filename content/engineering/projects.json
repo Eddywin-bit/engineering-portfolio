@@ -3,7 +3,7 @@
     {
       "title": "Gold Production Performance Dashboard",
       "label": "Power BI Dashboard",
-      "status": "Concept",
+      "status": "Concept · sample figures",
       "text": "An interactive Power BI report tracking monthly gold output, head grade and plant recovery across Ghanaian mine sites, built so a plant manager sees the month at a glance.",
       "visual": "gold",
       "image": "",
@@ -15,7 +15,7 @@
     {
       "title": "Critical Minerals Supply Risk",
       "label": "Data Analysis",
-      "status": "In progress",
+      "status": "In progress · sample figures",
       "text": "Which minerals does the world rely on one or two countries for, and where does Ghana fit? An analysis of the USGS Mineral Commodity Summaries 2026 data release.",
       "visual": "minerals",
       "image": "",

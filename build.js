@@ -26,6 +26,7 @@ const path = require('path');
 const ROOT = __dirname;
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), 'utf8');
 const json = (...p) => JSON.parse(read(...p));
+const readJsonSafe = (p) => { try { return JSON.parse(read(p)); } catch (e) { return null; } };
 
 /* ============================================================
    Canonical origin
@@ -1209,6 +1210,11 @@ function buildCaseStudyPages(items) {
 
   for (const c of items) {
     const url = `${SITE}/case-studies/${c.slug}`;
+    // The back link returns to wherever the home page lists this case study:
+    // AI Crafts if an app there links to it, otherwise the projects showcase.
+    const inCrafts = ((readJsonSafe('content/engineering/crafts.json') || {}).items || [])
+      .some((x) => x && String(x.href || '').replace(/^\/+/, '') === `case-studies/${c.slug}`);
+    const back = inCrafts ? { href: '/#crafts', label: 'All AI Crafts' } : { href: '/#work', label: 'All Projects' };
     const shareTitle = c.share_title || c.title;
     const desc = c.description || c.lede || '';
 
@@ -1279,9 +1285,9 @@ function buildCaseStudyPages(items) {
   <header class="nav">
     <div class="nav-inner">
       <a href="/" class="brand"><img src="/images/logo-mark.png" alt="" width="30" height="36" class="brand-mark" /><span>Edwin Gyasi Owusu</span></a>
-      <a href="/#work" class="back">
+      <a href="${back.href}" class="back">
         ${icon('arrow-left', '2')}
-        All Projects
+        ${back.label}
       </a>
     </div>
   </header>
