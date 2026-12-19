@@ -1657,11 +1657,13 @@ Outside the repo, and only the owner can do these:
   like the certificate cards, with only a border/background change on hover.
 
 
-- 2026-12-19: **First real GIS project: the GeoKloud 3D land cover map of
-  Ghana**, week 9 of the mentorship, made in QGIS and Blender. It leads the
+- 2026-12-19: **First real GIS project: the 3D land cover map of Ghana**,
+  made in QGIS and Blender. The owner made this map himself, so the page
+  presents it as his own project, not as a tutorial or a mentorship exercise:
+  do not add programme, week or instructor framing back. It leads the
   showcase with **no status tag**, because unlike the sample cards it is real
   work. Case study at `/case-studies/ghana-3d-land-cover`, written only from
-  his LinkedIn post and the map itself; nothing invented.
+  his own description and the map itself; nothing invented.
 
   Images in `images/ghana-3d/`: `map.webp` is the full map (1300x1838) and
   `card.webp` a relief crop without the legend, because a tall portrait map
