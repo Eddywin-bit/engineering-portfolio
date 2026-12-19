@@ -54,7 +54,7 @@
     .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-heading);font-weight:500;letter-spacing:-0.01em;}
     .brand-mark{height:30px;width:auto;display:block;}
     .brand span{font-size:16px;font-weight:600;line-height:1;}
-    .back{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.9rem;color:var(--ink-soft);transition:color 0.2s var(--ease);}
+    .back{min-height:36px;display:inline-flex;align-items:center;gap:0.5rem;font-size:0.9rem;color:var(--ink-soft);transition:color 0.2s var(--ease);}
     .back:hover{color:var(--emerald);}.back svg{width:16px;height:16px;}
     .cs-header{padding:clamp(2.5rem,6vw,4rem) 0 clamp(1.5rem,3vw,2rem);}
     .cs-cat{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:500;color:var(--emerald);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.2rem;}
@@ -100,6 +100,7 @@
     .feature img{display:block;width:100%;max-height:calc(100vh - 71px - 3.5rem);object-fit:contain;border-radius:var(--radius);background:#0b1220;border:1px solid var(--line);}
     .feature figcaption{font-size:0.82rem;color:var(--ink-mute);text-align:center;margin-top:0.7rem;}
     .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin:2rem 0;}
+    @media (max-width:639px){.shots>figure:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - .55rem);justify-self:center;}}
     @media (min-width:640px){.shots{grid-template-columns:repeat(3,1fr);}}
     .shots figure{margin:0;}
     .shots .frame{border-radius:22px;background:#1C1C1C;padding:6px;box-shadow:0 14px 34px rgba(28,28,28,.16);}

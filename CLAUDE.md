@@ -1877,3 +1877,15 @@ Outside the repo, and only the owner can do these:
     `text-wrap:balance` so a subtitle does not end on one orphaned word.
   - Admin preview uses Inter Tight and the teal palette, and no longer
     preloads the retired Clash Display file.
+  Phone QA follow-ups, same day:
+  - Toolkit cards on phones are `min-height:max(233px,var(--tkh))` on top of
+    the 347/231 ratio. At 320 the ratio alone gave 186px cards, which squashed
+    the live map to 46px tall (labels overlapping, a drag landing on "Next
+    place") and shrank drawings to zoom 0.16. Now every phone width gets the
+    390px card height, still equal across all six.
+  - The land-cover credit wraps onto two lines on phones instead of being cut
+    with an ellipsis, which had hidden "CC BY 4.0", the part the licence needs.
+  - Tap targets: footer links, `.tklink`, the case study back link and "Next
+    place" are 30-36px tall on phones.
+  - Section headings balance their lines; AI Crafts cards fit two across from
+    560px; an odd last screenshot in a phone `.shots` row is centred alone.

@@ -258,7 +258,7 @@ function toolArt(k, accent) {
         `<input class="lcc-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare land cover between 2017 and the latest year">` +
         `<button class="lcc-next" type="button" aria-label="Show another place">Next place${ARROW(14)}</button>` +
         `</div>` +
-        `<p class="lcc-src">Sentinel-2 10m land cover © Impact Observatory, Microsoft, Esri (CC BY 4.0)</p>`
+        `<p class="lcc-src">Sentinel-2 land cover © Impact Observatory, Microsoft, Esri · CC BY 4.0</p>`
       );
     case 'field': {
       const s = [['S1', '1.5 m', '8'], ['S2', '3.0 m', '14'], ['S3', '6.0 m', '23'], ['S4', '9.0 m', '37']];
