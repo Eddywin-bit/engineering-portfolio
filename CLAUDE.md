@@ -1798,3 +1798,21 @@ Outside the repo, and only the owner can do these:
   height, so text stays at the bottom and there is no empty gap. Phone and
   tablet cards pin at 78px, just under the 70px top bar. Do not add per-card
   heights or transforms; equal height is what makes the pile read as one.
+
+- 2026-12-19: **Toolkit cards are Costoma's size and shape**, measured on
+  both sites. Costoma rendered: phone 347x231, corners 24 CSS (~22 rendered),
+  title 138px from the card top; desktop 892x523, corners 32 CSS (~29
+  rendered). Ours were 350x340 and 890x561 with 40px desktop corners, because
+  the equal-height fix took everyone up to the tallest (the live map card).
+
+  Cards now carry Costoma's **aspect ratio** (`347/231` up to 899px,
+  `892/523` above) instead of growing to content, corners 22 / 29px, and the
+  picture area is `flex:1 1 0` so it takes whatever the text leaves. Measured
+  after: phone 350x233 with the title at 138px, desktop 890x522.
+
+  The drawings were made for a taller box, so the stack script's `fit()`
+  sets `zoom` on each drawing to fit 88% of its picture area (never above 1),
+  re-run with the height pass on resize and after fonts load. The live map
+  is skipped. On phones its credit line is a single 8.5px line under the map,
+  which stays because CC BY requires the attribution. `--tkh` remains as a
+  safety net: if CMS text ever overflows the ratio, every card grows together.

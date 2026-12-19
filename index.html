@@ -142,8 +142,8 @@ h1,h2,h3{font-family:'Inter Tight',sans-serif}
 /* ---- toolkit: stacked sticky cards ---- */
 #toolkit{padding:120px 20px 60px;background:radial-gradient(60% 40% at 15% 10%,#E9F7F1,transparent),radial-gradient(50% 35% at 90% 55%,#EEF2FB,transparent),#fff}
 .tkstack{max-width:890px;margin:70px auto 0;display:flex;flex-direction:column;gap:48px}
-.tk{min-height:var(--tkh,0)}.tk>.ill{flex:1 1 auto}
-.tk{position:sticky;top:84px;border-radius:40px;padding:42px 70px 52px;display:flex;flex-direction:column}
+.tk{min-height:var(--tkh,0);aspect-ratio:892/523;border-radius:29px}.tk>.ill{flex:1 1 0;min-height:0;height:auto}
+.tk{position:sticky;top:84px;border-radius:29px;padding:42px 70px 52px;display:flex;flex-direction:column}
 .ill{height:290px;border-radius:6px;background-size:20px 20px;position:relative;display:grid;place-items:center;overflow:hidden}
 .tk h3{margin:28px 0 0;font-weight:700;font-size:36px;letter-spacing:-.035em}
 .tk p{margin:10px 0 0;font-size:18px;line-height:1.55;color:#2E3835}
@@ -375,7 +375,7 @@ section[id]{scroll-margin-top:0}
 .hzwrap{margin-top:26px}
 .hzcard{width:250px;height:200px;padding:22px;border-radius:22px}.hzcard h3{font-size:19px;letter-spacing:-.02em}.hzcard p{font-size:13px;line-height:1.5}.hzc-top span{font-size:20px}
 .tkstack{margin-top:40px;gap:22px}
-.tk{padding:14px 14px 20px;border-radius:22px}.ill{height:150px}.lcc-key{display:none}.lcc-stat{font-size:10.5px;padding:5px 8px;gap:4px}.lcc-next{font-size:10.5px;padding:5px 9px;min-height:26px}.lcc-y{font-size:11px;top:8px}.lcc-src{font-size:9.5px;line-height:14px;white-space:normal;height:34px;display:flex;align-items:flex-end}.ill-live .lcc{bottom:38px}.ill-live{height:232px}.floatchip{display:none}.sheet{font-size:10px}.sheet-h span,.sheet-r span{padding:6px 8px}.tk h3{font-size:17px;line-height:1;margin-top:16px;letter-spacing:-.02em}.tk p{font-size:10.8px;line-height:1.54;margin-top:8px}.tklink{font-size:12px;margin-top:10px}
+.tk{padding:14px 14px 20px;border-radius:22px;aspect-ratio:347/231}.ill{height:auto}.lcc-key{display:none}.lcc-stat{font-size:10.5px;padding:5px 8px;gap:4px}.lcc-next{font-size:10.5px;padding:5px 9px;min-height:26px}.lcc-y{font-size:11px;top:8px}.lcc-src{font-size:8.5px;line-height:14px;height:14px}.ill-live .lcc{bottom:16px}.floatchip{display:none}.sheet{font-size:10px}.sheet-h span,.sheet-r span{padding:6px 8px}.tk h3{font-size:17px;line-height:1;margin-top:16px;letter-spacing:-.02em}.tk p{font-size:10.8px;line-height:1.54;margin-top:8px}.tklink{font-size:12px;margin-top:10px}
 .sectors{margin-top:36px;gap:0}.sector{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}.sector h3{font-size:14.4px;font-weight:600;letter-spacing:-.025em}.sector p{font-size:10.8px;line-height:1.63;margin-top:3px}.sector svg{width:24px;height:24px}
 .certs{margin-top:36px;gap:16px}.cert{padding:10px;border-radius:24px}.cert-img{border-radius:16px}.cert-body{padding:14px 8px 6px}.cert h3{font-size:17px;margin-top:10px}.cert-by{font-size:12.5px}.cert-logo{width:30px;height:30px;border-radius:9px}.cert-logo svg{width:17px;height:17px}
 .crafts,.journal-grid{margin-top:40px;gap:18px}
@@ -871,11 +871,26 @@ html{scroll-behavior:auto}
   (function () {
     var stack = document.querySelector('.tkstack');
     if (!stack) return;
+    /* Scale each drawing to fit its picture area, so a shorter card shows the
+       whole drawing smaller instead of cropping it. The live map is skipped:
+       it fills its box by design. */
+    var fit = function () {
+      stack.querySelectorAll('.tk .ill:not(.ill-live)').forEach(function (ill) {
+        var kids = [].slice.call(ill.children);
+        kids.forEach(function (k) { k.style.zoom = ''; });
+        var nat = 0;
+        kids.forEach(function (k) { nat = Math.max(nat, k.offsetHeight); });
+        var room = ill.clientHeight * 0.88;
+        var z = nat > room && nat ? room / nat : 1;
+        kids.forEach(function (k) { k.style.zoom = z < 1 ? z.toFixed(3) : ''; });
+      });
+    };
     var eq = function () {
       stack.style.removeProperty('--tkh');
       var h = 0;
       stack.querySelectorAll('.tk').forEach(function (c) { h = Math.max(h, c.offsetHeight); });
       if (h) stack.style.setProperty('--tkh', h + 'px');
+      fit();
     };
     eq();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq);
