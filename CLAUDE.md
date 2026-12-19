@@ -1685,3 +1685,12 @@ Outside the repo, and only the owner can do these:
   footer. The Clash preload is gone from both templates; `fonts/clash-display-var.woff2`
   is no longer referenced by any generated page. Location dropped from the page
   footer, matching the home page. `/designs/` is untouched, deliberately.
+
+- 2026-12-19: **Case study and journal pages use the home page's type
+  scale**, measured from the live home page with Playwright. Desktop: title
+  42px (the home section heading), body and lede 17px (the showcase text),
+  h2 28px. Phone (<=640px): title 30px, body 14.5px (the showcase text on a
+  phone), h2 22px, meta and chips scaled down to match. Before this the
+  pages ran at 16.5px body and a 54px title, which read as a different site.
+  The block sits at the end of `CASE_STUDY_CSS` and `JOURNAL_CSS` and
+  overrides the older rules above it; change sizes there, in one place.
