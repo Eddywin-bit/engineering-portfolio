@@ -180,7 +180,7 @@ function projects(p) {
       const c = pal(x);
       const href = safeUrl(x.href);
       return (
-        `<div class="proj" data-i="${i}" data-c="${attr(c.join('|'))}"${i ? ' hidden' : ''}>\n` +
+        `<div class="proj${i ? '' : ' on'}" data-i="${i}" data-c="${attr(c.join('|'))}"${i ? ' hidden' : ''}>\n` +
         `<div class="pn2 ctext">\n` +
         `<div class="chead"><span class="badge" style="background: ${c[0]}; box-shadow: 0 8px 16px -8px ${c[0]}">${svgIcon(x.icon, 24, '#fff', '2.2')}</span>` +
         `<span class="clabel">${esc(x.label)}</span>` +
