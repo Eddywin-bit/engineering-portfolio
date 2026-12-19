@@ -1,0 +1,30 @@
+{
+  "title": "Ghana in 3D: Land Cover on Real Terrain",
+  "share_title": "Ghana Land Cover Map in 3D",
+  "category": "GIS & 3D Mapping · GeoKloud Consulting",
+  "lede": "A 3D land cover map of Ghana, built by preparing elevation and land cover data in QGIS, rendering the relief in Blender, and finishing the cartographic layout back in QGIS.",
+  "description": "A 3D land cover map of Ghana made with QGIS and Blender during week nine of the GeoKloud Consulting GIS Mentorship Program.",
+  "meta": [
+    {
+      "k": "Role",
+      "v": "Map author"
+    },
+    {
+      "k": "Programme",
+      "v": "GeoKloud GIS Mentorship, week 9"
+    },
+    {
+      "k": "Tools",
+      "v": "QGIS, Blender"
+    },
+    {
+      "k": "Data",
+      "v": "DIVA-GIS elevation, land cover"
+    }
+  ],
+  "hero_image": "/images/ghana-3d/card.webp",
+  "hero_alt": "Close view of the 3D land cover map of Ghana, showing Lake Volta, the forest belt and the escarpment in relief",
+  "body": "## The brief\n\nWeek nine of the **GeoKloud Consulting GIS Mentorship Program** was about 3D terrain visualisation: taking ordinary GIS layers and giving them real depth and relief, so a map shows the shape of the land and not only what covers it.\n\nThe practical assignment was to produce a 3D land cover map of Ghana.\n\n## How it was made\n\nThe map moves between two tools, using each for what it does best.\n\n- **QGIS, preparation.** The digital elevation data and the land cover data were prepared and aligned, and the elevation was converted into a heightmap.\n- **Blender, relief.** The heightmap drove Blender's displacement to model the terrain, and lighting was set to render shaded relief that brings out ridges and valleys.\n- **QGIS, layout.** The render came back into QGIS for the final cartographic layout: title, legend, north arrow and data credits.\n\n> **Why go to 3D**\n> A flat land cover map tells you what is on the ground. Adding relief shows why it is there, because land cover follows the terrain. That makes the pattern readable for technical and non-technical audiences alike.\n\n![Ghana Land Cover Map 2025, rendered in 3D](/images/ghana-3d/map.webp)\n*The finished map. Land cover classes: water, trees, flooded vegetation, crops, built area, bare ground and rangeland.*\n\n## What the map shows\n\nSeen in relief, the land cover lines up with the landscape underneath it.\n\n- **The forest belt of the south**, dense tree cover on the wetter, more rugged ground.\n- **Savanna and rangeland in the north**, on broader, more open terrain.\n- **The Kwahu escarpment**, a clear ridge running across the middle of the country.\n- **Lake Volta**, stretching through the eastern lowlands.\n\n## Where this is useful\n\nThe same workflow suits any job where people need to understand terrain quickly: communicating landscape, drainage and land use patterns, site and catchment overviews, and reports or StoryMaps read by people who do not work with GIS.\n\ntools: QGIS, Blender, DEM, Heightmap, Land cover, Cartography\n\nThanks to instructor **Hemed Lungo** for the guidance, and to **GeoKloud Consulting** for the programme.",
+  "foot_text": "Want a map like this for your site, basin or report?",
+  "foot_cta": "Get in touch"
+}

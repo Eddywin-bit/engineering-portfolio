@@ -1656,3 +1656,20 @@ Outside the repo, and only the owner can do these:
   AI Crafts cards lost the lift-and-shadow hover; they are inset-image cards
   like the certificate cards, with only a border/background change on hover.
 
+
+- 2026-12-19: **First real GIS project: the GeoKloud 3D land cover map of
+  Ghana**, week 9 of the mentorship, made in QGIS and Blender. It leads the
+  showcase with **no status tag**, because unlike the sample cards it is real
+  work. Case study at `/case-studies/ghana-3d-land-cover`, written only from
+  his LinkedIn post and the map itself; nothing invented.
+
+  Images in `images/ghana-3d/`: `map.webp` is the full map (1300x1838) and
+  `card.webp` a relief crop without the legend, because a tall portrait map
+  shrinks to an unreadable strip in a landscape card. The share card at
+  `images/og/ghana-3d-land-cover.jpg` was composed from the original render
+  (title and credit left, relief right), not a screenshot.
+
+  `csBody()` gained a **feature figure**: a lone image with its own caption now
+  renders full column width (`.feature`, max 92vh, contain on the map's navy),
+  instead of falling into `.shots`, which put a single map into a three-across
+  phone-screenshot slot. Two or more captioned images still make `.shots`.

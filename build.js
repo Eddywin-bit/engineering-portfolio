@@ -1020,6 +1020,9 @@ const CASE_STUDY_CSS = `
     .foot-inner .b{font-family:var(--font-heading);font-weight:600;}
     .foot-inner .n{color:var(--ink-mute);font-size:0.85rem;}
     @media (max-width:600px){.cs-foot{flex-direction:column;align-items:flex-start;}}
+    .feature{margin:2.2rem 0;}
+    .feature img{display:block;width:100%;max-height:92vh;object-fit:contain;border-radius:var(--radius);background:#0b1220;border:1px solid var(--line);}
+    .feature figcaption{font-size:0.82rem;color:var(--ink-mute);text-align:center;margin-top:0.7rem;}
     .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin:2rem 0;}
     @media (min-width:640px){.shots{grid-template-columns:repeat(3,1fr);}}
     .shots figure{margin:0;}
@@ -1160,7 +1163,12 @@ function csBody(src) {
         if (capM) i++;
       }
       const framed = figs.every((f) => f.cap);
-      if (framed) {
+      if (figs.length === 1 && framed) {
+        /* A lone captioned image is a feature figure, not a screenshot row:
+           full column width, so a map or render can actually be read. */
+        const f = figs[0];
+        out.push(`        <figure class="feature"><img src="${attr(f.src)}" alt="${attr(f.alt)}" loading="lazy" />\n          <figcaption>${esc(f.cap)}</figcaption></figure>`);
+      } else if (framed) {
         const cells = figs.map((f) =>
           `          <figure>\n` +
           `            <div class="frame"><img src="${attr(f.src)}" alt="${attr(f.alt)}" loading="lazy" /></div>\n` +

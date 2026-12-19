@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "title": "Ghana In 3D: Land Cover On Real Terrain",
+      "label": "GIS & 3D Mapping",
+      "status": "",
+      "text": "A 3D land cover map of Ghana: elevation and land cover prepared in QGIS, terrain rendered in Blender, and the final layout finished back in QGIS.",
+      "visual": "image",
+      "image": "/images/ghana-3d/card.webp",
+      "image_alt": "3D land cover map of Ghana showing Lake Volta and the forest belt in relief",
+      "colour": "teal",
+      "icon": "map",
+      "href": "/case-studies/ghana-3d-land-cover",
+      "link_label": "View case study"
+    },
+    {
       "title": "Gold Production Performance Dashboard",
       "label": "Power BI Dashboard",
       "status": "Concept · sample figures",
