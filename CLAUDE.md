@@ -1523,3 +1523,11 @@ Outside the repo, and only the owner can do these:
 - 2026-05-19: Built designs/ v2 but looked too similar to old site because brief said "preserve existing brand identity." New build (eon/) starts completely fresh with no reference to old site structure.
 - 2026-07-30: Fixed `Failed to load config.yml (404)`. Cause was relative path resolution, not a missing or blocked file. Vercel serves the panel at `/admin` without a trailing slash, so Decap's default relative `config.yml` resolved to `/config.yml` at the site root. Fixed with an absolute `cms-config-url` link. Also pinned all absolute CMS URLs to the canonical `www` host, since the apex 307-redirects and an OAuth popup should not travel through a redirect.
 - 2026-07-30: Added Decap CMS covering both live sites. Chose build-time injection over client-side hydration so edited content stays in the static HTML for SEO and link previews. This required marking regions in `index.html` and `designs/index.html` and switching the root Vercel project from pure-static to `node build.js`. Verified the rendered output is byte-identical to the pre-CMS pages. Superseded the old "never modify root / never touch /designs/" rules, which are incompatible with a CMS that edits both sites.
+
+- 2026-12-19: **`design-mockup/` holds the home page redesign source**, on the
+  `redesign-mockup` branch only. It is a Claude Design canvas file
+  (`Main.dc.html`), modelled on costoma.io in the site's teal, and is not a
+  page the site serves or links to. The live, editable version is the Claude
+  artifact named in its README. When the redesign is built for real, it should
+  be rebuilt as plain HTML/CSS in the site itself, not by serving this file.
+  Every number in its project screens is sample data.
