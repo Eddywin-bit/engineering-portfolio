@@ -239,7 +239,25 @@ function toolArt(k, accent) {
       );
     }
     case 'gis':
-      return `<svg viewBox="0 0 480 260" class="gisart"><path d="M30 200c40-60 70-40 110-90s90-60 140-40 80 70 140 30" fill="none" stroke="#C4E6F7" stroke-width="40" stroke-linecap="round"/><path d="M20 60h90l30 40h70l20-30h110l40 60h80M60 230l60-60 80 20 60-50 90 30" fill="none" stroke="#E4EEF3" stroke-width="10"/><path d="M120 40c50 30 30 80 90 100s70 70 140 60" fill="none" stroke="${accent}" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><g fill="${accent}"><path d="M120 28a12 12 0 0 1 12 12c0 10-12 22-12 22s-12-12-12-22a12 12 0 0 1 12-12z"/><path d="M350 188a12 12 0 0 1 12 12c0 10-12 22-12 22s-12-12-12-22a12 12 0 0 1 12-12z"/></g><rect x="330" y="20" width="130" height="64" rx="10" fill="#fff" stroke="#E4EEF3"/><g font-family="Inter, sans-serif" font-size="11"><text x="344" y="44" fill="#0E1513" font-weight="600">Land cover</text><text x="344" y="64" fill="#6B7A76">Change 2016–2026</text></g></svg>`;
+      /* Real data, not an illustration: Sentinel-2 10m land cover around
+         Kumasi from the Impact Observatory / Microsoft / Esri annual series.
+         The two images in /images/landcover/ are baked copies so the card
+         loads instantly; the page script then asks the service for its
+         newest year and swaps it in, so the card updates itself every time
+         Esri publishes a new year. Built-area figures are measured from the
+         images in the browser; the numbers here are the baked fallback. */
+      return (
+        `<div class="lcc" data-lcc data-bbox="-203781,733546,-155781,760426" data-latest="2025">` +
+        `<img class="lcc-a" src="/images/landcover/kumasi-2017.webp" alt="Land cover around Kumasi in 2017, classified from Sentinel-2" width="1000" height="560" loading="lazy">` +
+        `<div class="lcc-b"><img src="/images/landcover/kumasi-2025.webp" alt="Land cover around Kumasi in 2025, classified from Sentinel-2" width="1000" height="560" loading="lazy" data-lcc-top></div>` +
+        `<div class="lcc-line"></div>` +
+        `<span class="lcc-y l">2017</span><span class="lcc-y r" data-lcc-year>2025</span>` +
+        `<div class="lcc-stat">Built area <b data-lcc-sa>46%</b><span>→</span><b data-lcc-sb>60%</b></div>` +
+        `<div class="lcc-key"><i style="background: #ED022A"></i>Built<i style="background: #358221"></i>Trees<i style="background: #EFCFA8"></i>Rangeland<i style="background: #FFDB5C"></i>Crops</div>` +
+        `<input class="lcc-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare Kumasi land cover between 2017 and the latest year">` +
+        `</div>` +
+        `<p class="lcc-src">Kumasi · Sentinel-2 10m land cover © Impact Observatory, Microsoft, Esri (CC BY 4.0)</p>`
+      );
     case 'field': {
       const s = [['S1', '1.5 m', '8'], ['S2', '3.0 m', '14'], ['S3', '6.0 m', '23'], ['S4', '9.0 m', '37']];
       return (
@@ -264,7 +282,9 @@ function toolkit(s) {
       const href = safeUrl(k.href);
       return (
         `<article class="stack tk" style="background: ${c[0]}">\n` +
-        `<div class="ill" aria-hidden="true" style="background-image: linear-gradient(${c[1]} 1px, transparent 1px), linear-gradient(90deg, ${c[1]} 1px, transparent 1px)">${toolArt(k.visual, c[2])}</div>\n` +
+        (k.visual === 'gis'
+          ? `<div class="ill ill-live">${toolArt(k.visual, c[2])}</div>\n`
+          : `<div class="ill" aria-hidden="true" style="background-image: linear-gradient(${c[1]} 1px, transparent 1px), linear-gradient(90deg, ${c[1]} 1px, transparent 1px)">${toolArt(k.visual, c[2])}</div>\n`) +
         `<h3>${esc(k.title)}</h3>\n<p>${esc(k.text)}</p>\n` +
         (href ? `<a class="tklink" href="${attr(href)}"${ext(href)} style="color: ${c[2]}">${esc(k.link_label || 'Visit')}${ARROW(18)}</a>\n` : '') +
         `</article>`

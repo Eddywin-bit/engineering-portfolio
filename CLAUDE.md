@@ -1694,3 +1694,30 @@ Outside the repo, and only the owner can do these:
   pages ran at 16.5px body and a 54px title, which read as a different site.
   The block sits at the end of `CASE_STUDY_CSS` and `JOURNAL_CSS` and
   overrides the older rules above it; change sizes there, in one place.
+
+- 2026-12-19: **The GIS toolkit card shows real Sentinel-2 land cover**,
+  not an illustration. Owner asked for real Sentinel data that updates
+  itself, free. It is a drag-to-compare of Kumasi, 2017 against the newest
+  year, from Esri's public **Sentinel-2 10m Land Cover** image service
+  (Impact Observatory, Microsoft, Esri; **CC BY 4.0**, no key, annual,
+  2017 to 2025 at the time of writing).
+
+  How it updates without a redeploy: `images/landcover/kumasi-2017.webp` and
+  `kumasi-2025.webp` are baked copies so the card loads instantly. The page
+  script fetches `ImageServer?f=json`, reads `timeInfo.timeExtent[1]`, and if
+  that year is newer than `data-latest` on the card it requests
+  `exportImage` for the same bbox and that year and swaps it in. The service
+  echoes the Origin in `Access-Control-Allow-Origin`, so the fetch and the
+  canvas read both work from edwingyasi.me. Built-area % is measured from the
+  images in the browser (pixels near #ED022A); the numbers in the markup are
+  only the fallback. The baked images are **lossless** WebP because lossy
+  compression shifted the class colours and changed the measured share.
+
+  Rejected: **EOX Sentinel-2 cloudless** true-colour mosaics, which look
+  better but are CC BY-NC-SA, and this site promotes paid work. Do not swap
+  them in without a commercial licence.
+
+  The bbox (EPSG:3857, about 48 x 27 km on Kumasi) lives in `data-bbox` in
+  `toolArt('gis')` in build-home.js. The 2017 side is fixed; only the newest
+  side moves. The card is the one toolkit `.ill` without `aria-hidden`,
+  because it is interactive and its images carry real alt text.
