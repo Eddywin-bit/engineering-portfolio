@@ -1773,3 +1773,10 @@ Outside the repo, and only the owner can do these:
   showing the old card. Every reference (head tags, case study fallback,
   journal fallback) points at the new name. To refresh a cached LinkedIn
   preview, run the URL through linkedin.com/post-inspector.
+
+- 2026-12-19: **Share card is name-first now, `og-card.jpg`.** The owner did
+  not like the map-and-headline version ("just keep it with my name"), so the
+  card is the cube mark, the role pill, "Edwin Gyasi Owusu" large and centred
+  in Inter Tight 600, the hero line beneath with "clear decisions" in teal,
+  and the domain under a hairline. Renamed again (from `og-home.jpg`) for the
+  same cache reason as before. Keep it to the name; do not add pictures.
