@@ -378,7 +378,7 @@ const JOURNAL_CSS = `
     }
     /* Same type and palette as the home page: Inter Tight, teal #14726C. */
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+    html{-webkit-text-size-adjust:100%;}
     body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
     a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}::selection{background:var(--emerald);color:#fff;}
     .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(1.25rem,4vw,2rem);}
@@ -564,7 +564,7 @@ function buildJournalPages(journal, posts) {
   <header class="nav">
     <div class="nav-inner">
       <a href="/" class="brand"><img src="/images/logo-mark.png" alt="" width="30" height="36" class="brand-mark" /><span>Edwin Gyasi Owusu</span></a>
-      <a href="/#journal" class="back">
+      <a href="/#journal" class="back" data-back>
         ${icon('arrow-left', '2')}
         All Writing
       </a>
@@ -661,6 +661,24 @@ ${ejBody(p.body)}
   })();
   </script>
 
+  <script>
+  /* Back link: if the visitor came from the home page, step back in history
+     so the browser restores the exact spot they left, instantly. Otherwise
+     the link's own address is used. */
+  (function () {
+    var a = document.querySelector('[data-back]');
+    if (!a) return;
+    a.addEventListener('click', function (e) {
+      try {
+        var r = document.referrer && new URL(document.referrer);
+        if (r && r.origin === location.origin && r.pathname === '/' && history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      } catch (err) {}
+    });
+  })();
+  </script>
 </body>
 </html>
 `;
@@ -999,7 +1017,7 @@ const CASE_STUDY_CSS = `
       --max:820px;--radius:16px;--ease:cubic-bezier(0.22,0.61,0.36,1);
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+    html{-webkit-text-size-adjust:100%;}
     body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
     a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}::selection{background:var(--emerald);color:#fff;}
     .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(1.25rem,4vw,2rem);}
@@ -1366,7 +1384,7 @@ function buildCaseStudyPages(items) {
   <header class="nav">
     <div class="nav-inner">
       <a href="/" class="brand"><img src="/images/logo-mark.png" alt="" width="30" height="36" class="brand-mark" /><span>Edwin Gyasi Owusu</span></a>
-      <a href="${back.href}" class="back">
+      <a href="${back.href}" class="back" data-back>
         ${icon('arrow-left', '2')}
         ${back.label}
       </a>
@@ -1459,6 +1477,24 @@ ${csBody(c.body)}
   })();
   </script>
 
+  <script>
+  /* Back link: if the visitor came from the home page, step back in history
+     so the browser restores the exact spot they left, instantly. Otherwise
+     the link's own address is used. */
+  (function () {
+    var a = document.querySelector('[data-back]');
+    if (!a) return;
+    a.addEventListener('click', function (e) {
+      try {
+        var r = document.referrer && new URL(document.referrer);
+        if (r && r.origin === location.origin && r.pathname === '/' && history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      } catch (err) {}
+    });
+  })();
+  </script>
 </body>
 </html>
 `;

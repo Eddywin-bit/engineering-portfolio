@@ -1834,3 +1834,20 @@ Outside the repo, and only the owner can do these:
   2026-08-06 rule. The long engineering write-ups (normalised coordinates,
   PDF sizing, privacy design, basemap ranged downloads) are in git history if
   wanted again. The home page cards were left exactly as they were.
+
+- 2026-12-19: **No more animated scroll when arriving or going back.**
+  Owner: going back to the home page "scrolls down fast to the current page,
+  it should just appear there". Cause: `html{scroll-behavior:smooth}` on the
+  home page and both page templates, which animates every scroll the browser
+  makes for you, including restoring position on Back and jumping to a hash
+  on arrival (`/#crafts` from a case study back link).
+
+  Removed from all three. Smooth scrolling now happens only when a visitor
+  taps an in-page link on the home page, through a small delegated click
+  handler (respects reduced motion, updates the hash with replaceState). The
+  case study and journal back link (`[data-back]`) calls `history.back()` when
+  the visitor came from the home page, so the browser restores their exact
+  position; otherwise it follows its href. Verified by sampling scrollY every
+  40ms after Back, browser Back and a direct `/#crafts` load at 390 and 1440:
+  constant from the first sample, no animation. Do not put
+  `scroll-behavior:smooth` back on `html`.
