@@ -1750,3 +1750,26 @@ Outside the repo, and only the owner can do these:
   The script block is wrapped in its own function: an earlier `var show`
   in it silently replaced a variable of the same name used by the page's
   chrome script. Keep new page code scoped the same way.
+
+- 2026-12-19: **Journal is off the site**, and the share card is redrawn.
+
+  Journal: the owner keeps that writing on LinkedIn (under volunteering), so
+  the one post, `content/engineering/journal/empowering-the-next-gen.json`,
+  is deleted (recoverable from git) and its page with it. `journal()` in
+  build-home.js now emits `<style>#journal{display:none}</style>` when there
+  are no posts, the same pattern `#work` uses, so **publishing a post in the
+  panel brings the section back by itself**; re-add the "Journal" link to nav
+  and footer if that happens. The CMS collections are kept for that reason.
+  `vercel.json` sends the old post URL to `/` with a temporary (307)
+  redirect, temporary in case the post returns.
+
+  Share card: `og-engineering.png` (Clash Display, old "Mining · Geotechnical
+  · Oil & Gas" positioning) is replaced by **`og-home.jpg`**, 1200x630:
+  Inter Tight, the hero line "Turning raw data into clear decisions" with the
+  teal emphasis, three skill chips, and his own 3D Ghana map on the right.
+  Rendered by screenshotting an HTML page in headless Chrome over http from
+  the repo root. The file was **renamed on purpose**: LinkedIn and WhatsApp
+  cache previews by image URL, so overwriting the old file would have kept
+  showing the old card. Every reference (head tags, case study fallback,
+  journal fallback) points at the new name. To refresh a cached LinkedIn
+  preview, run the URL through linkedin.com/post-inspector.

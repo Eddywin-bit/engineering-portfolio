@@ -517,11 +517,11 @@ function buildJournalPages(journal, posts) {
       ? '/' + ogFile
       : /\.(jpe?g|png)$/i.test(img)
         ? img
-        : '/og-engineering.png';
+        : '/og-home.jpg';
     const ogUrl = abs(ogPath);
     // Only declare dimensions for the images we know are 1200x630. Stating
     // them for an arbitrary CMS upload would tell the scraper the wrong shape.
-    const ogSized = ogPath.startsWith('/images/og/') || ogPath === '/og-engineering.png';
+    const ogSized = ogPath.startsWith('/images/og/') || ogPath === '/og-home.jpg';
     const ogDims = ogSized
       ? `\n  <meta property="og:image:width" content="1200" />` +
         `\n  <meta property="og:image:height" content="630" />`
@@ -706,14 +706,14 @@ function buildEngineering() {
     `  <meta property="og:url" content="${attr(SITE)}/" />\n` +
     `  <meta property="og:title" content="${attr(meta.title)}" />\n` +
     `  <meta property="og:description" content="${attr(meta.description)}" />\n` +
-    `  <meta property="og:image" content="${attr(SITE)}/og-engineering.png" />\n` +
+    `  <meta property="og:image" content="${attr(SITE)}/og-home.jpg" />\n` +
     `  <meta property="og:image:width" content="1200" />\n` +
     `  <meta property="og:image:height" content="630" />\n` +
     `  <meta property="og:image:alt" content="${attr(meta.title)}" />\n\n` +
     `  <meta name="twitter:card" content="summary_large_image" />\n` +
     `  <meta name="twitter:title" content="${attr(meta.title)}" />\n` +
     `  <meta name="twitter:description" content="${attr(meta.description)}" />\n` +
-    `  <meta name="twitter:image" content="${attr(SITE)}/og-engineering.png" />`;
+    `  <meta name="twitter:image" content="${attr(SITE)}/og-home.jpg" />`;
 
   return applyRegions('index.html', regions);
 }
@@ -1306,9 +1306,9 @@ function buildCaseStudyPages(items) {
       ? '/' + ogFile
       : /\.(jpe?g|png)$/i.test(hero)
         ? hero
-        : '/og-engineering.png';
+        : '/og-home.jpg';
     const ogUrl = abs(ogPath);
-    const ogSized = ogPath.startsWith('/images/og/') || ogPath === '/og-engineering.png';
+    const ogSized = ogPath.startsWith('/images/og/') || ogPath === '/og-home.jpg';
     const ogDims = ogSized
       ? `\n  <meta property="og:image:width" content="1200" />` +
         `\n  <meta property="og:image:height" content="630" />`

@@ -383,6 +383,9 @@ function certs(s) {
 }
 
 function journal(j, posts) {
+  /* No posts means no section: the owner keeps this writing on LinkedIn.
+     Publishing a post in the panel brings the section back by itself. */
+  if (!list(posts).length) return `<style>#journal{display:none}</style>`;
   const cards = list(posts)
     .map(
       (p) =>
