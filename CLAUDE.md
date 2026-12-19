@@ -1673,3 +1673,13 @@ Outside the repo, and only the owner can do these:
   renders full column width (`.feature`, max 92vh, contain on the map's navy),
   instead of falling into `.shots`, which put a single map into a three-across
   phone-screenshot slot. Two or more captioned images still make `.shots`.
+
+- 2026-12-19: **Case study and journal pages now match the redesigned home
+  page.** They had kept the old look (Clash Display, emerald #0F766E, warm
+  #FAFAF8 background), so clicking "View case study" felt like a different
+  site. Only the tokens at the top of `CASE_STUDY_CSS` and `JOURNAL_CSS`
+  changed, plus the header and footer: Inter Tight from Google Fonts, teal
+  #14726C, white background, the same 70px glass top bar, and the near-black
+  footer. The Clash preload is gone from both templates; `fonts/clash-display-var.woff2`
+  is no longer referenced by any generated page. Location dropped from the page
+  footer, matching the home page. `/designs/` is untouched, deliberately.
