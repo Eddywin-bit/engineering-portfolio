@@ -1,11 +1,11 @@
 {
   "badge": "AI Crafts",
   "title": "Things I Built With AI",
-  "subtitle": "Small apps and systems I designed and built with AI tools. Open one and try it.",
+  "subtitle": "Small apps I designed and built with AI tools.",
   "items": [
     {
       "title": "Certificate Studio",
-      "text": "A spreadsheet and a design go in, and every attendee’s print-ready certificate comes out. Built for the AusIMM Tarkwa Student Chapter, which needed 500+ named certificates for its 11th Annual Conference.",
+      "text": "Turns one spreadsheet into hundreds of print-ready, named certificates.",
       "image": "/images/certibatch/card.webp",
       "image_alt": "Certificate Studio with the AusIMM Tarkwa chapter's certificate designs",
       "href": "/case-studies/certibatch",
@@ -18,7 +18,7 @@
     },
     {
       "title": "GeoField",
-      "text": "An offline Android app that tells a geologist which rock unit they are standing on from GPS alone, with no signal needed, and turns field observations into structured notes. Built for KNUST geology students.",
+      "text": "Tells you which rock unit you are standing on from GPS, fully offline.",
       "image": "/images/geofield/card.webp",
       "image_alt": "GeoField app screens: Ghana geology map, Locate, and Log Observation",
       "href": "/case-studies/geofield",
