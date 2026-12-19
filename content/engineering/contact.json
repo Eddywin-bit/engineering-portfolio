@@ -1,10 +1,26 @@
 {
-  "title": "Let's talk.",
-  "intro": "Whether it's a project, a collaboration, or a conversation about the work, my inbox is open.",
-  "links": [
-    { "label": "Email", "href": "mailto:gyasiedwin14@gmail.com", "style": "primary", "icon": "arrow-right", "new_tab": false, "download": false },
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/edwin-gyasi", "style": "ghost", "icon": "arrow-up-right", "new_tab": true, "download": false },
-    { "label": "CV", "href": "", "file": "", "style": "ghost", "icon": "arrow-up-right", "new_tab": false, "download": true },
-    { "label": "Eon Designs", "href": "/designs/", "style": "ghost", "icon": "arrow-up-right", "new_tab": true, "download": false }
+  "title": "Bring your data.\nGet clear answers",
+  "text": "Open to data analyst and GIS roles · Remote or on site · Replies within a day",
+  "button_label": "Email me",
+  "button_href": "mailto:gyasiedwin14@gmail.com",
+  "cv_label": "Download CV",
+  "cv_file": "",
+  "chat_label": "Chat with me",
+  "chat_links": [
+    {
+      "icon": "youtube",
+      "label": "YouTube, Build With Gyasi",
+      "href": "https://www.youtube.com/results?search_query=Build+With+Gyasi"
+    },
+    {
+      "icon": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/edwin-gyasi"
+    },
+    {
+      "icon": "email",
+      "label": "Email",
+      "href": "mailto:gyasiedwin14@gmail.com"
+    }
   ]
 }

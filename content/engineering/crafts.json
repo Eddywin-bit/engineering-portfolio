@@ -1,0 +1,20 @@
+{
+  "badge": "AI Crafts",
+  "title": "Things I Built With AI",
+  "subtitle": "Small apps and systems I designed and built with AI tools. Open one and try it.",
+  "items": [
+    {
+      "title": "Certificate Studio",
+      "text": "A spreadsheet and a design go in, and every attendee’s print-ready certificate comes out. Built for the AusIMM Tarkwa Student Chapter, which needed 500+ named certificates for its 11th Annual Conference.",
+      "image": "/images/certibatch/card.webp",
+      "image_alt": "Certificate Studio with the AusIMM Tarkwa chapter's certificate designs",
+      "href": "/case-studies/certibatch",
+      "link_label": "See how it works",
+      "tools": [
+        "Python",
+        "FastAPI",
+        "React"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "badge": "What I do",
+  "title": "Collecting data is the easy part.\nMaking it useful is the job",
+  "items": [
+    {
+      "title": "Data cleaning & prep",
+      "text": "Messy exports, field sheets and lab logs turned into one tidy, documented dataset."
+    },
+    {
+      "title": "Dashboards & KPIs",
+      "text": "Excel and Power BI reports that lead with the number that matters."
+    },
+    {
+      "title": "Spatial analysis",
+      "text": "Maps, overlays and site comparisons where location changes the answer."
+    },
+    {
+      "title": "Geotechnical reporting",
+      "text": "SPT and lab results corrected, profiled and written up for engineers."
+    },
+    {
+      "title": "Automation",
+      "text": "Repetitive jobs, like 500 named certificates, done in minutes."
+    },
+    {
+      "title": "Data storytelling",
+      "text": "StoryMaps, decks and one-page briefs that non-technical teams act on."
+    }
+  ]
+}

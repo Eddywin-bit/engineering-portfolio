@@ -1,0 +1,36 @@
+{
+  "badge": "Where it applies",
+  "title": "Find Your Sector",
+  "items": [
+    {
+      "title": "Mining & Exploration",
+      "text": "Production, grade, assay and supply data.",
+      "icon": "pick"
+    },
+    {
+      "title": "Geotechnical Engineering",
+      "text": "Borehole logs, SPT results and lab tests.",
+      "icon": "layers"
+    },
+    {
+      "title": "Water & River Basins",
+      "text": "Streamflow, dams and water risk.",
+      "icon": "drop"
+    },
+    {
+      "title": "Construction Materials",
+      "text": "Material test results and quality records.",
+      "icon": "build"
+    },
+    {
+      "title": "Environment",
+      "text": "Monitoring data, land cover and site impact.",
+      "icon": "leaf"
+    },
+    {
+      "title": "Public Works",
+      "text": "Infrastructure, permits and asset records.",
+      "icon": "city"
+    }
+  ]
+}

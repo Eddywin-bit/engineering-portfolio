@@ -1564,138 +1564,82 @@
         );
       };
 
-      E.nav = function (d) {
-        return h('div', {},
-          h('p', { className: 'sec-eyebrow' }, 'Navigation'),
-          h('div', { className: 'navbar' },
-            h('span', { className: 'brand' }, d.brand || 'Brand'),
-            h('span', { className: 'links' }, list(d.links).map(function (l) {
-              return h('span', { key: key() }, txt(l));
-            })),
-            h('span', { className: 'cta' }, d.cta_label || 'CTA')
-          )
+      /* Home page redesign, December 2026. The live sections are scroll
+         pinned and animated, which a preview pane cannot reproduce, so every
+         engineering section previews as a clear outline of its content in
+         page order: heading, then one card per list item. It shows exactly
+         what will be published, and it cannot fall out of step with the
+         page's CSS because it borrows none of it. */
+      var OUT_SKIP = { badge: 1, title: 1, subtitle: 1 };
+      var COLOUR = { gold: '#D3A032', violet: '#7A62D6', cyan: '#3BB3CF', clay: '#C7764A', teal: '#14726C', green: '#2EB34F', lime: '#7E9B2A' };
+      function lines(s) {
+        return String(s || '').split(/\n+/).map(function (t, i) {
+          return [i ? h('br', { key: key() }) : null, t];
+        });
+      }
+      function pill(text) {
+        return h('span', { style: { display: 'inline-block', background: '#E6F3EE', color: '#0E1513', borderRadius: 999, padding: '6px 14px', fontSize: 13 } }, text);
+      }
+      function outCard(item, props) {
+        if (item == null || typeof item !== 'object') {
+          return h('span', { key: key(), style: { display: 'inline-block', border: '1px solid #CFE3DC', borderRadius: 999, padding: '4px 10px', margin: '0 6px 6px 0', fontSize: 13 } }, txt(item));
+        }
+        var img = media(props, item.image || item.portrait);
+        var name = item.title || item.label || item.name || '';
+        var body = item.text || item.description || '';
+        var extra = Object.keys(item).filter(function (k) {
+          return ['image', 'portrait', 'title', 'label', 'name', 'text', 'description', 'image_alt'].indexOf(k) < 0 && item[k] !== '' && item[k] != null;
+        });
+        return h('div', { key: key(), style: { border: '1px solid #E1EEE9', borderRadius: 16, padding: 14, margin: '0 0 12px', background: '#fff' } },
+          img ? h('img', { src: img, alt: '', style: { width: '100%', maxHeight: 180, objectFit: 'cover', borderRadius: 10, marginBottom: 10 } }) : null,
+          item.colour ? h('span', { style: { display: 'inline-block', width: 12, height: 12, borderRadius: 4, background: COLOUR[item.colour] || '#ccc', marginRight: 8, verticalAlign: 'middle' } }) : null,
+          name ? h('strong', { style: { fontSize: 16 } }, name) : null,
+          item.status ? h('span', { style: { marginLeft: 8, fontSize: 12, background: '#FDF0E3', color: '#8A4B12', borderRadius: 999, padding: '2px 8px' } }, item.status) : null,
+          body ? h('p', { style: { margin: '6px 0 0', color: '#5A6864', fontSize: 14, lineHeight: 1.5 } }, body) : null,
+          extra.length ? h('p', { style: { margin: '8px 0 0', color: '#7C8A85', fontSize: 12 } }, extra.map(function (k) {
+            var v = js(item[k]);
+            if (Array.isArray(v)) v = v.map(function (x) { return typeof x === 'object' ? (x.label || x.title || '') : x; }).join(', ');
+            return k.replace(/_/g, ' ') + ': ' + v;
+          }).join('   ·   ')) : null
         );
-      };
-
-      /* The live hero splits the headline on spaces: word one left of the
-         portrait, word two right of it, anything after that hidden but still
-         read by Google. Mirrored here so the panel shows what will ship. */
-      E.hero = function (d, props) {
-        var parts = String(d.headline || '').trim().replace(/[.\s]+$/, '').split(/\s+/);
-        var portrait = media(props, d.portrait);
-        return h('div', {},
-          h('div', { className: 'hero-mark' + (portrait ? '' : ' no-portrait') },
-            h('div', { className: 'hero-side' },
-              h('p', { className: 'hero-eyebrow' }, d.eyebrow_left || ''),
-              h('h1', { className: 'hero-part' }, em(parts[0], 'Name'))
-            ),
-            portrait ? h('img', { className: 'hero-portrait', src: portrait, alt: '' }) : null,
-            h('div', { className: 'hero-side' },
-              h('p', { className: 'hero-eyebrow' }, d.eyebrow_right || ''),
-              h('h1', { className: 'hero-part' }, parts[1] || ''),
-              parts.length > 2 ? h('p', { className: 'hero-rest' }, parts.slice(2).join(' ') + ' (hidden on the page)') : null
-            )
-          ),
-          h('p', { className: 'hero-sub' }, em(d.subline, 'Sub-headline')),
-          buttons(list(d.buttons))
-        );
-      };
-
-      E.about = function (d) {
-        var stats = list(d.stats);
-        return h('div', {},
-          eyebrowTitleSub(d),
-          h('div', { className: 'prose' }, list(d.paragraphs).map(function (p) {
-            return h('p', { key: key(), dangerouslySetInnerHTML: { __html: txt(p) } });
-          })),
-          stats.length
-            ? h('div', { className: 'stats' }, stats.map(function (s) {
-                return h('div', { className: 'stat', key: key() },
-                  h('p', { className: 'n' }, s.number, s.plus ? h('span', { className: 'plus' }, '+') : null),
-                  h('p', { className: 'lbl' }, s.label_line_1, s.label_line_2 ? h('br') : null, s.label_line_2)
-                );
-              }))
-            : null
-        );
-      };
-
-      E.projects = function (d, props) {
-        var strip = js(d.eon_strip) || {};
-        return h('div', {},
-          eyebrowTitleSub(d),
-          h('div', { className: 'cards' }, list(d.items).map(function (p) {
-            var src = media(props, p.image);
-            return h('div', { className: 'project-card', key: key() },
-              h('div', { className: 'project-visual' },
-                src ? h('img', { src: src, alt: p.image_alt || '' }) : 'No image'
-              ),
-              p.category ? h('p', { className: 'project-cat' }, h('span', { className: 'pin' }), p.category) : null,
-              h('h3', { className: 'project-title' }, em(p.title, 'Untitled project')),
-              h('p', { className: 'project-desc' }, p.description || ''),
-              list(p.tools).length
-                ? h('div', { className: 'project-tools' }, list(p.tools).map(function (t) {
-                    return h('span', { key: key() }, txt(t));
-                  }))
-                : null,
-              h('p', { className: 'project-arrow' }, (p.link_label || 'View project') + ' →')
-            );
-          })),
-          strip.enabled !== false && (strip.title || strip.description)
-            ? h('div', { className: 'eon-strip' },
-                strip.eyebrow ? h('p', { className: 'sec-eyebrow' }, strip.eyebrow) : null,
-                h('h3', { className: 'eon-title' }, strip.title || ''),
-                h('p', { className: 'eon-desc' }, strip.description || ''),
-                h('p', { className: 'eon-link' }, (strip.link_label || 'Visit') + ' →')
-              )
-            : null
-        );
-      };
-
-      E.skills = function (d) {
-        return h('div', {},
-          eyebrowTitleSub(d),
-          list(d.blocks).map(function (b) {
-            var theme = (b.theme || 'emerald').toLowerCase();
-            return h('div', { className: 'skill-block ' + theme, key: key() },
-              h('h3', {}, em(b.heading, 'Untitled block')),
-              b.note ? h('p', { className: 'skill-note' }, b.note) : null,
-              h('div', { className: 'badges' }, list(b.badges).map(function (x) {
-                return h('span', { className: 'badge', key: key() }, txt(x));
-              }))
-            );
+      }
+      function Outline(d, props) {
+        var keys = Object.keys(d).filter(function (k) { return !OUT_SKIP[k]; });
+        return h('div', { style: { fontFamily: 'Inter, system-ui, sans-serif', color: '#0E1513' } },
+          d.badge ? pill(d.badge) : null,
+          d.title ? h('h1', { style: { fontFamily: "'Inter Tight', sans-serif", fontSize: 34, lineHeight: 1.1, letterSpacing: '-0.03em', margin: '16px 0 8px' } }, lines(d.title)) : null,
+          d.subtitle ? h('p', { style: { color: '#5A6864', margin: '0 0 18px' } }, d.subtitle) : null,
+          keys.map(function (k) {
+            var v = js(d[k]);
+            var label = h('p', { key: key(), style: { margin: '18px 0 8px', fontSize: 12, textTransform: 'uppercase', letterSpacing: '.08em', color: '#7C8A85' } }, k.replace(/_/g, ' '));
+            if (Array.isArray(v)) {
+              return h('div', { key: key() }, label, v.length ? v.map(function (it) { return outCard(it, props); }) : h('p', {}, 'Nothing added yet.'));
+            }
+            if (v && typeof v === 'object') return h('div', { key: key() }, label, outCard(v, props));
+            return h('div', { key: key() }, label, h('p', { style: { margin: 0, whiteSpace: 'pre-line' } }, txt(v) || '—'));
           })
         );
-      };
+      }
 
-      /* Role, organisation and dates only. Descriptions were removed from this
-         section on the live page; the long form lives on LinkedIn. */
-      E.experience = function (d) {
-        var title = String(d.title || '').trim();
-        var cut = title.lastIndexOf(' ');
-        return h('div', {},
-          h('p', { className: 'sec-eyebrow' }, d.eyebrow || ''),
-          h('h2', { className: 'sec-title' },
-            cut < 0 ? em(title, 'Section Title') : title.slice(0, cut) + ' ',
-            cut < 0 ? null : h('span', { className: 'accent' }, title.slice(cut + 1))
-          ),
-          h('p', { className: 'sec-sub' }, d.subtitle || ''),
-          h('div', { className: 'timeline' }, list(d.entries).map(function (e) {
-            return h('div', { className: 'exp-row', key: key() },
-              h('div', {},
-                h('h3', { className: 'exp-role' }, em(e.role, 'Role')),
-                h('p', { className: 'exp-org' }, e.org || '')
-              ),
-              h('p', { className: 'exp-date' }, e.date || '')
-            );
-          }))
+      E.hero = function (d, props) {
+        var portrait = media(props, d.portrait);
+        var words = list(d.words).map(txt);
+        return h('div', { style: { textAlign: 'center', fontFamily: 'Inter, system-ui, sans-serif', background: '#F3F9F6', borderRadius: 24, padding: '36px 18px' } },
+          portrait ? h('img', { src: portrait, alt: '', style: { width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', border: '3px solid #fff' } }) : null,
+          h('div', { style: { margin: '18px 0' } }, pill(d.badge || '')),
+          h('h1', { style: { fontFamily: "'Inter Tight', sans-serif", fontSize: 34, lineHeight: 1.15, letterSpacing: '-0.03em', margin: 0 } },
+            d.line_1 || '', h('br'),
+            h('span', { style: { fontFamily: 'monospace', fontWeight: 900 } }, words[0] || ''),
+            '  ●●●●●  ', d.end_word || ''),
+          words.length > 1 ? h('p', { style: { color: '#7C8A85', fontSize: 13 } }, 'Cycles through: ' + words.join(', ')) : null,
+          h('p', { style: { color: '#6B7773', maxWidth: 520, margin: '16px auto 0' } }, d.subline || '')
         );
       };
+      ['nav', 'projects', 'skills', 'services', 'crafts', 'sectors', 'certs', 'contact', 'footer'].forEach(function (n) { E[n] = Outline; });
 
       /* "8. Journal Section" is now only the heading above the grid; the
          posts live in the journal_posts folder collection below. */
-      E.journal = function (d) {
-        return h('div', {}, eyebrowTitleSub(d));
-      };
+      E.journal = function (d, props) { return Outline(d, props); };
 
       /* Dates are stored ISO so they sort; the site prints "Dec 09, 2025", so
          the preview must too or it drifts from the page it is previewing. */
@@ -1800,27 +1744,6 @@
             }
             return h('p', { key: key() }, b.replace(/\n/g, ' '));
           }))
-        );
-      };
-
-      E.contact = function (d) {
-        return h('div', {},
-          h('h1', { className: 'sec-title' }, em(d.title, 'Contact')),
-          h('p', { className: 'sec-sub' }, d.intro || ''),
-          buttons(list(d.links))
-        );
-      };
-
-      E.footer = function (d) {
-        return h('div', {},
-          h('p', { className: 'sec-eyebrow' }, 'Footer'),
-          h('div', { className: 'footer' },
-            h('p', { className: 'fb' }, em(d.brand, 'Brand')),
-            h('p', { className: 'fn' }, d.note || ''),
-            h('div', { className: 'socials' }, list(d.socials).map(function (s) {
-              return h('span', { key: key() }, txt(s) || s.network || 'Link');
-            }))
-          )
         );
       };
 
@@ -2054,7 +1977,8 @@
 
       [
         'meta', 'nav', 'hero', 'about', 'projects', 'skills',
-        'experience', 'contact', 'footer', 'works', 'vault', 'journal',
+        'services', 'crafts', 'sectors', 'certs',
+        'contact', 'footer', 'works', 'vault', 'journal',
         'journal_posts',
         'case_studies',
         'engineering', 'designs',

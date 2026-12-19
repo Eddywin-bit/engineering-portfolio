@@ -66,8 +66,10 @@ collections:
     label: Engineering Site
     label_singular: Engineering Section
     description: >-
-      Every editable section of the main portfolio at edwingyasi.online.
+      Every editable section of the main portfolio at edwingyasi.me.
       Each entry below is one section of the page, top to bottom.
+      Colours, icons and pictures are picked from lists, so there is
+      nothing to type in code.
     files:
       - name: meta
         label: 1. Page Title & SEO
@@ -75,340 +77,338 @@ collections:
         description: Browser tab title and the description Google shows.
         fields:
           - { label: Browser Tab Title, name: title, widget: string }
-          - {
-              label: Search Description,
-              name: description,
-              widget: text,
-              hint: Roughly 150–160 characters. This is the grey text under your link on Google.,
-            }
+          - label: Search Description
+            name: description
+            widget: text
+            hint: Roughly 150 to 160 characters. This is the grey text under your link on Google.
 
       - name: nav
-        label: 2. Navigation Bar
+        label: 2. Navigation & Menu
         file: content/engineering/nav.json
+        description: >-
+          The phone menu, the glass bar at the top on phones and the dark
+          dock at the bottom on computers all use these links.
         fields:
-          - { label: Brand Name, name: brand, widget: string }
+          - { label: Your Name (top bar), name: brand, widget: string }
           - label: Menu Links
             name: links
             widget: list
             label_singular: Link
-            summary: '{{fields.label}}  →  {{fields.href}}'
+            summary: '{{fields.label}} → {{fields.href}}'
             fields:
               - { label: Label, name: label, widget: string }
-              - {
-                  label: Link Target,
-                  name: href,
-                  widget: string,
-                  hint: 'Use #about, #work, #skills, #experience or #contact to jump down the page.',
-                }
-          - { label: Button Label, name: cta_label, widget: string }
-          - { label: Button Target, name: cta_href, widget: string, default: '#contact' }
-          - label: Location
-            name: location
+              - label: Goes To
+                name: href
+                widget: string
+                hint: A section like #work or #journal, a page like /designs/, or a full web address.
+          - { label: Dock Button Label, name: cta_label, widget: string }
+          - label: Dock Button Goes To
+            name: cta_href
+            widget: string
+            default: '#contact'
+            hint: The menu link with this same address is left out of the dock so it is not shown twice.
+          - label: LinkedIn Address (phone menu)
+            name: linkedin
             widget: string
             required: false
-            hint: Shown beside your name on desktop and in the phone menu.
-          - label: Timezone Label
-            name: timezone
-            widget: string
-            required: false
-            default: 'GMT+0'
-            hint: Printed next to the clock in the phone menu. Just the label.
+            hint: Shown as a big LinkedIn link under the menu. Leave empty to hide it.
+          - { label: Time Zone Label, name: timezone, widget: string, default: GMT+0 }
 
       - name: hero
         label: 3. Hero
         file: content/engineering/hero.json
-        description: The first screen visitors see.
         fields:
-          - label: Headline
-            name: headline
-            widget: string
-            hint: >-
-              Your full name. The first two words are set large either side of
-              your photo; anything after them stays readable to Google but is
-              not shown.
-          - label: Portrait Photo
+          - label: Portrait
             name: portrait
             widget: image
             required: false
-            hint: >-
-              Upright photo, roughly 3 wide by 4 tall. Sits between your first
-              and last name on desktop and above them on phones. Keep it under
-              1 MB or the panel cannot preview it. Leave empty and the two
-              names simply close up.
-          - label: Label, Left of Name
-            name: eyebrow_left
-            widget: string
-            required: false
-            hint: Small line above your first name, e.g. Geological Engineer.
-          - label: Label, Right of Name
-            name: eyebrow_right
-            widget: string
-            required: false
-            hint: Small line above your surname. Desktop only.
-          - { label: Sub-headline, name: subline, widget: text }
-          - label: Buttons
-            name: buttons
+            hint: A square photo of you, under 1 MB. Leave empty to hide the circle.
+          - { label: Label Under The Photo, name: badge, widget: string }
+          - { label: Headline First Line, name: line_1, widget: string }
+          - label: Changing Words
+            name: words
             widget: list
-            label_singular: Button
-            summary: '{{fields.label}} ({{fields.style}})'
-            fields:
-              - { label: Label, name: label, widget: string }
-              - label: Link
-                name: href
-                widget: string
-                required: false
-                hint: >-
-                  A web address, or #work to jump to a section on this page.
-                  Leave empty if you are uploading a file below instead.
-              - label: Or upload a file
-                name: file
-                widget: file
-                required: false
-                hint: >-
-                  For a CV or any other document. Use this instead of Link, not
-                  as well. A button with neither is hidden from the site, so it
-                  can wait here until you have the file.
-              - {
-                  label: Style,
-                  name: style,
-                  widget: select,
-                  options: [primary, ghost],
-                  default: ghost,
-                }
-              - {
-                  label: Arrow Icon,
-                  name: icon,
-                  widget: select,
-                  options: [arrow-right, arrow-up-right],
-                  default: arrow-right,
-                }
-              - { label: Open in New Tab, name: new_tab, widget: boolean, default: false }
-              - { label: Download File, name: download, widget: boolean, default: false }
-
-      - name: about
-        label: 4. About
-        file: content/engineering/about.json
-        fields:
-          - { label: Eyebrow, name: eyebrow, widget: string }
-          - { label: Section Title, name: title, widget: string }
-          - label: Stat Counters
-            name: stats
-            widget: list
-            label_singular: Stat
-            summary: '{{fields.number}}+ — {{fields.label_line_1}} {{fields.label_line_2}}'
-            fields:
-              - { label: Number, name: number, widget: string }
-              - { label: Show “+” After Number, name: plus, widget: boolean, default: true }
-              - { label: Caption Line 1, name: label_line_1, widget: string }
-              - { label: Caption Line 2, name: label_line_2, widget: string }
-          - label: Paragraphs
-            name: paragraphs
-            widget: list
-            label_singular: Paragraph
-            hint: '<strong>text</strong> makes a phrase bold.'
-            field: { label: Paragraph, name: paragraph, widget: text }
+            field: { label: Word, name: word, widget: string }
+            hint: These cycle in dotted letters before the tool icons. Keep each one short.
+          - { label: Headline Last Word, name: end_word, widget: string }
+          - { label: Sentence Under The Headline, name: subline, widget: text }
 
       - name: projects
-        label: 5. Projects & Case Studies
+        label: 4. Projects (scrolling showcase)
         file: content/engineering/projects.json
+        description: >-
+          Each project gets a coloured card and an icon in the round dock
+          under it. Visitors move between projects by scrolling or by
+          tapping an icon. Drag to reorder.
         fields:
-          - { label: Eyebrow, name: eyebrow, widget: string }
-          - { label: Section Title, name: title, widget: string }
-          - { label: Section Subtitle, name: subtitle, widget: text }
-          - label: Project Cards
+          - label: Projects
             name: items
             widget: list
             label_singular: Project
             summary: '{{fields.title}}'
             fields:
               - { label: Title, name: title, widget: string }
-              - { label: Category, name: category, widget: string }
-              - { label: Description, name: description, widget: text }
-              - {
-                  label: Card Image,
-                  name: image,
-                  widget: image,
-                  hint: "Drag a file in, or paste an image URL.",
-                }
-              - {
-                  label: Image Alt Text,
-                  name: image_alt,
-                  widget: string,
-                  hint: Describes the image for screen readers and Google.,
-                }
-              # Block style, not { flow } style: a YAML block scalar (>-)
-              # cannot be used inside a flow mapping, and doing so throws a
-              # parse error that takes the whole admin panel down.
-              - label: Links To
-                name: href
+              - { label: Small Label (e.g. Power BI Dashboard), name: label, widget: string }
+              - label: Status Tag
+                name: status
                 widget: string
                 required: false
                 hint: >-
-                  Optional. Leave EMPTY unless the page already exists, and the
-                  card simply will not be clickable. An existing case study
-                  looks like case-studies/geofield.html. A full address starting
-                  with https:// also works and opens in a new tab.
-              - label: Link Label
-                name: link_label
-                widget: string
+                  A small pill beside the label. Use "Concept" for a project
+                  you have not built yet, "In progress" for one you are still
+                  doing, and "Sample figures" when the picture shows example
+                  numbers. Clear it once the project and its numbers are real.
+              - { label: Description, name: text, widget: text }
+              - label: Picture
+                name: visual
+                widget: select
+                options:
+                  - { label: 'Animated: gold dashboard', value: gold }
+                  - { label: 'Animated: minerals bars', value: minerals }
+                  - { label: 'Animated: river map', value: river }
+                  - { label: 'Animated: borehole chart', value: spt }
+                  - { label: 'Animated: bike-share charts', value: bike }
+                  - { label: My own image (upload below), value: image }
+                default: image
+              - label: Image
+                name: image
+                widget: image
                 required: false
-                default: Case Study
-                hint: Ignored when Links To is empty.
-              - label: Full Width Card
-                name: wide
-                widget: boolean
-                default: false
-                hint: >-
-                  Makes this card span the whole row. Use it on one card at
-                  most, otherwise the grid stops alternating.
-              - label: Tools & Methods
-                name: tools
-                widget: list
-                label_singular: Tool
-                required: false
-                field: { label: Tool, name: tool, widget: string }
-          - label: Eon Designs Spotlight
-            name: eon_strip
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Show This Block, name: enabled, widget: boolean, default: true }
-              - { label: Eyebrow, name: eyebrow, widget: string }
-              - { label: Title, name: title, widget: string }
-              - { label: Description, name: description, widget: text }
-              - { label: Link Label, name: link_label, widget: string }
-              - { label: Link URL, name: link_href, widget: string }
-
-      - name: skills
-        label: 6. Skills & Certifications
-        file: content/engineering/skills.json
-        fields:
-          - { label: Eyebrow, name: eyebrow, widget: string }
-          - { label: Section Title, name: title, widget: string }
-          - { label: Section Subtitle, name: subtitle, widget: text }
-          - label: Skill Blocks
-            name: blocks
-            widget: list
-            label_singular: Skill Block
-            summary: '{{fields.heading}}'
-            fields:
-              - { label: Heading, name: heading, widget: string }
-              - { label: Note, name: note, widget: string }
-              - {
-                  label: Colour Theme,
-                  name: theme,
-                  widget: select,
-                  options: [emerald, dark, gold, certifications],
-                }
-              - {
-                  label: Icon,
-                  name: icon,
-                  widget: select,
-                  options: [layers, code, palette, check-circle],
-                }
-              - label: Badges
-                name: badges
-                widget: list
-                label_singular: Badge
-                field: { label: Badge, name: badge, widget: string }
-
-      - name: experience
-        label: 7. Experience
-        file: content/engineering/experience.json
-        fields:
-          - { label: Eyebrow, name: eyebrow, widget: string }
-          - label: Section Title
-            name: title
-            widget: string
-            hint: The last word is shown in green, so "Work Experience" reads with "Experience" highlighted.
-          - { label: Section Subtitle, name: subtitle, widget: text }
-          - label: Roles
-            name: entries
-            widget: list
-            label_singular: Role
-            summary: '{{fields.role}} — {{fields.org}}'
-            fields:
-              - { label: Date Range, name: date, widget: string }
-              - { label: Role, name: role, widget: string }
-              - { label: Organisation, name: org, widget: string }
-
-      - name: journal
-        label: 8. Journal Section
-        file: content/engineering/journal.json
-        description: >-
-          Only the heading above the journal on the home page. The posts
-          themselves are in "9. Journal Posts".
-        fields:
-          - { label: Eyebrow, name: eyebrow, widget: string }
-          - { label: Section Title, name: title, widget: string }
-          - { label: Section Subtitle, name: subtitle, widget: text }
-
-      - name: contact
-        label: 9. Contact
-        file: content/engineering/contact.json
-        fields:
-          - { label: Heading, name: title, widget: string }
-          - { label: Intro Text, name: intro, widget: text }
-          - label: Buttons
-            name: links
-            widget: list
-            label_singular: Button
-            summary: '{{fields.label}}'
-            fields:
-              - { label: Label, name: label, widget: string }
+                hint: Only used when Picture is "My own image". Landscape, under 1 MB.
+              - { label: Image Description (for screen readers), name: image_alt, widget: string, required: false }
+              - label: Colour
+                name: colour
+                widget: select
+                options: [gold, violet, cyan, clay, teal, green]
+                default: teal
+              - label: Dock Icon
+                name: icon
+                widget: select
+                options: [gem, layers, waves, borehole, award, bike, chart, map, grid, database, code, pick, drop, build, leaf, city]
+                default: chart
               - label: Link
                 name: href
                 widget: string
                 required: false
-                hint: >-
-                  Use mailto:you@example.com for email. Leave empty if you are
-                  uploading a file below instead.
-              - label: Or upload a file
-                name: file
-                widget: file
-                required: false
-                hint: >-
-                  For a CV or any other document. Use this instead of Link, not
-                  as well. A button with neither is hidden from the site, so it
-                  can wait here until you have the file.
-              - {
-                  label: Style,
-                  name: style,
-                  widget: select,
-                  options: [primary, ghost],
-                  default: ghost,
-                }
-              - {
-                  label: Arrow Icon,
-                  name: icon,
-                  widget: select,
-                  options: [arrow-right, arrow-up-right],
-                  default: arrow-up-right,
-                }
-              - { label: Open in New Tab, name: new_tab, widget: boolean, default: false }
-              - { label: Download File, name: download, widget: boolean, default: false }
+                hint: A case study like /case-studies/geotechnical, or a full web address. Leave empty and no link is shown.
+              - { label: Link Text, name: link_label, widget: string, default: View case study, required: false }
 
-      - name: footer
-        label: 10. Footer
-        file: content/engineering/footer.json
+      - name: skills
+        label: 5. Toolkit
+        file: content/engineering/skills.json
         fields:
-          - { label: Brand Name, name: brand, widget: string }
-          - { label: Copyright Note, name: note, widget: string }
-          - label: Social Icons
-            name: socials
+          - { label: Small Label, name: badge, widget: string }
+          - label: Heading
+            name: title
+            widget: text
+            hint: Press Enter to start a new line. Do not put a count in the heading, it goes out of date.
+          - label: Cards
+            name: cards
             widget: list
-            label_singular: Social Link
+            label_singular: Card
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - label: Picture
+                name: visual
+                widget: select
+                options:
+                  - { label: Spreadsheet, value: excel }
+                  - { label: Dashboard, value: powerbi }
+                  - { label: Map, value: gis }
+                  - { label: Soil core, value: field }
+                  - { label: Type and colours, value: design }
+                  - { label: Code, value: code }
+              - label: Colour
+                name: colour
+                widget: select
+                options: [gold, green, cyan, clay, violet, lime, teal]
+                default: teal
+              - label: Link Text
+                name: link_label
+                widget: string
+                required: false
+              - label: Link
+                name: href
+                widget: string
+                required: false
+                hint: Optional. The Visual Design card uses /designs/ to send people to Eon Designs.
+
+      - name: services
+        label: 6. What I Do
+        file: content/engineering/services.json
+        description: The cards slide sideways as visitors scroll. They are numbered automatically.
+        fields:
+          - { label: Small Label, name: badge, widget: string }
+          - { label: Heading, name: title, widget: text, hint: Press Enter to start a new line. }
+          - label: Cards
+            name: items
+            widget: list
+            label_singular: Card
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+
+      - name: crafts
+        label: 7. AI Crafts
+        file: content/engineering/crafts.json
+        description: Apps and small systems you built with AI tools, for people to open and try.
+        fields:
+          - { label: Small Label, name: badge, widget: string }
+          - { label: Heading, name: title, widget: string }
+          - { label: Intro, name: subtitle, widget: text, required: false }
+          - label: Apps
+            name: items
+            widget: list
+            label_singular: App
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Name, name: title, widget: string }
+              - { label: What It Does, name: text, widget: text }
+              - label: Screenshot
+                name: image
+                widget: image
+                required: false
+                hint: Landscape works best, under 1 MB.
+              - { label: Screenshot Description, name: image_alt, widget: string, required: false }
+              - label: Link
+                name: href
+                widget: string
+                required: false
+                hint: The live app or a page about it. Leave empty and the card is not clickable.
+              - { label: Link Text, name: link_label, widget: string, default: Open it, required: false }
+              - label: Tools Used
+                name: tools
+                widget: list
+                required: false
+                field: { label: Tool, name: tool, widget: string }
+
+      - name: sectors
+        label: 8. Sectors
+        file: content/engineering/sectors.json
+        fields:
+          - { label: Small Label, name: badge, widget: string }
+          - { label: Heading, name: title, widget: string }
+          - label: Sectors
+            name: items
+            widget: list
+            label_singular: Sector
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: string }
+              - label: Icon
+                name: icon
+                widget: select
+                options: [pick, layers, drop, build, leaf, city, map, chart, grid, database, waves, gem]
+                default: layers
+
+      - name: certs
+        label: 9. Certification
+        file: content/engineering/certs.json
+        fields:
+          - { label: Small Label, name: badge, widget: string }
+          - { label: Heading, name: title, widget: string }
+          - label: Certificates
+            name: items
+            widget: list
+            label_singular: Certificate
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Issuer, name: issuer, widget: string }
+              - label: Logo
+                name: logo
+                widget: select
+                options: [google, none]
+                default: none
+              - label: Certificate Image
+                name: image
+                widget: image
+                required: false
+                hint: A JPG or PNG of the certificate, under 1 MB. Without one the card shows the text only.
+              - { label: Image Description, name: image_alt, widget: string, required: false }
+              - label: Credential Link
+                name: href
+                widget: string
+                required: false
+                hint: Optional. Adds a "View credential" link.
+
+      - name: journal
+        label: 10. Journal Section
+        file: content/engineering/journal.json
+        description: >-
+          Only the heading above the journal on the home page. The posts
+          themselves are in "Journal Posts".
+        fields:
+          - { label: Small Label, name: badge, widget: string }
+          - { label: Heading, name: title, widget: string }
+          - { label: Intro, name: subtitle, widget: text, required: false }
+
+      - name: contact
+        label: 11. Contact & Chat Button
+        file: content/engineering/contact.json
+        fields:
+          - { label: Heading, name: title, widget: text, hint: Press Enter to start a new line. }
+          - { label: Text Under The Heading, name: text, widget: string, required: false }
+          - { label: Button Text, name: button_label, widget: string }
+          - label: Button Link
+            name: button_href
+            widget: string
+            hint: Use mailto:you@example.com for email.
+          - { label: CV Button Text, name: cv_label, widget: string, default: Download CV, required: false }
+          - label: CV File
+            name: cv_file
+            widget: file
+            required: false
+            hint: >-
+              Upload your CV as a PDF to show a second button beside Email me.
+              Leave empty and no CV button is shown. Note the repository is
+              public, so anything uploaded here can be downloaded by anyone,
+              including old versions. Use a CV without your phone number.
+          - label: Chat Button Tooltip
+            name: chat_label
+            widget: string
+            required: false
+            hint: The bubble beside the round button at the bottom right. Leave empty to hide it.
+          - label: Chat Button Links
+            name: chat_links
+            widget: list
+            label_singular: Link
             summary: '{{fields.label}}'
             fields:
-              - {
-                  label: Icon,
-                  name: icon,
-                  widget: select,
-                  options: [mail, linkedin, globe],
-                }
+              - label: Icon
+                name: icon
+                widget: select
+                options: [youtube, linkedin, email]
+              - { label: Name (read aloud by screen readers), name: label, widget: string }
               - { label: Link, name: href, widget: string }
-              - { label: Accessible Label, name: label, widget: string }
-              - { label: Open in New Tab, name: new_tab, widget: boolean, default: true }
+
+      - name: footer
+        label: 12. Footer
+        file: content/engineering/footer.json
+        fields:
+          - { label: Name, name: brand, widget: string }
+          - { label: Tagline Line 1, name: tagline_1, widget: string }
+          - { label: Tagline Line 2 (grey), name: tagline_2, widget: string }
+          - label: Link Columns
+            name: columns
+            widget: list
+            label_singular: Column
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Column Title, name: title, widget: string }
+              - label: Links
+                name: links
+                widget: list
+                label_singular: Link
+                summary: '{{fields.label}}'
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Goes To, name: href, widget: string }
+          - { label: Copyright Line, name: copyright, widget: string }
 
   # A FOLDER collection, not a list inside a file. This is deliberate:
   # each post is its own entry, so the editor gets a real "New Post"
@@ -465,7 +465,7 @@ collections:
   # the URL. These were three hand-written HTML pages until 2026-08-05.
   #
   # If you rename a file, the page's address changes with it, so update
-  # the matching card under "5. Projects & Case Studies" too.
+  # the matching link under "4. Projects" too.
   - name: case_studies
     label: Case Studies
     label_singular: Case Study
@@ -480,9 +480,8 @@ collections:
     description: >-
       One entry per case study. Use "New Case Study" to add one. Its page is
       built automatically at /case-studies/<file-name>. After adding one,
-      add a matching card under "5. Projects & Case Studies" so it appears
-      on the home page, and set that card's Link to
-      case-studies/<file-name>.
+      point a project under "4. Projects" (or an app under "7. AI Crafts")
+      at it by setting that entry's Link to /case-studies/<file-name>.
     fields:
       - { label: Title, name: title, widget: string, hint: The big heading at the top of the page. }
       - label: Category

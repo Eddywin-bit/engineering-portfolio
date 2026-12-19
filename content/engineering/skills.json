@@ -1,63 +1,54 @@
 {
-  "eyebrow": "Toolkit",
-  "title": "Skills & Certifications.",
-  "subtitle": "The tools, methods and credentials I lean on across data, geoscience and design.",
-  "blocks": [
+  "badge": "Toolkit",
+  "title": "One Analyst.\nEvery Angle",
+  "cards": [
     {
-      "heading": "Data & Analysis",
-      "note": "From raw data to a clear finding.",
-      "theme": "dark",
-      "icon": "code",
-      "badges": [
-        "Excel",
-        "Power Query",
-        "Power BI",
-        "Pivot Tables",
-        "Data Cleaning",
-        "Data Visualisation",
-        "SQL · learning",
-        "Python · learning"
-      ]
+      "title": "Excel & Power Query",
+      "text": "Cleaning is most of the job. I merge monthly exports, fix types, gaps and duplicates in Power Query, and build pivot models that still work when next month’s file lands.",
+      "visual": "excel",
+      "colour": "gold",
+      "link_label": "",
+      "href": ""
     },
     {
-      "heading": "GIS & Geoscience",
-      "note": "Spatial data and field practice.",
-      "theme": "emerald",
-      "icon": "layers",
-      "badges": [
-        "GIS",
-        "QGIS",
-        "ArcGIS StoryMaps",
-        "Remote Sensing",
-        "Geological Mapping",
-        "Geotechnical Investigation",
-        "AutoCAD"
-      ]
+      "title": "Power BI",
+      "text": "Interactive reports with DAX measures and drill-through, laid out so a manager gets the answer in five seconds and an analyst can still dig.",
+      "visual": "powerbi",
+      "colour": "green",
+      "link_label": "",
+      "href": ""
     },
     {
-      "heading": "Creative",
-      "note": "Visual communication and brand systems.",
-      "theme": "gold",
-      "icon": "palette",
-      "badges": [
-        "Adobe Photoshop",
-        "Canva",
-        "Brand Identity",
-        "Presentation Design"
-      ]
+      "title": "GIS & Remote Sensing",
+      "text": "QGIS and ArcGIS for mapping, satellite imagery for land cover and change, and ArcGIS StoryMaps when a map has a story to tell.",
+      "visual": "gis",
+      "colour": "cyan",
+      "link_label": "",
+      "href": ""
     },
     {
-      "heading": "Certifications",
-      "note": "Ongoing training and formal credentials.",
-      "theme": "certifications",
-      "icon": "check-circle",
-      "badges": [
-        "Google Data Analytics Certificate",
-        "GeoKloud GIS Internship & Mentorship",
-        "AusIMM Member",
-        "WAIMM Member",
-        "AI for Creatives · Google Accra"
-      ]
+      "title": "Field & Lab Data",
+      "text": "Three months running SPT tests and soil lab work at CSIR-BRRI. I know how field data is collected, and exactly where it tends to go wrong.",
+      "visual": "field",
+      "colour": "clay",
+      "link_label": "",
+      "href": ""
+    },
+    {
+      "title": "Visual Design",
+      "text": "Six years running Eon Designs, my design studio. Every chart, map and report I hand over is designed to be read, not deciphered.",
+      "visual": "design",
+      "colour": "violet",
+      "link_label": "Visit Eon Designs",
+      "href": "/designs/"
+    },
+    {
+      "title": "SQL & Python",
+      "text": "What I am learning now, through real projects rather than tutorials. Querying, cleaning and analysing data in code.",
+      "visual": "code",
+      "colour": "lime",
+      "link_label": "",
+      "href": ""
     }
   ]
 }

@@ -1,34 +1,13 @@
 {
-  "headline": "Edwin Gyasi Owusu.",
   "portrait": "/images/portrait.webp",
-  "eyebrow_left": "Geo-Data Analyst",
-  "eyebrow_right": "Geological Engineering, KNUST",
-  "subline": "Turning mining, field and spatial data into clear decisions.",
-  "buttons": [
-    {
-      "label": "View Projects",
-      "href": "#work",
-      "style": "primary",
-      "icon": "arrow-right",
-      "new_tab": false,
-      "download": false
-    },
-    {
-      "label": "LinkedIn",
-      "href": "https://www.linkedin.com/in/edwin-gyasi",
-      "style": "ghost",
-      "icon": "arrow-up-right",
-      "new_tab": true,
-      "download": false
-    },
-    {
-      "label": "Resume",
-      "href": "",
-      "file": "",
-      "style": "ghost",
-      "icon": "arrow-up-right",
-      "new_tab": true,
-      "download": true
-    }
-  ]
+  "badge": "Data Analyst & Geological Engineer",
+  "line_1": "Turning Raw Data Into",
+  "words": [
+    "Clear",
+    "Smart",
+    "Mapped",
+    "Faster"
+  ],
+  "end_word": "Decisions",
+  "subline": "I turn messy data into dashboards, maps and reports that people can act on, with the eye of an engineer who knows where data comes from."
 }

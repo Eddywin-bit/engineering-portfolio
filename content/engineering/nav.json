@@ -1,15 +1,37 @@
 {
   "brand": "Edwin Gyasi Owusu",
-  "location": "Kumasi, Ghana",
   "timezone": "GMT+0",
   "links": [
-    { "label": "About", "href": "#about" },
-    { "label": "Projects", "href": "#work" },
-    { "label": "Skills", "href": "#skills" },
-    { "label": "Experience", "href": "#experience" },
-    { "label": "Journal", "href": "#journal" },
-    { "label": "Contact", "href": "#contact" }
+    {
+      "label": "Projects",
+      "href": "#work"
+    },
+    {
+      "label": "Toolkit",
+      "href": "#toolkit"
+    },
+    {
+      "label": "What I do",
+      "href": "#services"
+    },
+    {
+      "label": "AI Crafts",
+      "href": "#crafts"
+    },
+    {
+      "label": "Certification",
+      "href": "#certs"
+    },
+    {
+      "label": "Journal",
+      "href": "#journal"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
   ],
   "cta_label": "Contact",
-  "cta_href": "#contact"
+  "cta_href": "#contact",
+  "linkedin": "https://www.linkedin.com/in/edwin-gyasi"
 }

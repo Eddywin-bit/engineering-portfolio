@@ -1,9 +1,67 @@
 {
   "brand": "Edwin Gyasi Owusu",
-  "note": "© 2026 · Kumasi, Ghana",
-  "socials": [
-    { "icon": "mail", "href": "mailto:gyasiedwin14@gmail.com", "label": "Email", "new_tab": false },
-    { "icon": "linkedin", "href": "https://www.linkedin.com/in/edwin-gyasi", "label": "LinkedIn", "new_tab": true },
-    { "icon": "globe", "href": "/designs/", "label": "Eon Designs", "new_tab": true }
+  "tagline_1": "Geoscience data,",
+  "tagline_2": "made useful.",
+  "copyright": "© 2026 Edwin Gyasi Owusu",
+  "columns": [
+    {
+      "title": "Pages",
+      "links": [
+        {
+          "label": "Home",
+          "href": "#top"
+        },
+        {
+          "label": "Projects",
+          "href": "#work"
+        },
+        {
+          "label": "Toolkit",
+          "href": "#toolkit"
+        },
+        {
+          "label": "What I do",
+          "href": "#services"
+        }
+      ]
+    },
+    {
+      "title": "More",
+      "links": [
+        {
+          "label": "AI Crafts",
+          "href": "#crafts"
+        },
+        {
+          "label": "Certification",
+          "href": "#certs"
+        },
+        {
+          "label": "Journal",
+          "href": "#journal"
+        },
+        {
+          "label": "Eon Designs",
+          "href": "/designs/"
+        }
+      ]
+    },
+    {
+      "title": "Connect",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/edwin-gyasi"
+        },
+        {
+          "label": "Build With Gyasi",
+          "href": "https://www.youtube.com/results?search_query=Build+With+Gyasi"
+        },
+        {
+          "label": "Email",
+          "href": "mailto:gyasiedwin14@gmail.com"
+        }
+      ]
+    }
   ]
 }

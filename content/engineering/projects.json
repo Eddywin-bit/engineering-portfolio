@@ -1,47 +1,64 @@
 {
-  "eyebrow": "Projects",
-  "title": "Selected work.",
-  "subtitle": "Real data, real problems, and how each one was worked through.",
   "items": [
     {
-      "image_alt": "Geotechnical borehole drilling on site",
-      "href": "case-studies/geotechnical",
-      "link_label": "Case Study",
-      "wide": false,
-      "title": "Geotechnical Site Characterization from Field & Lab Data",
-      "image": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&q=80&auto=format&fit=crop",
-      "tools": [
-        "SPT Analysis",
-        "Lab Soil Testing",
-        "Soil Profiling",
-        "Foundation Design"
-      ],
-      "description": "Standard Penetration Test results and laboratory soil data from a three-month internship at CSIR-BRRI, worked through into a geotechnical report and foundation recommendations for a proposed building.",
-      "category": "Geotechnical Data · CSIR-BRRI"
+      "title": "Gold Production Performance Dashboard",
+      "label": "Power BI Dashboard",
+      "status": "Concept",
+      "text": "An interactive Power BI report tracking monthly gold output, head grade and plant recovery across Ghanaian mine sites, built so a plant manager sees the month at a glance.",
+      "visual": "gold",
+      "image": "",
+      "colour": "gold",
+      "icon": "gem",
+      "href": "",
+      "link_label": "View case study"
     },
     {
-      "image_alt": "AusIMM Tarkwa Student Chapter Certificate Studio, with the chapter's appreciation and participation certificates",
-      "href": "case-studies/certibatch",
-      "link_label": "Case Study",
-      "wide": false,
-      "title": "AusIMM Certificate Studio, Bulk Certificate Generation",
-      "image": "images/certibatch/card.webp",
-      "tools": [
-        "Python + FastAPI",
-        "Pillow + ReportLab",
-        "React + TypeScript",
-        "Docker"
-      ],
-      "description": "The AusIMM Tarkwa Student Chapter needed 500+ named certificates for its 11th Annual Conference. A spreadsheet and a design go in, and every attendee's print-ready certificate comes out in under two minutes. Still used by each incoming PRO, with no scripting needed.",
-      "category": "Data Automation"
+      "title": "Critical Minerals Supply Risk",
+      "label": "Data Analysis",
+      "status": "In progress",
+      "text": "Which minerals does the world rely on one or two countries for, and where does Ghana fit? An analysis of the USGS Mineral Commodity Summaries 2026 data release.",
+      "visual": "minerals",
+      "image": "",
+      "colour": "violet",
+      "icon": "layers",
+      "href": "",
+      "link_label": "View case study"
+    },
+    {
+      "title": "Volta Basin, Rivers Of Life",
+      "label": "GIS & StoryMaps",
+      "status": "Sample figures",
+      "text": "My entry to Esri’s Africa Flash Challenge: an ArcGIS StoryMap with a streamflow viewer, dam locations and water-risk layers for the Volta Basin.",
+      "visual": "river",
+      "image": "",
+      "colour": "cyan",
+      "icon": "waves",
+      "href": "",
+      "link_label": "View the StoryMap"
+    },
+    {
+      "title": "Site Characterisation From Borehole Data",
+      "label": "Geotechnical Data",
+      "status": "Sample figures",
+      "text": "SPT results and laboratory soil tests from boreholes at CSIR-BRRI, corrected, profiled and turned into foundation recommendations for a proposed building.",
+      "visual": "spt",
+      "image": "",
+      "colour": "clay",
+      "icon": "borehole",
+      "href": "/case-studies/geotechnical",
+      "link_label": "View case study"
+    },
+    {
+      "title": "How Members And Casual Riders Differ",
+      "label": "Excel Case Study",
+      "status": "Sample figures",
+      "text": "Twelve months of Divvy trip data combined in Power Query and analysed with pivot tables, to show how annual members and casual riders use the bikes differently.",
+      "visual": "bike",
+      "image": "",
+      "colour": "green",
+      "icon": "bike",
+      "href": "",
+      "link_label": "View case study"
     }
-  ],
-  "eon_strip": {
-    "enabled": true,
-    "eyebrow": "Creative Studio",
-    "title": "Eon Designs",
-    "description": "My design studio since 2020, covering brand identity, event collateral and print production for organisations across Ghana.",
-    "link_label": "Visit the studio",
-    "link_href": "/designs/"
-  }
+  ]
 }

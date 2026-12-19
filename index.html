@@ -10,2235 +10,758 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0F766E" />
+  <meta name="theme-color" content="#14726C" />
 
   <!-- CMS:START e-head -->
-  <title>Edwin Gyasi Owusu, Geo-Data Analyst</title>
-  <meta name="description" content="Edwin Gyasi Owusu, geo-data analyst with a Geological Engineering background from KNUST. Turning mining, field and spatial data into clear decisions. Based in Kumasi, Ghana." />
+  <title>Edwin Gyasi Owusu, Data Analyst &amp; Geological Engineer</title>
+  <meta name="description" content="Edwin Gyasi Owusu, data analyst and geological engineer. Turning raw data into dashboards, maps and reports that people can act on." />
 
   <link rel="canonical" href="https://edwingyasi.me/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Edwin Gyasi Owusu" />
   <meta property="og:url" content="https://edwingyasi.me/" />
-  <meta property="og:title" content="Edwin Gyasi Owusu, Geo-Data Analyst" />
-  <meta property="og:description" content="Edwin Gyasi Owusu, geo-data analyst with a Geological Engineering background from KNUST. Turning mining, field and spatial data into clear decisions. Based in Kumasi, Ghana." />
+  <meta property="og:title" content="Edwin Gyasi Owusu, Data Analyst &amp; Geological Engineer" />
+  <meta property="og:description" content="Edwin Gyasi Owusu, data analyst and geological engineer. Turning raw data into dashboards, maps and reports that people can act on." />
   <meta property="og:image" content="https://edwingyasi.me/og-engineering.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Edwin Gyasi Owusu, Geo-Data Analyst" />
+  <meta property="og:image:alt" content="Edwin Gyasi Owusu, Data Analyst &amp; Geological Engineer" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Edwin Gyasi Owusu, Geo-Data Analyst" />
-  <meta name="twitter:description" content="Edwin Gyasi Owusu, geo-data analyst with a Geological Engineering background from KNUST. Turning mining, field and spatial data into clear decisions. Based in Kumasi, Ghana." />
+  <meta name="twitter:title" content="Edwin Gyasi Owusu, Data Analyst &amp; Geological Engineer" />
+  <meta name="twitter:description" content="Edwin Gyasi Owusu, data analyst and geological engineer. Turning raw data into dashboards, maps and reports that people can act on." />
   <meta name="twitter:image" content="https://edwingyasi.me/og-engineering.png" />
 <!-- CMS:END e-head -->
 
-  <link rel="preload" href="/fonts/clash-display-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&amp;family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500&amp;display=swap" />
 
+  <!--
+    Home page, December 2026 redesign (modelled on costoma.io, in the site's
+    teal). Every piece of text, every image and every link is written by
+    build.js from content/engineering/*.json into the CMS regions below, using
+    build-home.js. Edit content in the panel at /admin, never inside a region.
+    Everything outside the regions (this CSS, the layout, the script) is
+    hand-written and safe to edit.
+  -->
   <style>
-    /* Clash Display, self-hosted. One variable file carries the whole 200-700
-       range, so every weight on the page costs a single 18KB request and there
-       is no Google Fonts round trip. The family has no weight above 700, so
-       700 is the heaviest the wordmark can go; do not ask for 800 or 900, the
-       browser will synthesise a fake bold that looks nothing like the real
-       face. Note `format('woff2')` alone is enough in every current browser;
-       the older `woff2-variations` string is not needed and is not understood
-       by some parsers, which silently drops the whole @font-face. */
-    @font-face {
-      font-family: 'Clash Display';
-      src: url('/fonts/clash-display-var.woff2') format('woff2');
-      font-weight: 200 700;
-      font-style: normal;
-      /* block, not swap. swap paints the fallback face immediately and
-         swaps when the webfont lands, which is a visible change of typeface
-         on every load. The file is 18KB and preloaded above, so the block
-         period costs a few milliseconds of invisible text instead. */
-      font-display: block;
-    }
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#0E1513;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+img{max-width:100%}
+a{color:#0B4A46}a:hover{color:#14726C}
+h1,h2,h3{font-family:'Inter Tight',sans-serif}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 16px;z-index:100}.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2.5px solid #14726C;outline-offset:3px}
+
+/* ---- navigation: glass top bar + menu on phones, floating dock on desktop ---- */
+.topbar{display:none;position:sticky;top:0;z-index:20;height:60px;padding:0 20px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(14,21,19,.04)}
+.tb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0E1513}.tb-brand span{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:16px}
+.tb-menu{display:flex;align-items:center;gap:10px;background:transparent;border:0;color:#0E1513;font:inherit;font-size:16px;cursor:pointer;min-height:44px;padding:0}
+.menu{position:fixed;inset:0;z-index:30;background:#1C1F1E;color:#fff;padding:22px 24px 28px;display:flex;flex-direction:column;overflow-y:auto}
+.menu-top{display:flex;justify-content:space-between;align-items:flex-start}
+.menu-x{width:44px;height:44px;margin:-4px -10px 0 0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.menu-time{margin-top:28px;font-size:15px;color:#7E8A86;font-variant-numeric:tabular-nums}
+.menu-label{margin-top:36px;font-size:14px;color:#7E8A86}
+.menu-links{margin-top:10px;display:flex;flex-direction:column;font-family:'Inter Tight',sans-serif;font-size:44px;line-height:1.12;font-weight:500;letter-spacing:-.025em}
+.menu-links a{color:#fff;text-decoration:none;padding:2px 0}
+.menu-li{margin-top:34px;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;color:#fff;text-decoration:none;font-family:'Inter Tight',sans-serif;font-size:30px;font-weight:500;letter-spacing:-.02em}
+.menu a:hover{color:#5FC3AE}
+.navd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:28px;background:#1C1F1E;padding:8px 8px 8px 12px;border-radius:999px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);font-size:15px;white-space:nowrap}
+.navd a{color:#D9E2DF;text-decoration:none}.navd a:hover{color:#fff}
+.navd-home{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.navd .navd-cta{background:#14726C;color:#fff;padding:12px 22px;border-radius:999px}
+@media (max-width:899px){.topbar{display:flex}.navd{display:none}}
+
+/* ---- hero ---- */
+#top{position:relative;background:radial-gradient(60% 50% at 50% 100%,#CFEDE3,transparent 70%),#F3F9F6}
+.hero-frame{position:relative;max-width:1300px;margin:0 auto;border-left:1px solid #D8E6E1;border-right:1px solid #D8E6E1}
+.hero-dot{position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;border:1px solid #C9DAD4;background:#fff}
+.hero-in{padding:80px 20px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.portrait{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 18px 40px -18px rgba(14,21,19,.45);margin-bottom:26px}
+.hero-badge{margin:0;display:inline-flex;align-items:center;gap:10px;background:#DCEEE8;color:#0E1513;padding:12px 26px;border-radius:999px;font-size:16px}
+.hero-h1{margin:56px 0 0;font-weight:700;font-size:clamp(36px,6vw,66px);line-height:1.12;letter-spacing:-.035em;max-width:1000px}
+.hl1{display:block;white-space:nowrap}
+.hl2{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;column-gap:26px;row-gap:6px;font-weight:500}
+.dw{font-family:'Doto',monospace;font-weight:900;font-variation-settings:'ROND' 100,'wght' 900;font-size:.86em;min-width:3.6em;text-align:center;display:inline-block}
+.chips{display:inline-flex;align-items:center;padding-left:12px}
+.chip{width:56px;height:56px;margin-left:-12px;border-radius:50%;border:1.6px solid #0E1513;background:#F3F9F6;display:grid;place-items:center}
+.herop{margin:28px 0 0;max-width:600px;font-size:16.5px;line-height:1.6;color:#6B7773}
+.hero-glow{position:relative;height:200px;margin-top:20px}
+.glow{position:absolute;left:4%;right:4%;top:60px;height:140px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,170,145,.55),transparent);filter:blur(26px)}
+.b1,.b2{position:absolute;top:-20px;height:250px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 70%,rgba(255,255,255,0))}
+.b1{left:24%;width:26px;filter:blur(3px)}.b2{left:34%;width:40px;filter:blur(5px)}
+
+/* ---- project showcase: pinned, scroll picks the project ---- */
+.show{position:relative;height:calc(min(100vh,900px) + var(--n,5) * 300px);background:linear-gradient(180deg,#F3F9F6 0,var(--base) 520px,var(--base) calc(100% - 560px),#fff 100%)}
+.pinv{position:sticky;top:0;height:min(100vh,900px);padding:24px 20px 20px;display:flex;flex-direction:column;justify-content:center;gap:22px;overflow:hidden}
+.blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
+.blobs>div{position:absolute;border-radius:50%;will-change:transform}
+.blob1{left:50%;top:-18%;width:130%;height:60%;margin-left:-65%;background:radial-gradient(closest-side,var(--top),transparent)}
+.blob2{left:-20%;bottom:-15%;width:90%;height:55%;background:radial-gradient(closest-side,var(--bot),transparent)}
+.blob3{right:-25%;top:30%;width:80%;height:50%;opacity:.8;background:radial-gradient(closest-side,var(--bot),transparent)}
+.blobw{left:50%;top:50%;width:110%;height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent)}
+.card2{position:relative;width:100%;max-width:1000px;margin:0 auto;background:#fff;border-radius:44px;box-shadow:0 24px 60px -30px rgba(14,21,19,.28);padding:42px;display:flex;flex-wrap:wrap;gap:40px;align-items:stretch;min-height:0}
+.proj{display:contents}
+.ctext{flex:1 1 320px;min-width:0;display:flex;flex-direction:column}
+.chead{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.badge{width:52px;height:52px;flex-shrink:0;border-radius:13px;display:grid;place-items:center}
+.clabel{font-size:19px}
+.ctag{font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.ctitle{margin:34px 0 0;font-weight:600;font-size:40px;line-height:1.12;letter-spacing:-.025em}
+.cbody{margin:22px 0 0;font-size:18px;line-height:1.6;color:#6B7773}
+.clink{margin-top:auto;padding-top:26px;align-self:flex-start;font-size:18px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.fig2{flex:1 1 420px;min-width:0;margin:0;border-radius:32px;padding:40px;display:flex}
+.figin{flex:1;min-height:300px;background:#fff;border-radius:26px;box-shadow:0 20px 40px -26px rgba(14,21,19,.35);padding:20px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;font-size:12px}
+.dock2{position:relative;width:100%;max-width:560px;margin:0 auto;height:80px;padding:0 22px;border-radius:999px;background:var(--dock);display:flex;align-items:center;justify-content:space-between;transition:background .6s}
+.tb{flex-shrink:0;width:46px;height:46px;border-radius:50%;border:0 solid #fff;padding:0;cursor:pointer;display:grid;place-items:center;transition:width .35s cubic-bezier(.2,.8,.3,1.2),height .35s cubic-bezier(.2,.8,.3,1.2),background .35s,border-width .35s}
+.tb svg{width:26px;height:26px}.tb.on{width:76px;height:76px;border-width:5px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}.tb.on svg{width:30px;height:30px}
+
+/* ---- shared section heading ---- */
+.sec{padding:120px 20px}
+.sechead{text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;padding:0 20px}
+.pillhead{margin:0;display:inline-flex;align-items:center;gap:8px;background:#E6F3EE;padding:11px 24px;border-radius:999px;font-size:16px}
+.pillhead.dark{background:#0E1A17;color:#9FD3C7}
+.sechead h2{margin:0;font-weight:700;font-size:60px;line-height:1.1;letter-spacing:-.035em}
+.secsub{margin:-8px 0 0;max-width:560px;font-size:17px;line-height:1.55;color:#5A6864}
+
+/* ---- toolkit: stacked sticky cards ---- */
+#toolkit{padding:120px 20px 60px;background:radial-gradient(60% 40% at 15% 10%,#E9F7F1,transparent),radial-gradient(50% 35% at 90% 55%,#EEF2FB,transparent),#fff}
+.tkstack{max-width:890px;margin:70px auto 0;display:flex;flex-direction:column;gap:48px}
+.tk{position:sticky;top:84px;border-radius:40px;padding:42px 70px 52px;display:flex;flex-direction:column}
+.ill{height:290px;border-radius:6px;background-size:20px 20px;position:relative;display:grid;place-items:center;overflow:hidden}
+.tk h3{margin:30px 0 0;font-weight:700;font-size:36px;letter-spacing:-.03em}
+.tk p{margin:12px 0 0;font-size:20px;line-height:1.55;color:#2E3835}
+.tklink{margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:500;text-decoration:underline;text-underline-offset:6px}
+.sheet{width:min(84%,460px);background:#fff;border-radius:14px;box-shadow:0 16px 32px -18px rgba(0,0,0,.3);overflow:hidden;font-size:11px}
+.sheet-h,.sheet-r{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr}.sheet-h{color:#fff;font-weight:600}.sheet-r{border-top:1px solid #F1ECD9}
+.sheet-h span,.sheet-r span{padding:8px 10px}
+.floatchip{position:absolute;right:9%;top:14%;background:#fff;border-radius:999px;padding:7px 12px;font-size:11px;box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}
+.kpis{width:min(86%,480px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 12px 24px -16px rgba(0,0,0,.3)}
+.kl{font-size:11px;color:#6B7A76}.kv{font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:700;margin-top:4px}.kd{font-size:11px;color:#1E8F4E}
+.kbars{grid-column:1/-1;background:#fff;border-radius:14px;height:120px;padding:14px;display:flex;align-items:flex-end;gap:8px;box-shadow:0 12px 24px -16px rgba(0,0,0,.3)}.kbars div{flex:1;border-radius:5px 5px 0 0}
+.gisart{width:min(88%,480px);height:auto;border-radius:16px;background:#fff;box-shadow:0 16px 32px -18px rgba(0,0,0,.3)}
+.fieldart{display:flex;gap:22px;align-items:center}
+.core{width:56px;height:230px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 32px -18px rgba(0,0,0,.35)}
+.samples{display:flex;flex-direction:column;gap:10px;font-size:12px}.samples div{background:#fff;border-radius:10px;padding:9px 12px;box-shadow:0 10px 20px -14px rgba(0,0,0,.35);display:flex;gap:14px}
+.designart{display:flex;gap:18px;align-items:center}
+.type{width:150px;height:190px;background:#fff;border-radius:16px;box-shadow:0 16px 32px -18px rgba(0,0,0,.3);padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.type span{font-family:'Inter Tight',sans-serif;font-size:52px;font-weight:700;line-height:1}.type small{font-size:11px;color:#6B7A76}
+.sw{display:grid;grid-template-columns:repeat(2,64px);gap:10px}.sw div{height:64px;border-radius:14px;box-shadow:0 10px 20px -14px rgba(0,0,0,.4)}
+.codeart{width:min(84%,440px);background:#1A2320;border-radius:16px;padding:18px 20px;font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.9;color:#C9D6D1;box-shadow:0 16px 32px -18px rgba(0,0,0,.5);text-align:left}
+
+/* ---- what I do: horizontal track pinned to scroll ---- */
+#services{position:relative;z-index:1;background:radial-gradient(55% 45% at 50% 40%,#CFEDE3,transparent 70%),radial-gradient(40% 40% at 85% 85%,#FBF0D9,transparent),#F3F9F6}
+.hzpin{overflow:hidden;padding:24px 0}
+.hzh{font-size:56px!important}
+.hzwrap{margin-top:48px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.hzwrap::-webkit-scrollbar{display:none}
+.hztrack{display:flex;gap:22px;width:max-content;padding:0 max(20px,calc(50vw - 560px))}
+.hzcard{width:360px;height:300px;flex-shrink:0;background:#fff;border-radius:26px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #DDEBE6;scroll-snap-align:start}
+.hzc-top{display:flex;justify-content:space-between;align-items:center}.hzc-top span{font-family:'Inter Tight',sans-serif;font-size:30px;font-weight:600}
+.hzcard h3{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em}.hzcard p{margin:10px 0 0;font-size:16px;line-height:1.5;color:#5A6864}
+.tile{transition:background .3s,transform .3s}.tile:hover{background:#E3F1EC;transform:translateY(-4px)}
+
+/* ---- AI crafts ---- */
+#crafts{background:radial-gradient(50% 40% at 80% 0%,#EEF2FB,transparent),#fff}
+.crafts{max-width:1100px;margin:60px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.crafts.few{grid-template-columns:repeat(auto-fit,minmax(300px,520px));justify-content:center}
+.craft{display:flex;flex-direction:column;background:#F4FAF7;border:1px solid #E1EEE9;border-radius:32px;overflow:hidden;text-decoration:none;color:#0E1513;transition:transform .3s,box-shadow .3s}
+a.craft:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(14,21,19,.4);color:#0E1513}
+.craft-img{aspect-ratio:16/10;background:#E6F3EE;overflow:hidden}.craft-img img{width:100%;height:100%;object-fit:cover;display:block}
+.craft-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px}
+.craft-tag{align-self:flex-start;font-size:12.5px;font-weight:500;background:#DCEEE8;color:#0F5A55;padding:5px 11px;border-radius:999px}
+.craft h3{margin:4px 0 0;font-size:26px;font-weight:700;letter-spacing:-.02em}.craft p{margin:0;font-size:16px;line-height:1.55;color:#5A6864}
+.craft-tools{display:flex;flex-wrap:wrap;gap:6px}.craft-tools span{font-size:12.5px;border:1px solid #CFE3DC;border-radius:999px;padding:4px 10px;color:#45524E}
+.craft-link{margin-top:6px;display:inline-flex;align-items:center;gap:6px;color:#14726C;font-weight:500}
+
+/* ---- sectors (dark) ---- */
+#sectors{background:radial-gradient(50% 40% at 50% 0%,rgba(47,179,154,.28),transparent 70%),radial-gradient(40% 40% at 0% 100%,rgba(40,90,160,.25),transparent),#050807;color:#fff}
+#sectors .sechead h2{font-size:64px}
+.sectors{max-width:1060px;margin:70px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:44px 40px}
+.sector{display:flex;gap:18px;align-items:flex-start}.sector h3{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}.sector p{margin:8px 0 0;font-size:16px;line-height:1.5;color:#9AA8A3}
+
+/* ---- certification ---- */
+#certs{background:radial-gradient(50% 40% at 50% 0%,#E6F4EE,transparent),#fff}
+.cert{max-width:1040px;margin:60px auto 0;background:#F4FAF7;border:1px solid #E1EEE9;border-radius:40px;padding:28px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.cert+.cert{margin-top:24px}
+.cert-img{flex:1 1 420px;min-width:0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -28px rgba(14,21,19,.35)}.cert-img img{display:block;width:100%;height:auto}
+.cert-body{flex:1 1 320px;min-width:0;padding:8px 12px}
+.cert.noimg .cert-body{text-align:center}.cert.noimg .cert-by{justify-content:center}
+.cert-by{display:flex;align-items:center;gap:12px;font-size:15px;color:#45524E}
+.cert-logo{width:48px;height:48px;border-radius:13px;background:#fff;box-shadow:0 6px 16px -10px rgba(0,0,0,.35);display:grid;place-items:center}
+.cert h3{margin:22px 0 0;font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.cert-link{margin-top:18px;display:inline-flex;align-items:center;gap:6px;color:#14726C;font-weight:500}
+
+/* ---- journal ---- */
+#journal{background:#fff;padding-top:40px}
+.journal-grid{max-width:1100px;margin:60px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.journal-grid.few{grid-template-columns:repeat(auto-fit,minmax(300px,520px));justify-content:center}
+.jcard{display:flex;flex-direction:column;background:#fff;border:1px solid #E1EEE9;border-radius:32px;overflow:hidden;text-decoration:none;color:#0E1513;transition:transform .3s,box-shadow .3s}
+.jcard:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(14,21,19,.4);color:#0E1513}
+.jimg{aspect-ratio:16/10;overflow:hidden;background:#E6F3EE}.jimg img{width:100%;height:100%;object-fit:cover;display:block}
+.jbody{padding:22px 26px 28px;display:flex;flex-direction:column;gap:10px}
+.jdate{font-size:14px;color:#6B7A76}.jcard h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}.jcard p{margin:0;font-size:16px;line-height:1.55;color:#5A6864}
+.jlink{display:inline-flex;align-items:center;gap:6px;color:#14726C;font-weight:500}
+
+/* ---- contact band + footer ---- */
+#contact{position:relative;overflow:hidden;padding:150px 20px 160px;background:#DFF2EB}
+.stripes{position:absolute;inset:0;display:flex}
+.stripes div:nth-child(1){width:24%;background:linear-gradient(90deg,#5CC2A8,#8ED6C2 70%,#CFEDE3)}
+.stripes div:nth-child(2){width:6%;background:linear-gradient(90deg,#EAF7F2,#fff)}
+.stripes div:nth-child(3){width:20%;background:linear-gradient(90deg,#F4FBF8,#EAF7F2)}
+.stripes div:nth-child(4){width:18%;background:linear-gradient(90deg,#fff,#fff 40%,#F2FAF7)}
+.stripes div:nth-child(5){width:14%;background:linear-gradient(90deg,#DDF1EA,#A9E0D0)}
+.stripes div:nth-child(6){width:18%;background:linear-gradient(90deg,#A9E0D0,#5CC2A8)}
+.cta-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cta-in h2{margin:0;font-weight:700;font-size:64px;line-height:1.08;letter-spacing:-.04em;color:#050807}
+.cta-in p{margin:22px 0 0;font-size:18px;font-weight:500;max-width:560px;line-height:1.5;color:#050807}
+.pill{display:inline-flex;align-items:center;gap:14px;background:#14726C;color:#fff;text-decoration:none;padding:0 40px;height:68px;border-radius:999px;font-size:17px;box-shadow:0 16px 30px -14px rgba(20,114,108,.7);transition:transform .2s,background .2s}
+.pill:hover{transform:translateY(-2px);background:#0F5E59;color:#fff}
+.cta-btns{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.pill.ghost{background:#fff;color:#0E1513;box-shadow:0 16px 30px -18px rgba(14,21,19,.4)}.pill.ghost:hover{background:#F3F9F6;color:#0E1513}
+footer{background:#050807;color:#fff;padding:72px 24px 110px}
+.foot-in{max-width:1160px;margin:0 auto}
+.foot-brand{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.foot-brand span{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:32px;letter-spacing:-.03em}
+.foot-tag{margin:18px 0 0;font-size:18px;color:#fff}.foot-tag span{color:#7C8A85}
+.foot-cols{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:36px;font-size:16px}
+.foot-cols div{display:flex;flex-direction:column;gap:14px}.foot-cols span{color:#7C8A85}.foot-cols a{color:#fff;text-decoration:none}.foot-cols a:hover{color:#5FC3AE}
+.foot-base{margin-top:56px;padding-top:22px;border-top:1px solid #1B2421;font-size:14px;color:#7C8A85}
+.foot-brand:hover{color:#fff}
+
+/* ---- floating chat button ---- */
+.fab{position:fixed;right:20px;bottom:96px;z-index:25;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fab-links{display:flex;flex-direction:column;align-items:center;gap:14px}
+.fabi{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;animation:pop .3s cubic-bezier(.2,.8,.3,1.2) both}.fabi:nth-child(2){animation-delay:.05s}.fabi:nth-child(3){animation-delay:.1s}
+.fab-btn{width:60px;height:60px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 28%,#3FB59C,#14726C 60%);cursor:pointer;display:grid;place-items:center;box-shadow:inset 0 3px 6px rgba(255,255,255,.3),0 14px 28px -12px rgba(20,114,108,.8)}
+.fab-btn .fab-close{display:none}.fab.open .fab-open{display:none}.fab.open .fab-close{display:block}
+.tip{position:absolute;right:72px;bottom:14px;background:#2B2F2E;color:#fff;font-size:13px;padding:7px 12px;border-radius:9px;white-space:nowrap;animation:tipout 5s forwards;pointer-events:none}
+.fab.open .tip{display:none}
+
+/* ---- motion ---- */
+@keyframes drift{from{transform:translateX(-30px) rotate(-22deg)}to{transform:translateX(30px) rotate(-22deg)}}
+@keyframes drift2{from{transform:translateX(24px) rotate(30deg)}to{transform:translateX(-24px) rotate(30deg)}}
+@keyframes breathe{from{opacity:.7}to{opacity:1}}
+@keyframes dotin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ink{from{color:#B9C3BF}to{color:#0E1513}}
+@keyframes inkw{from{color:#3C4A46}to{color:#fff}}
+@keyframes hzmove{to{transform:translateX(calc(-100% + 100vw))}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes tipout{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes b1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(4%,6%) scale(1.08)}100%{transform:translate(-3%,2%) scale(.96)}}
+@keyframes b2{0%{transform:translate(0,0)}50%{transform:translate(12%,-8%)}100%{transform:translate(4%,6%)}}
+@keyframes b3{0%{transform:translate(0,0)}50%{transform:translate(-10%,8%)}100%{transform:translate(-4%,-6%)}}
+@keyframes fadein2{0%,22%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+.b1{animation:drift 10s ease-in-out infinite alternate}.b2{animation:drift2 12s ease-in-out infinite alternate}
+.glow{animation:breathe 5s ease-in-out infinite alternate}
+.dw.swap{animation:dotin .6s cubic-bezier(.2,.7,.2,1)}
+.blob1{animation:b1 9s ease-in-out infinite alternate}.blob2{animation:b2 11s ease-in-out infinite alternate}.blob3{animation:b3 13s ease-in-out infinite alternate}
+.pn2{animation:fadein2 .7s ease-out both}
+@supports (animation-timeline: view()){
+.rv{animation:ink linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+.rvw{animation:inkw linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+.ap{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+#services{height:calc(min(100vh,860px) + 1500px);view-timeline-name:--hz}
+.hzpin{position:sticky;top:0;height:min(100vh,860px);display:flex;flex-direction:column;justify-content:center}
+.hzwrap{overflow:visible}
+.hztrack{animation:hzmove linear both;animation-timeline:--hz;animation-range:contain 0% contain 100%}
+}
+
+/* project picture loops (three scenes, 3 s each) */
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes flow{to{stroke-dashoffset:-36}}@keyframes ping{0%{transform:scale(.6);opacity:.45}100%{transform:scale(1.8);opacity:0}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.flow{animation:flow 1.6s linear infinite}.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}.kb{animation:kb 8s ease-in-out infinite alternate}
+.scn{position:absolute;inset:0;padding:inherit;display:flex;flex-direction:column;gap:12px;opacity:0;animation:scn 9s ease-in-out infinite both}
+.scn.s2{animation-delay:3s}.scn.s3{animation-delay:6s}
+@keyframes scn{0%{opacity:0;transform:translateY(14px) scale(.97);visibility:visible}5%,30%{opacity:1;transform:none;visibility:visible}35%,100%{opacity:0;transform:translateY(-10px) scale(.97);visibility:hidden}}
+@keyframes sg{0%{transform:scaleY(0)}8%,100%{transform:scaleY(1)}}@keyframes sgx{0%{transform:scaleX(0)}8%,100%{transform:scaleX(1)}}@keyframes sgy{0%{transform:scaleY(0)}6%,100%{transform:scaleY(1)}}
+@keyframes srow{0%{opacity:0;transform:translateY(8px)}5%,100%{opacity:1;transform:none}}
+@keyframes sdraw{0%{stroke-dashoffset:100}12%,100%{stroke-dashoffset:0}}@keyframes sprog{0%{transform:scaleX(0)}25%,100%{transform:scaleX(1)}}
+@keyframes sspin{0%{transform:rotate(-90deg) scale(.6);opacity:0}8%,100%{transform:none;opacity:1}}
+.rmap{transform-origin:37% 37%;animation:rzoom 9s ease-in-out infinite}@keyframes rzoom{0%,30%{transform:none}38%,62%{transform:scale(1.7)}70%,100%{transform:none}}
+.rflood{animation:rflood 9s ease-in-out infinite}@keyframes rflood{0%,66%{opacity:0}72%,96%{opacity:.35}100%{opacity:0}}
+
+/* ---- tablet and phone ---- */
+@media (max-width:899px){
+.pinv{top:60px;height:calc(min(100svh,900px) - 60px);padding:26px 14px 16px;gap:14px}
+.tk{top:92px}
+.hzpin{top:60px!important;height:calc(min(100svh,860px) - 60px)!important}
+.fab{right:14px;bottom:16px;gap:10px}
+.fab-btn{width:46px;height:46px}.fab-btn svg{transform:scale(.8)}
+.fabi{width:40px;height:40px}.fabi svg{transform:scale(.8)}
+.tip{right:56px;bottom:9px;font-size:12px;padding:5px 9px}
+}
+@media (max-width:640px){
+.sec{padding:80px 16px}
+.portrait{width:116px;height:116px;margin-bottom:18px}
+.hero-in{padding-top:48px}
+.hero-badge{font-size:14px;padding:10px 20px}
+.hero-h1{font-size:27px;margin-top:36px}
+.hl2{flex-wrap:nowrap;column-gap:8px}
+.dw{min-width:3.3em}
+.chip{width:25px;height:25px;margin-left:-7px;border-width:1.2px}.chip svg{width:13px;height:13px}
+.herop{font-size:15px}
+.hero-glow{height:140px}
+.pinv{padding:22px 14px 14px;gap:20px;justify-content:center}
+.card2{flex:1 1 auto;min-height:0;overflow:hidden;padding:20px;border-radius:26px;gap:28px;flex-direction:column;flex-wrap:nowrap}
+.ctext{flex:0 0 auto}
+.badge{width:38px;height:38px;border-radius:10px}.badge svg{width:17px;height:17px}
+.chead{gap:12px}.clabel{font-size:14px}.ctag{font-size:11px;padding:4px 9px}
+.ctitle{font-size:24px;line-height:1.16;margin-top:22px;letter-spacing:-.02em}
+.cbody{font-size:14px;line-height:1.45;margin-top:20px}
+.clink{font-size:14px;padding-top:22px;text-underline-offset:4px}
+.fig2{padding:14px;border-radius:22px;flex:1 1 0;min-height:0;display:flex}
+.figin{flex:1 1 auto;height:auto;min-height:0;border-radius:20px;padding:14px}
+.dock2{max-width:316px;height:58px;padding:0 16px}
+.tb{width:30px;height:30px}.tb svg{width:18px;height:18px}
+.tb.on{width:50px;height:50px;border-width:3px}.tb.on svg{width:20px;height:20px}
+.sechead{gap:18px}
+.sechead h2,#sectors .sechead h2{font-size:38px}
+.hzh{font-size:31px!important}
+.hzwrap{margin-top:28px}
+.hzcard{width:270px;height:230px;padding:24px}.hzcard h3{font-size:22px}
+.tk{padding:18px 18px 26px;border-radius:28px}.ill{height:200px}.tk h3{font-size:26px;margin-top:20px}.tk p{font-size:15.5px}.tklink{font-size:15.5px}
+.cert{padding:18px;border-radius:28px;gap:20px}.cert h3{font-size:24px}
+.cta-in h2{font-size:40px}.cta-in p{font-size:16px}.pill{height:58px;padding:0 30px}
+.craft h3,.jcard h3{font-size:22px}
+.menu-links{font-size:40px}
+}
+@media (prefers-reduced-motion: reduce){
+html{scroll-behavior:auto}
+.b1,.b2,.glow,.dw,.pn2,.blob1,.blob2,.blob3,.fabi,.tip,.rv,.rvw,.ap,.hztrack,.flow,.ping,.kb,.rmap,.rflood,.scn,.scn *{animation:none!important}
+.scn.s1{opacity:1}.scn.s2,.scn.s3{display:none}.scn *{opacity:1!important}
+#services{height:auto!important}.hzpin{position:static!important;height:auto!important;padding:80px 0}.hzwrap{overflow-x:auto!important}
+}
 
-    :root {
-      --bg:         #FAFAF8;
-      --bg-elev:    #FFFFFF;
-      --bg-tint:    #F3F1EB;
-      --ink:        #1C1C1C;
-      --ink-soft:   #3D3D3D;
-      --ink-mute:   #666666;
-      --ink-faint:  #A8A8A8;
-      --emerald:    #0F766E;
-      --emerald-hi: #14867D;
-      --emerald-deep: #0A5952;
-      --emerald-soft: rgba(15, 118, 110, 0.08);
-      --emerald-tint: #E8F2F0;
-      --gold:       #C89B3C;
-      --gold-hi:    #D8AB4C;
-      --gold-deep:  #A17F30;
-      --gold-soft:  rgba(200, 155, 60, 0.12);
-      --gold-tint:  #F7EFD9;
-      --line:       rgba(28, 28, 28, 0.10);
-      --line-soft:  rgba(28, 28, 28, 0.06);
-
-      /* One family for everything, which is what the reference site does.
-         Both names are kept so the many rules that ask for one or the other
-         still say what they mean, and so a second face can be reintroduced
-         for body copy by changing this one line. */
-      --font-heading: 'Clash Display', system-ui, -apple-system, sans-serif;
-      --font-body:    'Clash Display', system-ui, -apple-system, sans-serif;
-
-      --max: 1180px;
-      /* Height of the fixed mobile top bar. Set here rather than measured,
-         because body padding-top has to match it exactly and a measured value
-         would only be right after the first paint. .topbar-inner is pinned to
-         it, so the two cannot drift. */
-      --topbar-h: 58px;
-      --radius: 16px;
-      --radius-sm: 10px;
-      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: 16.5px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
-    img, svg { max-width: 100%; display: block; }
-    ::selection { background: var(--emerald); color: #fff; }
-
-    .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 clamp(1.25rem, 4vw, 2rem);
-    }
-
-    /* =========== NAV =========== */
-    /* Two separate navigations, not one that restyles. Desktop gets a floating
-       dock pinned to the bottom of the viewport; phones get a dark bar pinned
-       to the top plus a full-screen overlay. Both are always in the DOM and
-       swapped with display, because they are different shapes rather than the
-       same shape at two sizes, and trying to morph one into the other means
-       every rule needs an override at the breakpoint.
-
-       --dock-bp is the single switch. Below it the topbar shows, at or above
-       it the dock shows. Keep the two @media queries in agreement: they use
-       the same literal because custom properties are not allowed in a media
-       query condition. */
-
-    /* ---- desktop: floating bottom dock ---- */
-    .dock {
-      display: none;
-      position: fixed;
-      left: 50%;
-      bottom: clamp(16px, 2.2vw, 26px);
-      transform: translateX(-50%);
-      z-index: 80;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 7px 7px 7px 8px;
-      background: #101010;
-      border-radius: 999px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.18);
-      /* The dock sits above page content the whole time, so it needs to stay
-         readable over anything that scrolls under it. A solid fill does that
-         more reliably than a blur, which washes out over busy images. */
-    }
-    @media (min-width: 900px) { .dock { display: flex; } }
-
-    .dock-home {
-      display: grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      transition: background 0.25s var(--ease);
-    }
-    .dock-home:hover { background: rgba(255, 255, 255, 0.18); }
-    /* images/logo-mark.png is black artwork on transparency, so it disappears
-       on the dark dock and the dark top bar. brightness(0) crushes it to solid
-       black whatever colour it is, then invert(1) flips that to solid white,
-       which is the reliable way to recolour an arbitrary PNG. Applied only on
-       the dark surfaces; the menu overlay and the case study pages are light
-       and keep the mark as drawn. */
-    .dock-home img,
-    .topbar .brand-mark { filter: brightness(0) invert(1); }
-    .dock-home img { height: 22px; width: auto; }
-
-    .dock a.dock-link {
-      padding: 0 1.05rem;
-      line-height: 46px;
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.86);
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: color 0.2s var(--ease), background 0.2s var(--ease);
-    }
-    .dock a.dock-link:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .dock-cta {
-      margin-left: 0.35rem;
-      padding: 0 1.5rem;
-      line-height: 46px;
-      border-radius: 999px;
-      background: var(--emerald);
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: background 0.25s var(--ease);
-    }
-    .dock-cta:hover { background: var(--emerald-hi); }
-
-    /* ---- mobile: dark top bar ---- */
-    .topbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 80;
-      background: #101010;
-    }
-    @media (min-width: 900px) { .topbar { display: none; } }
-    /* Vertical padding only: this element is `class="wrap topbar-inner"` and
-       .wrap supplies the horizontal gutter, so a `padding: Xrem Y` shorthand
-       here would silently reset that gutter to Y at every width. This is the
-       same trap that once ran the old nav flush to both screen edges. */
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: var(--topbar-h);
-      gap: 1rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-family: var(--font-heading);
-      letter-spacing: -0.01em;
-      color: #fff;
-    }
-    .brand-mark { height: 26px; width: auto; display: block; }
-    .brand span {
-      font-size: 17px;
-      font-weight: 500;
-      line-height: 1;
-      /* A flex item, so wrapping reads as doubled height rather than two
-         client rects. Keep it on one line. */
-      white-space: nowrap;
-    }
-
-    .menu-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 400;
-      padding: 0.2rem 0;
-    }
-    .menu-ico { display: grid; gap: 5px; width: 22px; }
-    .menu-ico i {
-      display: block;
-      height: 2.5px;
-      background: #fff;
-      border-radius: 2px;
-      transition: transform 0.3s var(--ease), opacity 0.2s var(--ease);
-    }
-
-    /* ---- mobile: full-screen menu ---- */
-    .menu {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: var(--bg);
-      padding: clamp(1.4rem, 6vw, 2rem);
-      overflow-y: auto;
-      /* Animated rather than toggled with [hidden] so it can fade. It is
-         inert when closed: pointer-events off AND visibility hidden, because
-         opacity alone still leaves the links focusable by keyboard. */
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.3s var(--ease), visibility 0s linear 0.3s;
-    }
-    body.menu-open .menu {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transition: opacity 0.3s var(--ease), visibility 0s;
-    }
-    body.menu-open { overflow: hidden; }
-    @media (min-width: 900px) { .menu { display: none; } }
-
-    .menu-top { display: flex; align-items: flex-start; justify-content: space-between; }
-    .menu-close {
-      font-size: 1.9rem;
-      line-height: 1;
-      color: var(--ink);
-      padding: 0.2rem 0.4rem;
-    }
-    .menu-mark { height: 46px; width: auto; }
-    .menu-place { margin-top: 1rem; font-size: 1.15rem; color: var(--ink-soft); }
-    .menu-time { margin-top: 0.2rem; font-size: 0.95rem; color: var(--ink-faint); }
-    .menu-label {
-      margin-top: 1.8rem;
-      font-size: 0.95rem;
-      color: var(--ink-faint);
-    }
-    .menu-links { display: grid; margin-top: 0.6rem; }
-    .menu-links a {
-      font-size: clamp(1.9rem, 8vw, 2.4rem);
-      font-weight: 400;
-      line-height: 1.45;
-      color: var(--ink-mute);
-      letter-spacing: -0.02em;
-    }
-    .menu-links a:hover, .menu-links a:focus-visible { color: var(--ink); }
-    .menu-foot { margin-top: 2rem; }
-    .menu-foot .menu-label { margin-top: 0; }
-    .menu-foot a {
-      display: block;
-      margin-top: 0.4rem;
-      font-size: clamp(1.05rem, 4.6vw, 1.3rem);
-      color: var(--ink-soft);
-      word-break: break-word;
-    }
-
-    /* Both navigations are position:fixed, so neither takes up flow space and
-       the page has to reserve it. Without this the topbar covers the top of
-       the hero on phones and the dock sits on top of the footer on desktop. */
-    body { padding-top: var(--topbar-h); }
-    @media (min-width: 900px) {
-      body { padding-top: 0; padding-bottom: 104px; }
-    }
-
-    /* =========== HEX FIELD =========== */
-    /* The reference's hero sits on a field of white hexagonal PRISMS, extruded
-       to different heights and lit from the upper left. It is a rendered image
-       on the reference site, which is why it is heavy enough to fail to load on
-       a slow connection and leave a flat white page.
-
-       This is deliberately STATIC. A rise-and-fall animation was built and then
-       removed at the owner's request: the form carries it on its own and the
-       movement earned nothing. Do not reintroduce it.
-
-       This is built instead: each cell is one element carrying a hexagon
-       clip-path, with a hard-stopped gradient standing in for the lit top face
-       and the two shaded side faces.
-
-       The whole thing weighs about 3KB of markup and no images, so unlike the
-       reference it does not need to be withheld on a slow connection.
-
-       Contrast is the thing to be careful with: measured off the reference, the
-       pattern varies by only 3 to 4 luma out of 255, about 1.5%. Anything
-       stronger stops reading as texture. Verify by measuring, not by eye. */
-    .hexfield {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-      /* A mask rather than a white gradient painted on top, so it cannot leave
-         a seam against --bg and survives a change of background colour. The
-         reference goes completely flat about a third of the way down. */
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 8%, transparent 47%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 8%, transparent 47%);
-    }
-    .hexfield i {
-      position: absolute;
-      left: var(--l);
-      top: var(--t);
-      width: 20vw;
-      /* pointy-top hexagon: height is width * 2/sqrt(3) */
-      height: 23.09vw;
-      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-      /* The hard stop at --f is the prism's top edge: above it is the lit top
-         face, below it the side wall in shadow. Varying --f per cell is what
-         makes the blocks look like they stand at different heights. */
-      /* Keyed to --bg (#FAFAF8), which is R=G with B two lower. Every stop
-         keeps that relationship, so the blocks read as the page's own white
-         catching light rather than as a warm beige laid over it. The earlier
-         stops were warmer than the page and the field looked cream. */
-      background: linear-gradient(163deg,
-        #ffffff 0%, #fdfdfb var(--f),
-        #f5f5f2 calc(var(--f) + 0.5%), #efefeb 100%);
-      /* Scaled below 1 so neighbours do not touch. The reference's blocks are
-         separated by shadow gaps; tiled edge to edge they read as one faceted
-         surface instead of as separate prisms. --o is a fixed height offset per
-         cell, which is the other half of that. */
-      transform: translateY(var(--o)) scale(0.93);
-    }
-    /* Rising and sinking. The scale change is what sells the extrusion: a taller
-       prism shows more of its side wall, so the cell grows slightly as it
-       lifts. Keep both, a translate on its own reads as sliding. */
-    /* =========== HERO =========== */
-    .hero {
-      position: relative;
-      /* The navigations are fixed, so neither eats into the viewport the way
-         the old sticky header did and the hero gets the full height. */
-      min-height: calc(100vh - var(--topbar-h));
-      display: flex;
-      align-items: center;
-      padding: clamp(2.5rem, 8vw, 5rem) 0 clamp(3rem, 8vw, 5rem);
-    }
-    @media (min-width: 900px) { .hero { min-height: 100vh; } }
-    /* Full measure, not 900px: the split name needs the whole column to place
-       the two halves either side of the portrait. */
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.5rem 1rem;
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      color: var(--ink-soft);
-      margin-bottom: clamp(1.6rem, 4vw, 2.4rem);
-    }
-    .hero-tag .dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 3px var(--emerald-soft);
-      animation: pulse 2.4s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 3px var(--emerald-soft); }
-      50%      { box-shadow: 0 0 0 6px transparent; }
-    }
-
-    /* =========== HERO NAME =========== */
-    /* Two arrangements of the same markup.
-
-       Phones stack it: a small round portrait, a label, then the two halves of
-       the name on their own lines, all flush left, in sentence case.
-
-       Desktop splits it around the portrait: first name left of the photo,
-       surname right of it, both in caps. That layout is the whole point of the
-       design, so the two halves are separate elements rather than one heading
-       that gets broken with a <br>.
-
-       The <h1> still reads as the full name to a screen reader and to Google;
-       the spans carry no meaning of their own. */
-    .hero-mark {
-      display: block;
-      container-type: inline-size;
-      margin: 0 0 clamp(1.2rem, 3vw, 1.6rem);
-    }
-    .hero-side { display: block; }
-    /* Phones: a speech-bubble avatar, traced from the reference by measuring
-       its silhouette out of the screenshot rather than by eye.
-
-       The geometry, all of it measured off the reference rather than judged
-       by eye, because three attempts by eye were all wrong:
-
-         - the LEFT edge is a straight VERTICAL drop on the circle's centre
-           line, from the circle's bottom to the tip;
-         - the RIGHT edge is a straight LINE, not a curve, running from the
-           circle at roughly (86, 85) to (55, 119) in viewBox units, a slope of
-           about -0.91. Curving it is what makes the tail look fat;
-         - the tip is a small blunt cap, not a sharp point;
-         - total height is 2.40x the circle's radius.
-
-       Drawn as an SVG mask rather than with border-radius. Two earlier
-       attempts are worth not repeating: a pseudo-element tail has to be
-       painted a flat colour, and no flat colour matches a photographic
-       background; and the rotated-square trick (three corners rounded, the
-       fourth left sharp, the box turned 45deg) makes a tail far too big,
-       because the straight edges meeting at that corner are half the box wide,
-       so the whole bottom of the circle becomes a cone.
-
-       The mask carries its own viewBox, so it scales with the element and the
-       box must keep the mask's 100:121 ratio or the tail stretches. The image
-       is nudged up because the face should centre in the CIRCLE, not in the
-       taller box the tail adds. */
-    .hero-photo {
-      display: block;
-      /* Measured off the reference on the same handset: his avatar is 18.9% of
-         the viewport width, so 19vw. It was 104px flat here, which came out a
-         third too big at 390px. The bounds keep it sane on very small and very
-         large phones. */
-      width: clamp(64px, 19vw, 88px);
-      aspect-ratio: 100 / 121;
-      /* Measured: the reference leaves 5.8% of the viewport width between the
-         tail and the label, and the label's own line-box leading already
-         supplies nearly all of that, so this is zero on purpose. Any margin
-         here pushes the gap straight past his. */
-      margin-bottom: 0;
-    }
-    .hero-portrait {
-      width: 100%;
-      /* The width/height attributes on the <img> are presentational hints, so
-         height="600" lands as `height:600px` and beats any aspect-ratio, which
-         only governs when one axis is auto. Sizing both axes here settles it.
-         The attributes still earn their keep by reserving the right box before
-         the image loads, so do not remove them. */
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 38%;
-      display: block;
-      --bubble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 121'%3E%3Ccircle cx='50' cy='50' r='50' fill='white'/%3E%3Cpath d='M86 85L54.9 119.1Q51.6 120.9 50 118.8L50 100Z' fill='white'/%3E%3C/svg%3E");
-      -webkit-mask-image: var(--bubble);
-      mask-image: var(--bubble);
-      -webkit-mask-size: 100% 100%;
-      mask-size: 100% 100%;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      /* drop-shadow, not box-shadow: it follows the MASK's alpha, so it traces
-         the bubble outline including the tail. Needed because this portrait has
-         a near-white background against a near-white page, so without it the
-         silhouette dissolves and the tail cannot be read at all. A box-shadow
-         would draw the element's rectangle instead. */
-      filter: drop-shadow(0 1px 2px rgba(28, 28, 28, 0.16));
-    }
-    .hero-eyebrow {
-      font-size: clamp(0.98rem, 4vw, 1.12rem);
-      font-weight: 400;
-      /* A single-line label needs no body leading, and the half-leading above
-         it is what sets the gap under the portrait, so this is part of the
-         spacing measurement above rather than a free choice. */
-      line-height: 1.4;
-      color: var(--ink-mute);
-      margin-bottom: 0.25rem;
-    }
-    /* The right-hand label is desktop only: on phones the two would stack into
-       a confusing double subtitle above the name. */
-    .hero-side.right .hero-eyebrow { display: none; }
-    /* .hero-part is structural only: on desktop it becomes the container that
-       .hero-word measures itself against. The two must stay separate elements,
-       because a container query unit resolves against the nearest ANCESTOR
-       container and never the element's own, so an element that declares
-       itself a container and then uses cqw silently falls back to the
-       viewport. That is exactly the bug this split fixes. */
-    .hero-part { display: block; }
-    /* Phones set the surname and any name after it on ONE line: "Edwin" above,
-       "Gyasi Owusu" below. They are separate elements because desktop splits
-       them either side of the photo, so here they are simply made inline and
-       allowed to flow together. The whitespace between them in the generated
-       markup supplies the space. */
-    .hero-side.right .hero-part,
-    .hero-side.right .hero-word { display: inline; }
-    /* The tracking is negative and Clash Display's word space is narrow, so
-       "Gyasi Owusu" reads as one word without this. Note it widens the line,
-       so --ratio-m below was measured WITH it applied. */
-    .hero-side.right { word-spacing: 0.08em; }
-    .hero-word {
-      display: block;
-      font-family: var(--font-heading);
-      font-weight: 600;
-      /* Sized from the block's own width so the LONGER line, "Gyasi Owusu",
-         fills the column and never wraps, with the shorter line matching it.
-         A fixed vw value cannot do both: one large enough for "Edwin" wraps
-         the second line, and one that fits the second line leaves the first
-         looking small.
-
-         --ratio-m is MEASURED: "Gyasi Owusu" renders 6.04x its font size in
-         this face at this weight, tracking AND word-spacing, so the divisor must clear that
-         or the line wraps. Remeasure with a Range over the run whenever the
-         name, the weight or the tracking changes. "Edwin" is much shorter and
-         is deliberately left filling only about half the column, exactly as
-         the shorter first name does on the reference. */
-      --ratio-m: 6.12;
-      font-size: min(calc(100cqw / var(--ratio-m)), 5rem);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-      color: var(--ink);
-    }
-    /* Desktop only. On phones the overlay menu already states where he is, and
-       a third line under the name there is one line too many. */
-    .hero-loc { display: none; }
-
-    @media (min-width: 900px) {
-      /* Three explicit rows, label / name / location, so the two halves of the
-         name share row 2 and therefore sit on ONE baseline. Wrapping each half
-         in its own column box cannot do that: the right column carries an extra
-         location line, so centring the two boxes drops the left name lower than
-         the right one by half that line's height.
-
-         The .hero-side wrappers are display:contents here, which dissolves them
-         and promotes their children to grid items of this grid. The wrappers
-         still matter on phones, where they are the thing that stacks. */
-      .hero-mark {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        grid-template-rows: auto auto auto;
-        column-gap: clamp(1.4rem, 3.4vw, 3rem);
-        align-items: center;
-        margin-bottom: clamp(2rem, 4vw, 3rem);
-      }
-      .hero-side { display: contents; }
-
-      .hero-side.left  .hero-eyebrow { grid-area: 1 / 1; text-align: right; }
-      .hero-side.left  .hero-part    { grid-area: 2 / 1; text-align: right; }
-      .hero-photo                    { grid-area: 1 / 2 / 4 / 3; align-self: center; margin: 0; }
-      .hero-side.right .hero-eyebrow { grid-area: 1 / 3; text-align: right; display: block; }
-      /* Undo the phone rule that runs the surname and the name after it
-         together on one line. .hero-part is blockified anyway as a grid item,
-         but .hero-word is not a grid item and would stay inline, which shifts
-         its baseline off the left half's by a pixel. */
-      .hero-side.right .hero-part,
-      .hero-side.right .hero-word    { display: block; }
-      .hero-side.right .hero-part    { grid-area: 2 / 3; text-align: left; }
-      .hero-loc                      { grid-area: 3 / 3; text-align: right; }
-      /* Rows 1 and 3 are as tall as the portrait, not as tall as their own
-         text, so centring inside them pushes the label and the location away
-         from the name. Pin them to the edges that touch it instead. */
-      .hero-eyebrow { align-self: end; }
-      .hero-loc     { align-self: start; }
-
-      /* Desktop drops the bubble entirely: the reference sets a plain rounded
-         rectangle between the two names, no tail. Every part of the phone
-         treatment has to be undone explicitly, the rotation on both elements
-         included, or the portrait sits on the diagonal. */
-      .hero-photo {
-        width: clamp(215px, 23vw, 285px);
-        aspect-ratio: 3 / 4;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 24px 60px rgba(28, 28, 28, 0.16);
-      }
-      .hero-portrait {
-        object-position: 50% 50%;
-        -webkit-mask-image: none;
-        mask-image: none;
-        /* The phone drop-shadow traces the mask. With no mask it would trace
-           the plain rectangle and double up with the box-shadow on the wrapper. */
-        filter: none;
-      }
-      /* The surname beyond the first two words is a phone-only line. Hidden
-         from view here but kept in the heading text, so the <h1> still reads
-         as the full name. Not display:none, which would drop it from the
-         accessibility tree and from what Google indexes. */
-      .hero-extra {
-        position: absolute;
-        width: 1px; height: 1px;
-        margin: -1px; padding: 0; border: 0;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
-      .hero-loc {
-        display: block;
-        margin-top: 0.9rem;
-        font-weight: 400;
-        font-size: clamp(0.9rem, 1.5vw, 1.05rem);
-        color: var(--ink-mute);
-      }
-      /* Sized from the COLUMN's own width, not the viewport, so each half fills
-         its side exactly however wide the page is and can never spill into the
-         photo. --ratio is the measured width of a five-letter word in this face
-         at this tracking, as a multiple of its font size; remeasure it if the
-         name changes length. min-width:0 is what lets the 1fr column ignore its
-         content when sizing, which a container query unit requires: the column
-         must set the text's width, never the other way round. */
-      .hero-part { min-width: 0; container-type: inline-size; }
-      .hero-word {
-        /* Measured, not guessed: at weight 600 "EDWIN" renders 3.21x its font
-           size in this face at this tracking and "GYASI" 2.96x. Both halves
-           must be the SAME size, so the shared divisor is the WIDER word's,
-           which makes it fill its column and leaves the shorter one a little
-           inside its own. Drop below 3.21 and the long half overflows into the
-           photo. This is weight-sensitive: it was 3.29 at weight 700, so
-           remeasure whenever the weight, the name or the tracking changes.
-           Measure with a Range over .hero-word; the element's own rect reports
-           the column it fills, not the glyphs. */
-        --ratio: 3.21;
-        font-size: min(calc(100cqw / var(--ratio)), 11rem);
-        line-height: 0.86;
-        letter-spacing: -0.045em;
-        text-transform: uppercase;
-      }
-      .hero-eyebrow { margin-bottom: 0.5rem; }
-
-      /* No portrait set yet. The middle column collapses and the two names
-         close up around the centre line instead of leaving a hole where the
-         picture belongs. */
-      /* The labels flip to the OUTER edges here. Against a photo they belong on
-         the inner edges, framing it; with no photo to frame they would just
-         bunch together in the middle of the name. */
-      .hero-mark.no-portrait { grid-template-columns: 1fr 1fr; column-gap: clamp(1rem, 2vw, 1.8rem); }
-      .hero-mark.no-portrait .hero-side.left  .hero-eyebrow { text-align: left; }
-      .hero-mark.no-portrait .hero-side.right .hero-eyebrow { grid-area: 1 / 2; text-align: right; }
-      .hero-mark.no-portrait .hero-side.right .hero-part    { grid-area: 2 / 2; }
-      .hero-mark.no-portrait .hero-loc                      { grid-area: 3 / 2; text-align: right; }
-    }
-
-    .hero-sub {
-      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-      color: var(--ink-mute);
-      max-width: 44ch;
-      line-height: 1.55;
-      margin-bottom: clamp(2rem, 4vw, 2.6rem);
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.95rem 1.6rem;
-      border-radius: 999px;
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: all 0.3s var(--ease);
-      border: 1px solid transparent;
-      position: relative;
-      overflow: hidden;
-    }
-    .btn.primary {
-      background: var(--emerald);
-      color: #fff;
-      border-color: var(--emerald);
-    }
-    .btn.primary:hover {
-      background: var(--emerald-hi);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.25);
-    }
-    .btn.ghost {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line);
-    }
-    .btn.ghost:hover {
-      border-color: var(--ink);
-      background: var(--bg-elev);
-      transform: translateY(-2px);
-    }
-    .btn svg { width: 15px; height: 15px; transition: transform 0.3s var(--ease); }
-    .btn:hover svg { transform: translate(3px, -3px); }
-
-    /* =========== SECTION =========== */
-    section.sec {
-      padding: clamp(4.5rem, 10vw, 7rem) 0;
-      position: relative;
-    }
-    section.sec + section.sec { border-top: 1px solid var(--line-soft); }
-
-    .sec-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--emerald);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-    .sec-eyebrow::before {
-      content: "";
-      width: 24px; height: 1px;
-      background: var(--emerald);
-    }
-    .sec-title {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin-bottom: 1rem;
-      max-width: 20ch;
-    }
-    .sec-sub {
-      font-size: 1.05rem;
-      color: var(--ink-mute);
-      max-width: 50ch;
-      line-height: 1.6;
-      margin-bottom: clamp(2.4rem, 5vw, 3.4rem);
-    }
-
-    /* =========== ABOUT =========== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(2rem, 4vw, 3rem);
-    }
-    @media (min-width: 900px) {
-      .about-grid { grid-template-columns: 1fr 1.4fr; align-items: start; }
-    }
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    .stat {
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.4rem 1.2rem;
-      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
-    }
-    .stat:hover { transform: translateY(-3px); border-color: var(--emerald-soft); }
-    .stat .n {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 2rem;
-      color: var(--emerald);
-      line-height: 1;
-      margin-bottom: 0.35rem;
-      letter-spacing: -0.02em;
-    }
-    .stat .n .plus { color: var(--gold); font-weight: 600; }
-    .stat .lbl {
-      font-size: 0.82rem;
-      color: var(--ink-mute);
-      line-height: 1.35;
-    }
-    .about-body p {
-      font-size: 1.05rem;
-      line-height: 1.75;
-      color: var(--ink-soft);
-      max-width: 60ch;
-    }
-    .about-body p + p { margin-top: 1.1rem; }
-    .about-body p strong { color: var(--ink); font-weight: 600; }
-    .about-body p a { color: var(--emerald); font-weight: 500; border-bottom: 1px solid var(--emerald-soft); transition: border-color 0.25s var(--ease); }
-    .about-body p a:hover { border-bottom-color: var(--emerald); }
-
-    /* =========== PROJECTS =========== */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(1.2rem, 2.5vw, 1.8rem);
-    }
-    @media (min-width: 780px) {
-      .projects-grid { grid-template-columns: 1fr 1fr; }
-      .projects-grid .project-card.wide { grid-column: 1 / -1; }
-    }
-
-    .project-card {
-      display: block;
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: clamp(1.6rem, 3vw, 2rem);
-      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-    }
-    .project-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--emerald-soft);
-      box-shadow: 0 12px 32px rgba(28, 28, 28, 0.06);
-    }
-    /* A project added in the CMS before its case study page exists renders as
-       a plain card, so it never advertises a link that would 404. */
-    .project-card.no-link { cursor: default; }
-    .project-card.no-link:hover { transform: none; box-shadow: none; border-color: var(--line); }
-    .project-card.no-link:hover::before { transform: scaleX(0); }
-    .project-card.no-link .project-footer { border-top: none; padding-top: 0; }
-    .project-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 3px;
-      background: var(--emerald);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.5s var(--ease);
-    }
-    .project-card:hover::before { transform: scaleX(1); }
-
-    .project-visual {
-      aspect-ratio: 16 / 9;
-      background: var(--bg-tint);
-      border-radius: var(--radius-sm);
-      margin-bottom: 1.4rem;
-      overflow: hidden;
-      position: relative;
-      border: 1px solid var(--line-soft);
-    }
-    .project-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.7s var(--ease);
-    }
-    .project-card:hover .project-visual img { transform: scale(1.04); }
-
-    .project-cat {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--emerald);
-      margin-bottom: 0.7rem;
-      letter-spacing: 0.02em;
-    }
-    .project-cat .pin {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-    .project-title {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 1.35rem;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 0.7rem;
-    }
-    .project-desc {
-      color: var(--ink-mute);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 1.2rem;
-    }
-    .project-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line-soft);
-    }
-    .project-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-    .project-tools span {
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 0.25rem 0.6rem;
-      background: var(--bg-tint);
-      border-radius: 999px;
-      color: var(--ink-soft);
-    }
-    .project-arrow {
-      color: var(--emerald);
-      font-size: 0.85rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: gap 0.25s var(--ease);
-      flex-shrink: 0;
-    }
-    .project-card:hover .project-arrow { gap: 0.6rem; }
-    .project-arrow svg { width: 12px; height: 12px; }
-
-    /* =========== JOURNAL =========== */
-    .journal-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(1.2rem, 2.5vw, 1.8rem);
-    }
-    @media (min-width: 780px) { .journal-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 1050px) { .journal-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .journal-card {
-      display: block;
-      width: 100%;
-      text-align: left;
-      font: inherit;
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: clamp(1.4rem, 2.6vw, 1.7rem);
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
-    }
-    .journal-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--emerald-soft);
-      box-shadow: 0 12px 32px rgba(28, 28, 28, 0.06);
-    }
-    .journal-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 3px;
-      background: var(--emerald);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.5s var(--ease);
-    }
-    .journal-card:hover::before { transform: scaleX(1); }
-    .journal-card:focus-visible { outline: 2px solid var(--emerald); outline-offset: 3px; }
-
-    .journal-visual {
-      aspect-ratio: 16 / 10;
-      background: var(--bg-tint);
-      border-radius: var(--radius-sm);
-      margin-bottom: 1.2rem;
-      overflow: hidden;
-      border: 1px solid var(--line-soft);
-    }
-    .journal-visual img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.7s var(--ease);
-    }
-    .journal-card:hover .journal-visual img { transform: scale(1.04); }
-
-    .journal-date {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--emerald);
-      margin-bottom: 0.6rem;
-      letter-spacing: 0.02em;
-    }
-    .journal-date .pin {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-    .journal-title {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 1.25rem;
-      line-height: 1.25;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 0.6rem;
-    }
-    .journal-excerpt {
-      color: var(--ink-mute);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 1.1rem;
-    }
-    .journal-arrow {
-      color: var(--emerald);
-      font-size: 0.85rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: gap 0.25s var(--ease);
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--line-soft);
-      width: 100%;
-    }
-    .journal-card:hover .journal-arrow { gap: 0.6rem; }
-    .journal-arrow svg { width: 12px; height: 12px; }
-
-
-    /* Eon spotlight strip */
-    .eon-strip {
-      margin-top: 2rem;
-      background: var(--ink);
-      color: var(--bg);
-      border-radius: var(--radius);
-      padding: clamp(1.8rem, 3vw, 2.4rem);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      align-items: center;
-      justify-content: space-between;
-      overflow: hidden;
-      position: relative;
-    }
-    .eon-strip::after {
-      content: "";
-      position: absolute;
-      right: -60px; top: -60px;
-      width: 200px; height: 200px;
-      background: radial-gradient(circle, var(--gold-soft), transparent 70%);
-      pointer-events: none;
-    }
-    .eon-content { position: relative; z-index: 2; max-width: 60ch; }
-    .eon-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.7rem;
-    }
-    .eon-title {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 1.5rem;
-      color: #fff;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.015em;
-    }
-    .eon-desc {
-      color: #C7C7C7;
-      font-size: 0.98rem;
-      line-height: 1.6;
-    }
-    .eon-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.4rem;
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 999px;
-      font-weight: 500;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      transition: all 0.3s var(--ease);
-      position: relative;
-      z-index: 2;
-    }
-    .eon-link:hover {
-      background: var(--gold);
-      color: var(--ink);
-      transform: translateY(-2px);
-    }
-    .eon-link svg { width: 14px; height: 14px; transition: transform 0.3s var(--ease); }
-    .eon-link:hover svg { transform: translate(2px, -2px); }
-
-    /* =========== SKILLS BLOCKS =========== */
-    .skills-blocks {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(1.2rem, 2.5vw, 1.5rem);
-    }
-    @media (min-width: 780px) { .skills-blocks { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 1000px) { .skills-blocks { grid-template-columns: repeat(3, 1fr); } }
-
-    .skill-block {
-      border-radius: var(--radius);
-      padding: clamp(1.6rem, 3vw, 2rem);
-      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-      position: relative;
-      overflow: hidden;
-    }
-    .skill-block:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(28, 28, 28, 0.08);
-    }
-    .skill-block.emerald {
-      background: var(--emerald-tint);
-      border: 1px solid rgba(15, 118, 110, 0.15);
-    }
-    .skill-block.dark {
-      background: var(--ink);
-      color: var(--bg);
-    }
-    .skill-block.gold {
-      background: var(--gold-tint);
-      border: 1px solid rgba(200, 155, 60, 0.25);
-    }
-    .skill-block.certifications {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 100%);
-      color: #fff;
-    }
-    .skill-block.certifications::after {
-      content: "";
-      position: absolute;
-      right: -80px; bottom: -80px;
-      width: 240px; height: 240px;
-      background: radial-gradient(circle, var(--gold-soft), transparent 70%);
-      pointer-events: none;
-    }
-
-    .skill-icon {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.2rem;
-    }
-    .skill-block.emerald .skill-icon {
-      background: var(--emerald);
-      color: #fff;
-    }
-    .skill-block.dark .skill-icon {
-      background: var(--gold);
-      color: var(--ink);
-    }
-    .skill-block.gold .skill-icon {
-      background: var(--gold-deep);
-      color: #fff;
-    }
-    .skill-block.certifications .skill-icon {
-      background: var(--gold);
-      color: var(--ink);
-    }
-    .skill-icon svg { width: 22px; height: 22px; }
-
-    .skill-block h3 {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 1.35rem;
-      letter-spacing: -0.015em;
-      margin-bottom: 0.4rem;
-    }
-    .skill-block.emerald h3 { color: var(--emerald-deep); }
-    .skill-block.dark h3 { color: #fff; }
-    .skill-block.gold h3 { color: var(--gold-deep); }
-    .skill-block.certifications h3 { color: #fff; font-size: 1.6rem; }
-
-    .skill-block .skill-note {
-      font-size: 0.85rem;
-      margin-bottom: 1.3rem;
-      opacity: 0.85;
-    }
-    .skill-block.emerald .skill-note { color: var(--emerald-deep); }
-    .skill-block.dark .skill-note { color: #C7C7C7; opacity: 1; }
-    .skill-block.gold .skill-note { color: var(--gold-deep); }
-    .skill-block.certifications .skill-note { color: rgba(255, 255, 255, 0.85); opacity: 1; }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      position: relative;
-      z-index: 2;
-    }
-    .badge {
-      padding: 0.5rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: all 0.25s var(--ease);
-    }
-    .skill-block.emerald .badge {
-      background: rgba(255, 255, 255, 0.7);
-      color: var(--emerald-deep);
-      border: 1px solid rgba(15, 118, 110, 0.15);
-    }
-    .skill-block.emerald .badge:hover {
-      background: var(--emerald);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-    .skill-block.dark .badge {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .skill-block.dark .badge:hover {
-      background: var(--gold);
-      color: var(--ink);
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-    .skill-block.gold .badge {
-      background: rgba(255, 255, 255, 0.7);
-      color: var(--gold-deep);
-      border: 1px solid rgba(200, 155, 60, 0.25);
-    }
-    .skill-block.gold .badge:hover {
-      background: var(--gold-deep);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-    .skill-block.certifications .badge {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      backdrop-filter: blur(4px);
-    }
-    .skill-block.certifications .badge:hover {
-      background: var(--gold);
-      color: var(--ink);
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    /* =========== EXPERIENCE (TIMELINE) =========== */
-    /* Experience: a plain full-width ledger. Role and dates on one line, the
-       organisation quietly beneath, a hairline between each. No descriptions
-       by design; the long form lives on LinkedIn. */
-    .exp-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1.5rem;
-      margin-bottom: clamp(2rem, 4.5vw, 3rem);
-    }
-    .exp-actions {
-      display: flex;
-      gap: 0.6rem;
-      flex-shrink: 0;
-      /* Nudged down so the pill optically aligns with the heading's cap
-         height rather than its line box, which sits higher than it looks. */
-      margin-top: 0.5rem;
-    }
-    .exp-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.6rem 1.15rem;
-      border-radius: 999px;
-      background: var(--bg-tint);
-      border: 1px solid transparent;
-      color: var(--ink-soft);
-      font-size: 0.88rem;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
-    }
-    .exp-pill:hover {
-      background: transparent;
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
-    .timeline { position: relative; }
-    .exp-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1.5rem;
-      padding: clamp(1.5rem, 3vw, 1.9rem) 0;
-      border-bottom: 1px solid var(--line-soft);
-    }
-    .exp-row:first-child { padding-top: 0; }
-    .exp-role {
-      font-family: var(--font-heading);
-      font-weight: 500;
-      font-size: clamp(1.05rem, 2vw, 1.3rem);
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-    }
-    .exp-org {
-      margin-top: 0.55rem;
-      font-size: 0.92rem;
-      color: var(--ink-mute);
-      font-weight: 400;
-    }
-    .exp-date {
-      font-size: 0.88rem;
-      color: var(--ink-mute);
-      font-weight: 400;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    /* The accent word in a section title. Applied to the last word, so the
-       heading reads as one phrase with a coloured tail, the way the reference
-       sets "Work Experience". */
-    .sec-title .accent { color: var(--emerald); }
-    /* Inside the header flex the subtitle's own bottom margin would push the
-       CV pill out of line, and the row already supplies the gap. */
-    .exp-head .sec-sub { margin-bottom: 0; }
-
-    /* =========== CONTACT =========== */
-    .contact-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: clamp(2.2rem, 5vw, 3.5rem);
-      text-align: center;
-    }
-    .contact-card h2 {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 0.7rem;
-      max-width: 24ch;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .contact-card p {
-      color: var(--ink-mute);
-      font-size: 1.05rem;
-      max-width: 46ch;
-      margin: 0 auto clamp(1.8rem, 3vw, 2.4rem);
-      line-height: 1.55;
-    }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      justify-content: center;
-    }
-
-    /* =========== FOOTER =========== */
-    footer {
-      padding: 2.5rem 0 3rem;
-      border-top: 1px solid var(--line-soft);
-    }
-    .foot-inner {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem 2rem;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .foot-brand {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--ink);
-    }
-    .foot-note {
-      font-size: 0.85rem;
-      color: var(--ink-mute);
-    }
-    .foot-socials {
-      display: flex;
-      gap: 0.6rem;
-    }
-    .foot-socials a {
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      color: var(--ink-soft);
-      transition: all 0.25s var(--ease);
-    }
-    .foot-socials a:hover {
-      color: var(--emerald);
-      border-color: var(--emerald);
-      transform: translateY(-2px);
-    }
-    .foot-socials svg { width: 16px; height: 16px; }
-
-    /* =========== MOBILE REFINEMENTS =========== */
-    @media (max-width: 600px) {
-      body { font-size: 15px; }
-
-      /* Phone scale. The type was already close, but the SPACING was what
-         made the page feel oversized: every section carried 72px of padding
-         top and bottom, so the page ran 8800px on a 390px screen. Vertical
-         rhythm is roughly two thirds of the desktop values here, and the type
-         is nudged down a step with it. */
-      section.sec { padding: 2.6rem 0; }
-      .sec-sub { margin-bottom: 1.5rem; }
-      .sec-title { margin-bottom: 0.6rem; }
-      .sec-eyebrow { margin-bottom: 0.6rem; }
-
-      .hero {
-        min-height: auto;
-        padding: 1.8rem 0 2.2rem;
-      }
-      /* The name sizes itself from its container, so it needs no phone
-         override. Only its breathing room is tightened here. */
-      .hero-mark { margin-bottom: 1.1rem; }
-      .hero-sub { font-size: 0.94rem; margin-bottom: 1.4rem; }
-
-      .sec-title { font-size: 1.45rem; line-height: 1.18; }
-      .sec-sub { font-size: 0.94rem; }
-      .sec-eyebrow { font-size: 0.72rem; }
-
-      .project-title { font-size: 1.02rem; }
-      .project-desc { font-size: 0.87rem; }
-      .journal-title { font-size: 1rem; }
-      .journal-excerpt { font-size: 0.87rem; }
-      .exp-org { font-size: 0.85rem; }
-      .exp-date { font-size: 0.8rem; }
-      .skill-block h3 { font-size: 1.02rem; }
-      .skill-note { font-size: 0.87rem; }
-      .contact-card h2 { font-size: 1.3rem; line-height: 1.2; }
-      .contact-card p { font-size: 0.94rem; }
-      .about-body p { font-size: 0.94rem; }
-
-      /* Buttons stack full-width and are easy to tap */
-      .hero-buttons { flex-direction: column; align-items: stretch; }
-      .hero-buttons .btn { width: 100%; padding: 0.85rem 1.2rem; }
-
-      /* About stats: 2-up stays, but tighten */
-      .about-stats { gap: 0.6rem; }
-      .stat { padding: 0.95rem 0.85rem; }
-      .stat .n { font-size: 1.3rem; }
-
-      /* Projects: comfortable single column */
-      .project-card { padding: 1.15rem; }
-      .projects-grid { gap: 0.85rem; }
-      .about-grid { gap: 1.4rem; }
-      .skills-blocks { gap: 0.85rem; }
-      .project-footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.9rem;
-      }
-      .project-arrow { align-self: flex-start; }
-
-      /* Eon strip stacks, button full-width */
-      .eon-strip { flex-direction: column; align-items: flex-start; padding: 1.25rem; margin-top: 1.4rem; }
-      .eon-link { width: 100%; justify-content: center; }
-
-      /* Skill blocks full padding */
-      .skill-block { padding: 1.15rem; }
-      .skill-icon { width: 34px; height: 34px; border-radius: 8px; margin-bottom: 0.8rem; }
-      .skill-icon svg { width: 17px; height: 17px; }
-      .badge { padding: 0.34rem 0.7rem; font-size: 0.8rem; }
-      .badges { gap: 0.4rem; }
-      .project-tools span { font-size: 0.68rem; padding: 0.2rem 0.5rem; }
-      .exp-row { padding: 1.05rem 0; }
-      .foot-inner { padding-block: 0.4rem; }
-      .skill-block.certifications h3 { font-size: 1.2rem; }
-
-      /* Contact buttons full-width, single column */
-      .contact-card { padding: 1.6rem 1.15rem; }
-      .contact-links { flex-direction: column; align-items: stretch; }
-      .contact-links .btn { width: 100%; }
-
-      /* Footer stacks centered */
-      .foot-inner { flex-direction: column; text-align: center; gap: 1.2rem; }
-      .foot-socials { justify-content: center; }
-
-      /* Experience header stacks: the CV pill sits under the heading rather
-         than squeezing it into two or three words per line. */
-      .exp-head { flex-direction: column; gap: 0; }
-      .exp-actions { margin-top: 1.1rem; }
-    }
-
-    @media (max-width: 380px) {
-      /* No .hero h1 override here: the 7.8vw rule above already scales down,
-         and a fixed rem value would push the name onto two lines again. */
-      .about-stats { grid-template-columns: 1fr; }
-      /* The brand is nowrap, so when it no longer fits it overflows its flex
-         space and the CTA paints over the last letters rather than pushing
-         it. Both sides shrink here so the full name stays legible at 320px. */
-      .brand span { font-size: 13px; }
-      .brand { gap: 8px; }
-      .brand-mark { height: 26px; }
-    }
-
-    /* Tap targets: ensure links/buttons are comfortably sized on touch */
-    @media (hover: none) {
-      .btn, .dock-cta, .eon-link, .project-card { -webkit-tap-highlight-color: transparent; }
-    }
-
-    /* =========== TRANSITION SYSTEM =========== */
-
-    /* Page entrance */
-    body { animation: pageIn 0.6s var(--ease) both; }
-    @keyframes pageIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
-    /* Core reveal: fade-up with blur-to-focus */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition:
-        opacity 0.9s var(--ease),
-        transform 0.9s var(--ease);
-      will-change: opacity, transform;
-    }
-    .reveal.in {
-      opacity: 1;
-      transform: none;
-    }
-    .reveal[data-d="1"] { transition-delay: 0.09s; }
-    .reveal[data-d="2"] { transition-delay: 0.18s; }
-    .reveal[data-d="3"] { transition-delay: 0.27s; }
-    .reveal[data-d="4"] { transition-delay: 0.36s; }
-
-    /* Section titles: masked line rise (JS wraps the text) */
-    .sec-title, .contact-card h2 { overflow: hidden; }
-    /* Titles use the mask only. Neutralize the outer fade/blur so motion reads once */
-    .sec-title.reveal { opacity: 1; transform: none; }
-    .tw {
-      display: inline-block;
-      transform: translateY(110%);
-      transition: transform 1s var(--ease);
-      will-change: transform;
-    }
-    .in .tw, .tw.in { transform: translateY(0); }
-
-    /* Project images: settle from a gentle zoom as they reveal */
-    .project-visual img {
-      transform: scale(1.10);
-      transition: transform 1.4s var(--ease);
-    }
-    .project-card.in .project-visual img { transform: scale(1); }
-    .project-card.in:hover .project-visual img { transform: scale(1.04); }
-
-    /* Grid stagger: JS assigns --stagger per card */
-    .projects-grid .project-card,
-    .skills-blocks .skill-block,
-    .about-stats .stat {
-      transition-delay: calc(var(--stagger, 0) * 90ms);
-    }
-
-    /* Experience rows fade up in sequence once the list is in view. The rail
-       and dots this replaced are gone; the rows carry the rhythm now. */
-    .exp-row {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-    }
-    .timeline.in .exp-row { opacity: 1; transform: none; }
-    .timeline.in .exp-row:nth-child(2) { transition-delay: 0.10s; }
-    .timeline.in .exp-row:nth-child(3) { transition-delay: 0.20s; }
-    .timeline.in .exp-row:nth-child(4) { transition-delay: 0.30s; }
-    .timeline.in .exp-row:nth-child(5) { transition-delay: 0.40s; }
-
-    /* The open menu button becomes the close button: the two bars cross.
-       Kept as a transform rather than swapping glyphs so it animates. */
-    body.menu-open .menu-ico i:first-child { transform: translateY(3.75px) rotate(45deg); }
-    body.menu-open .menu-ico i:last-child  { transform: translateY(-3.75px) rotate(-45deg); }
-
-    /* Eon strip: gold glow drifts slowly */
-    .eon-strip::after {
-      animation: eonDrift 9s ease-in-out infinite alternate;
-    }
-    @keyframes eonDrift {
-      from { transform: translate(0, 0) scale(1); }
-      to   { transform: translate(-30px, 20px) scale(1.15); }
-    }
-
-    /* Certifications block: subtle sheen sweep on hover */
-    .skill-block.certifications::before {
-      content: "";
-      position: absolute;
-      top: 0; left: -75%;
-      width: 50%; height: 100%;
-      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.10), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.9s var(--ease);
-      pointer-events: none;
-    }
-    .skill-block.certifications:hover::before { left: 125%; }
-
-    /* Buttons: soft press feedback */
-    .btn:active, .dock-cta:active, .eon-link:active { transform: translateY(0) scale(0.98); }
-
-    /* Stat numbers: slight rise as they count */
-    .stat .n { display: inline-block; }
-
-    @media (prefers-reduced-motion: reduce) {
-      body { animation: none; }
-      .reveal, .tw, .project-visual img, .exp-row {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      .eon-strip::after { animation: none; }
-      *, *::before, *::after { animation-duration: 0.001ms !important; }
-    }
-
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--emerald);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
   </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to projects</a>
 
-  <!-- CMS:START e-nav -->
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="#top" class="brand"><img src="/images/logo-mark.png" alt="" width="30" height="36" class="brand-mark" /><span>Edwin Gyasi Owusu</span></a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
-        <span class="menu-ico" aria-hidden="true"><i></i><i></i></span>
-        Menu
-      </button>
-    </div>
-  </header>
+<!-- CMS:START e-nav -->
+<header class="topbar">
+<a href="#top" class="tb-brand"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 22px; height: 26px; display: block; flex-shrink: 0"><span>Edwin Gyasi Owusu</span></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-menu" data-menu-open><svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" stroke="#0E1513" stroke-width="1.8"><path d="M0 2h22M6 12h16"/></svg>Menu</button>
+</header>
 
-  <nav class="dock" aria-label="Primary">
-    <a class="dock-home" href="#top" aria-label="Back to top"><img src="/images/logo-mark.png" alt="" width="30" height="36" /></a>
-    <a class="dock-link" href="#about">About</a>
-    <a class="dock-link" href="#work">Projects</a>
-    <a class="dock-link" href="#skills">Skills</a>
-    <a class="dock-link" href="#experience">Experience</a>
-    <a class="dock-link" href="#journal">Journal</a>
-    <a class="dock-cta" href="#contact">Contact</a>
-  </nav>
+<div class="menu" id="site-menu" hidden>
+<div class="menu-top"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 40px; height: 48px; display: block; filter: brightness(0) invert(1);"><button type="button" class="menu-x" aria-label="Close menu" data-menu-close><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="menu-time"><span data-clock>--:--</span>&nbsp;&nbsp;GMT+0</div>
+<div class="menu-label">Main menu</div>
+<nav class="menu-links" aria-label="Menu">
+<a href="#work">Projects</a>
+<a href="#toolkit">Toolkit</a>
+<a href="#services">What I do</a>
+<a href="#crafts">AI Crafts</a>
+<a href="#certs">Certification</a>
+<a href="#journal">Journal</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="menu-li" href="https://www.linkedin.com/in/edwin-gyasi" target="_blank" rel="noopener">LinkedIn<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5FC3AE" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
 
-  <div class="menu" id="site-menu">
-    <div class="menu-top">
-      <img src="/images/logo-mark.png" alt="" width="30" height="36" class="menu-mark" />
-      <button class="menu-close" type="button" aria-label="Close menu" data-menu-close>&times;</button>
-    </div>
-    <div class="menu-place">Based in Kumasi, Ghana</div>
-    <div class="menu-time"><span data-clock>--:--</span> &nbsp; GMT+0</div>
-    <div class="menu-label">Main menu</div>
-    <nav class="menu-links" aria-label="Mobile">
-      <a href="#about">About</a>
-      <a href="#work">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#journal">Journal</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="menu-foot">
-      <div class="menu-label">For contact enquiries</div>
-      <a href="mailto:gyasiedwin14@gmail.com">gyasiedwin14@gmail.com</a>
-      <a href="https://www.linkedin.com/in/edwin-gyasi" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
+<nav class="navd" aria-label="Primary">
+<a href="#top" aria-label="Back to top" class="navd-home"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 20px; height: 24px; display: block; filter: brightness(0) invert(1);"></a>
+<a href="#work">Projects</a><a href="#toolkit">Toolkit</a><a href="#services">What I do</a><a href="#crafts">AI Crafts</a><a href="#certs">Certification</a><a href="#journal">Journal</a>
+<a href="#contact" class="navd-cta">Contact</a>
+</nav>
 <!-- CMS:END e-nav -->
 
-  <main id="top">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hexfield" aria-hidden="true">
-        <i style="--l:-10.0vw;--t:-12.0vw;--o:-1.14vw;--f:54.6%"></i>
-        <i style="--l:10.0vw;--t:-12.0vw;--o:-1.08vw;--f:50.4%"></i>
-        <i style="--l:30.0vw;--t:-12.0vw;--o:-1.7vw;--f:57.9%"></i>
-        <i style="--l:50.0vw;--t:-12.0vw;--o:0.19vw;--f:39.6%"></i>
-        <i style="--l:70.0vw;--t:-12.0vw;--o:1.5vw;--f:65.2%"></i>
-        <i style="--l:90.0vw;--t:-12.0vw;--o:1.06vw;--f:56.5%"></i>
-        <i style="--l:110.0vw;--t:-12.0vw;--o:1.89vw;--f:54.5%"></i>
-        <i style="--l:0.0vw;--t:5.3vw;--o:-1.11vw;--f:47.1%"></i>
-        <i style="--l:20.0vw;--t:5.3vw;--o:-1.57vw;--f:39.1%"></i>
-        <i style="--l:40.0vw;--t:5.3vw;--o:0.1vw;--f:48.4%"></i>
-        <i style="--l:60.0vw;--t:5.3vw;--o:1.21vw;--f:45.2%"></i>
-        <i style="--l:80.0vw;--t:5.3vw;--o:2.62vw;--f:44.7%"></i>
-        <i style="--l:100.0vw;--t:5.3vw;--o:3.15vw;--f:42.7%"></i>
-        <i style="--l:120.0vw;--t:5.3vw;--o:-1.76vw;--f:60.7%"></i>
-        <i style="--l:-10.0vw;--t:22.6vw;--o:3.31vw;--f:53.1%"></i>
-        <i style="--l:10.0vw;--t:22.6vw;--o:3.14vw;--f:48.6%"></i>
-        <i style="--l:30.0vw;--t:22.6vw;--o:-0.83vw;--f:64.1%"></i>
-        <i style="--l:50.0vw;--t:22.6vw;--o:0.66vw;--f:42.8%"></i>
-        <i style="--l:70.0vw;--t:22.6vw;--o:0.2vw;--f:63.2%"></i>
-        <i style="--l:90.0vw;--t:22.6vw;--o:2.66vw;--f:63.1%"></i>
-        <i style="--l:110.0vw;--t:22.6vw;--o:2.61vw;--f:55.9%"></i>
-        <i style="--l:0.0vw;--t:40.0vw;--o:2.12vw;--f:53.6%"></i>
-        <i style="--l:20.0vw;--t:40.0vw;--o:1.19vw;--f:47.3%"></i>
-        <i style="--l:40.0vw;--t:40.0vw;--o:2.95vw;--f:40.2%"></i>
-        <i style="--l:60.0vw;--t:40.0vw;--o:0.91vw;--f:51.2%"></i>
-        <i style="--l:80.0vw;--t:40.0vw;--o:-0.2vw;--f:60.0%"></i>
-        <i style="--l:100.0vw;--t:40.0vw;--o:1.52vw;--f:42.8%"></i>
-        <i style="--l:120.0vw;--t:40.0vw;--o:1.53vw;--f:51.4%"></i>
-        <i style="--l:-10.0vw;--t:57.3vw;--o:0.94vw;--f:46.3%"></i>
-        <i style="--l:10.0vw;--t:57.3vw;--o:2.91vw;--f:51.9%"></i>
-        <i style="--l:30.0vw;--t:57.3vw;--o:-0.24vw;--f:47.0%"></i>
-        <i style="--l:50.0vw;--t:57.3vw;--o:0.25vw;--f:48.9%"></i>
-        <i style="--l:70.0vw;--t:57.3vw;--o:1.03vw;--f:45.2%"></i>
-        <i style="--l:90.0vw;--t:57.3vw;--o:-0.64vw;--f:61.9%"></i>
-        <i style="--l:110.0vw;--t:57.3vw;--o:-1.23vw;--f:53.8%"></i>
-      </div>
-      <div class="wrap hero-inner">
-        <!-- CMS:START e-hero -->
-        <h1 class="hero-mark reveal" data-d="1">
-          <span class="hero-photo"><img class="hero-portrait" src="/images/portrait.webp" alt="Edwin Gyasi Owusu" width="600" height="600" /></span>
-          <span class="hero-side left">
-            <span class="hero-eyebrow">Geo-Data Analyst</span>
-            <span class="hero-part"><span class="hero-word">Edwin</span></span>
-          </span>
-          <span class="hero-side right">
-            <span class="hero-eyebrow">Geological Engineering, KNUST</span>
-            <span class="hero-part"><span class="hero-word">Gyasi</span></span>
-            <span class="hero-part hero-extra"><span class="hero-word">Owusu</span></span>
-            <span class="hero-loc">Kumasi, Ghana</span>
-          </span>
-        </h1>
-
-        <p class="hero-sub reveal" data-d="3">
-          Turning mining, field and spatial data into clear decisions.
-        </p>
-
-        <div class="hero-buttons reveal" data-d="4">
-          <a class="btn primary" href="#work">
-            View Projects
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/edwin-gyasi" target="_blank" rel="noopener">
-            LinkedIn
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
+<main>
+<section id="top">
+<div class="hero-frame">
+<span class="hero-dot" aria-hidden="true" style="left: -6px"></span>
+<span class="hero-dot" aria-hidden="true" style="right: -6px"></span>
+<!-- CMS:START e-hero -->
+<div class="hero-in">
+<img src="/images/portrait.webp" alt="Edwin Gyasi Owusu" class="portrait" width="280" height="280">
+<p class="hero-badge"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 15px; height: 18px; display: block; flex-shrink: 0">Data Analyst &amp; Geological Engineer</p>
+<h1 class="hero-h1">
+<span class="hl1">Turning Raw Data Into</span>
+<span class="hl2">
+<span class="dw" data-words="[&quot;Clear&quot;,&quot;Smart&quot;,&quot;Mapped&quot;,&quot;Faster&quot;]" aria-live="off">Clear</span>
+<span class="chips" aria-hidden="true"><span class="chip" title="Excel"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span class="chip" title="Power BI"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11M12 21V4M19 21v-7"/></svg></span><span class="chip" title="GIS"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></span><span class="chip" title="SQL"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="chip" title="Geology"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5"/></svg></span></span>
+<span>Decisions</span>
+</span>
+</h1>
+<p class="herop">I turn messy data into dashboards, maps and reports that people can act on, with the eye of an engineer who knows where data comes from.</p>
+</div>
 <!-- CMS:END e-hero -->
-      </div>
-    </section>
+<div class="hero-glow" aria-hidden="true"><div class="glow"></div><div class="b1"></div><div class="b2"></div></div>
+</div>
+</section>
 
-
-    <!-- ============ ABOUT ============ -->
-    <section class="sec" id="about">
-      <div class="wrap">
-        <!-- CMS:START e-about -->
-        <div class="sec-eyebrow reveal">About</div>
-        <h2 class="sec-title reveal" data-d="1">A geologist who works in data.</h2>
-
-        <div class="about-grid">
-          <div class="about-stats reveal" data-d="2">
-            <div class="stat">
-              <div class="n">500<span class="plus">+</span></div>
-              <div class="lbl">Certificates generated<br>by a tool I built</div>
-            </div>
-            <div class="stat">
-              <div class="n">2</div>
-              <div class="lbl">Field &amp; lab<br>internships</div>
-            </div>
-            <div class="stat">
-              <div class="n">6<span class="plus">+</span></div>
-              <div class="lbl">Years running<br>Eon Designs</div>
-            </div>
-            <div class="stat">
-              <div class="n">1</div>
-              <div class="lbl">Esri StoryMap<br>challenge entry</div>
-            </div>
-          </div>
-
-          <div class="about-body reveal" data-d="3">
-            <p>
-              I'm a <strong>geo-data analyst</strong> with a Geological Engineering background from KNUST. I take field, lab and resource data, clean it, and turn it into findings people can act on, with the mining industry as the place I want that work to count.
-            </p>
-            <p>
-              My grounding is in the field. At CSIR Building & Road Research Institute and Fragilda Construction I collected and analysed field and laboratory data, and my degree covered geotechnical, geochemical and hydrogeological work. That is the data I understand best, and it shapes the questions I ask of any dataset.
-            </p>
-            <p>
-              I work in <strong>Excel</strong>, <strong>Power Query</strong>, <strong>Power BI</strong> and <strong>GIS</strong>, and I'm building my SQL and Python through real projects. I also run <strong>Eon Designs</strong>, my design studio, which is why my charts and reports are made to be read, and I share what I learn on <strong>Build With Gyasi</strong>, my YouTube channel on AI, GIS and data tools.
-            </p>
-          </div>
-        </div>
-<!-- CMS:END e-about -->
-      </div>
-    </section>
-
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="sec" id="work">
-      <div class="wrap">
-        <!-- CMS:START e-projects -->
-        <div class="sec-eyebrow reveal">Projects</div>
-        <h2 class="sec-title reveal" data-d="1">Selected work.</h2>
-        <p class="sec-sub reveal" data-d="2">Real data, real problems, and how each one was worked through.</p>
-
-        <div class="projects-grid">
-
-          <a class="project-card reveal" href="case-studies/geotechnical">
-            <div class="project-visual">
-              <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Geotechnical borehole drilling on site" loading="lazy" />
-            </div>
-            <div class="project-cat"><span class="pin"></span> Geotechnical Data · CSIR-BRRI</div>
-            <h3 class="project-title">Geotechnical Site Characterization from Field &amp; Lab Data</h3>
-            <p class="project-desc">Standard Penetration Test results and laboratory soil data from a three-month internship at CSIR-BRRI, worked through into a geotechnical report and foundation recommendations for a proposed building.</p>
-            <div class="project-footer">
-              <div class="project-tools">
-                <span>SPT Analysis</span>
-                <span>Lab Soil Testing</span>
-                <span>Soil Profiling</span>
-                <span>Foundation Design</span>
-              </div>
-              <span class="project-arrow">
-                Case Study
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </a>
-
-          <a class="project-card reveal" data-d="1" href="case-studies/certibatch">
-            <div class="project-visual">
-              <img src="images/certibatch/card.webp" alt="AusIMM Tarkwa Student Chapter Certificate Studio, with the chapter's appreciation and participation certificates" loading="lazy" />
-            </div>
-            <div class="project-cat"><span class="pin"></span> Data Automation</div>
-            <h3 class="project-title">AusIMM Certificate Studio, Bulk Certificate Generation</h3>
-            <p class="project-desc">The AusIMM Tarkwa Student Chapter needed 500+ named certificates for its 11th Annual Conference. A spreadsheet and a design go in, and every attendee's print-ready certificate comes out in under two minutes. Still used by each incoming PRO, with no scripting needed.</p>
-            <div class="project-footer">
-              <div class="project-tools">
-                <span>Python + FastAPI</span>
-                <span>Pillow + ReportLab</span>
-                <span>React + TypeScript</span>
-                <span>Docker</span>
-              </div>
-              <span class="project-arrow">
-                Case Study
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </span>
-            </div>
-          </a>
-
-        </div>
-
-        <!-- Eon Designs spotlight -->
-        <div class="eon-strip reveal" data-d="2">
-          <div class="eon-content">
-            <div class="eon-eyebrow">
-              <span>◆</span>
-              Creative Studio
-            </div>
-            <h3 class="eon-title">Eon Designs</h3>
-            <p class="eon-desc">
-              My design studio since 2020, covering brand identity, event collateral and print production for organisations across Ghana.
-            </p>
-          </div>
-          <a class="eon-link" href="/designs/" target="_blank" rel="noopener">
-            Visit the studio
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
+<section id="work" class="show">
+<!-- CMS:START e-projects -->
+<style>#work{--n: 5; --base: #FFF8E8; --top: #F7D98A; --bot: #FBE8B8; --dock: rgba(150,110,20,.10)}</style>
+<div class="pinv">
+<div class="blobs" aria-hidden="true"><div class="blob1"></div><div class="blob2"></div><div class="blob3"></div><div class="blobw"></div></div>
+<article class="card2">
+<div class="proj" data-i="0" data-c="#D3A032|#FDF6E6|#F7D98A|#FBE8B8|#FFF8E8|rgba(150,110,20,.10)|#B07F16">
+<div class="pn2 ctext">
+<div class="chead"><span class="badge" style="background: #D3A032; box-shadow: 0 8px 16px -8px #D3A032"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20"/></svg></span><span class="clabel">Power BI Dashboard</span><span class="ctag" style="background: #FDF6E6; color: #B07F16">Concept</span></div>
+<h2 class="ctitle">Gold Production Performance Dashboard</h2>
+<p class="cbody">An interactive Power BI report tracking monthly gold output, head grade and plant recovery across Ghanaian mine sites, built so a plant manager sees the month at a glance.</p>
+</div>
+<figure class="pn2 fig2" style="background: #FDF6E6"><div class="figin">
+<div class="scn s1"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-size: 13px">Gold Production · 2025</b><span style="color: #8A958F">Ghana mines</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="background: #FBF4E4; border-radius: 10px; padding: 10px"><div style="color: #8A7A4E">Output</div><b style="font-size: 18px">182 koz</b></div><div style="background: #FBF4E4; border-radius: 10px; padding: 10px"><div style="color: #8A7A4E">Head grade</div><b style="font-size: 18px">1.8 g/t</b></div><div style="background: #FBF4E4; border-radius: 10px; padding: 10px"><div style="color: #8A7A4E">Recovery</div><b style="font-size: 18px">91%</b></div></div>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 7px; padding-top: 6px; border-bottom: 1px solid #EEE"><div style="flex: 1; height: 48%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.00s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 56%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.04s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 52%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.08s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 66%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.12s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 71%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.16s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 63%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.20s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 78%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.24s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 74%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.28s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 86%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.32s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 81%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.36s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 92%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.40s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div><div style="flex: 1; height: 88%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 0.44s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B)"></div></div>
+<div style="display: flex; justify-content: space-between; color: #8A958F"><span>Jan</span><span>Jun</span><span>Dec</span></div></div>
+<div class="scn s2"><div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 13px">November 2025</b><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #F0DDAE; border-radius: 999px; padding: 3px 9px; color: #5A615E">&#8249; 2025</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="background: #FBF4E4; border-radius: 10px; padding: 10px"><div style="color: #8A7A4E">Output</div><b style="font-size: 18px">17.2 koz</b></div><div style="background: #FBF4E4; border-radius: 10px; padding: 10px"><div style="color: #8A7A4E">Head grade</div><b style="font-size: 18px">1.9 g/t</b></div><div style="background: #FBF4E4; border-radius: 10px; padding: 10px"><div style="color: #8A7A4E">Recovery</div><b style="font-size: 18px">93%</b></div></div>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 7px; padding-top: 6px; border-bottom: 1px solid #EEE"><div style="flex: 1; height: 48%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.00s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 56%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.04s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 52%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.08s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 66%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.12s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 71%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.16s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 63%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.20s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 78%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.24s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 74%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.28s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 86%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.32s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 81%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.36s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div><div style="flex: 1; height: 92%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.40s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#B07F16, #8F6B10); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #C9962B"></div><div style="flex: 1; height: 88%; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.44s infinite both; border-radius: 5px 5px 0 0; background: linear-gradient(#E2B64A, #C9962B); opacity: .28"></div></div>
+<div style="display: flex; justify-content: space-between; color: #8A958F"><span>Jan</span><span>Jun</span><span style="color: #8F6B10; font-weight: 600">Nov</span></div></div>
+<div class="scn s3"><div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 13px">November by site</b><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #F0DDAE; border-radius: 999px; padding: 3px 9px; color: #5A615E">&#8249; Nov</span></div>
+<div style="display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0EEE8"><b style="color:#8A7A4E;font-weight:500">Site</b><b style="color:#8A7A4E;font-weight:500">Output</b><b style="color:#8A7A4E;font-weight:500">Recovery</b><b style="color:#8A7A4E;font-weight:500">Status</b></div>
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0EEE8; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.25s infinite both"><span>Tarkwa</span><b>6.1 koz</b><span>94%</span><span style="justify-self: start; border-radius: 999px; padding: 3px 8px; font-size: 10.5px; background: #E3F4EA; color: #1E7A45">On plan</span></div><div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0EEE8; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.37s infinite both"><span>Obuasi</span><b>5.4 koz</b><span>92%</span><span style="justify-self: start; border-radius: 999px; padding: 3px 8px; font-size: 10.5px; background: #E3F4EA; color: #1E7A45">On plan</span></div><div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0EEE8; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.49s infinite both"><span>Prestea</span><b>2.3 koz</b><span>86%</span><span style="justify-self: start; border-radius: 999px; padding: 3px 8px; font-size: 10.5px; background: #FDE7E2; color: #B23A1E">Below target</span></div><div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0EEE8; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.61s infinite both"><span>Ahafo</span><b>3.4 koz</b><span>95%</span><span style="justify-self: start; border-radius: 999px; padding: 3px 8px; font-size: 10.5px; background: #E3F4EA; color: #1E7A45">On plan</span></div></div></div>
+</div></figure>
+</div>
+<div class="proj" data-i="1" data-c="#7A62D6|#F3EFFD|#D3C5F8|#E3DAFB|#F5F1FE|rgba(80,60,170,.10)|#5B49C0" hidden>
+<div class="pn2 ctext">
+<div class="chead"><span class="badge" style="background: #7A62D6; box-shadow: 0 8px 16px -8px #7A62D6"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5"/></svg></span><span class="clabel">Data Analysis</span><span class="ctag" style="background: #F3EFFD; color: #5B49C0">In progress</span></div>
+<h2 class="ctitle">Critical Minerals Supply Risk</h2>
+<p class="cbody">Which minerals does the world rely on one or two countries for, and where does Ghana fit? An analysis of the USGS Mineral Commodity Summaries 2026 data release.</p>
+</div>
+<figure class="pn2 fig2" style="background: #F3EFFD"><div class="figin">
+<div class="scn s1"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-size: 13px">Supply concentration</b><span style="color: #8A958F">Top producer share</span></div>
+<div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; align-items: center; gap: 10px"><span>Cobalt</span><div style="height: 14px; border-radius: 7px; background: #EFECFB"><div style="height: 100%; width: 74%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.00s infinite both; border-radius: 7px; background: linear-gradient(90deg, #9C8FE6, #6D5BD0)"></div></div><b style="text-align: right">74%</b></div><div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; align-items: center; gap: 10px"><span>Graphite</span><div style="height: 14px; border-radius: 7px; background: #EFECFB"><div style="height: 100%; width: 79%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.07s infinite both; border-radius: 7px; background: linear-gradient(90deg, #9C8FE6, #6D5BD0)"></div></div><b style="text-align: right">79%</b></div><div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; align-items: center; gap: 10px"><span>Rare earths</span><div style="height: 14px; border-radius: 7px; background: #EFECFB"><div style="height: 100%; width: 69%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.14s infinite both; border-radius: 7px; background: linear-gradient(90deg, #9C8FE6, #6D5BD0)"></div></div><b style="text-align: right">69%</b></div><div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; align-items: center; gap: 10px"><span>Lithium</span><div style="height: 14px; border-radius: 7px; background: #EFECFB"><div style="height: 100%; width: 47%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.21s infinite both; border-radius: 7px; background: linear-gradient(90deg, #9C8FE6, #6D5BD0)"></div></div><b style="text-align: right">47%</b></div><div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; align-items: center; gap: 10px"><span>Manganese</span><div style="height: 14px; border-radius: 7px; background: #EFECFB"><div style="height: 100%; width: 36%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.28s infinite both; border-radius: 7px; background: linear-gradient(90deg, #9C8FE6, #6D5BD0)"></div></div><b style="text-align: right">36%</b></div><div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; align-items: center; gap: 10px"><span>Gold</span><div style="height: 14px; border-radius: 7px; background: #EFECFB"><div style="height: 100%; width: 11%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.35s infinite both; border-radius: 7px; background: linear-gradient(90deg, #9C8FE6, #6D5BD0)"></div></div><b style="text-align: right">11%</b></div>
+<div style="margin-top: auto; display: flex; gap: 6px"><span style="border-radius: 999px; padding: 4px 11px; background: #6D5BD0; color: #fff">All</span><span style="border-radius: 999px; padding: 4px 11px; background: #F3F0FC; color: #5A615E">High risk</span></div></div>
+<div class="scn s2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-size: 13px">High risk minerals</b><span style="color: #8A958F">3 of 6</span></div>
+<div style="display: flex; gap: 6px"><span style="border-radius: 999px; padding: 4px 11px; background: #F3F0FC; color: #5A615E">All</span><span style="border-radius: 999px; padding: 4px 11px; background: #6D5BD0; color: #fff">High risk</span></div>
+<div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; align-items: center; gap: 10px"><span>Graphite</span><div style="height: 14px; border-radius: 7px; background: #EFECFB"><div style="height: 100%; width: 79%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 3.00s infinite both; border-radius: 7px; background: linear-gradient(90deg, #9C8FE6, #6D5BD0)"></div></div><b style="text-align: right">79%</b></div><div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; align-items: center; gap: 10px"><span>Cobalt</span><div style="height: 14px; border-radius: 7px; background: #EFECFB"><div style="height: 100%; width: 74%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 3.07s infinite both; border-radius: 7px; background: linear-gradient(90deg, #9C8FE6, #6D5BD0)"></div></div><b style="text-align: right">74%</b></div><div style="display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; align-items: center; gap: 10px"><span>Rare earths</span><div style="height: 14px; border-radius: 7px; background: #EFECFB"><div style="height: 100%; width: 69%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 3.14s infinite both; border-radius: 7px; background: linear-gradient(90deg, #9C8FE6, #6D5BD0)"></div></div><b style="text-align: right">69%</b></div>
+<div style="margin-top: auto; background: #F6F4FE; border-radius: 10px; padding: 9px 10px; color: #4B3FA0">One country supplies more than half of each</div></div>
+<div class="scn s3"><div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 13px">Cobalt · who supplies it</b><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #DCD3F7; border-radius: 999px; padding: 3px 9px; color: #5A615E">&#8249; High risk</span></div>
+<div style="display: flex; height: 26px; border-radius: 8px; overflow: hidden"><div style="width: 74%; background: #6D5BD0; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 6.00s infinite both"></div><div style="width: 10%; background: #9C8FE6; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 6.12s infinite both"></div><div style="width: 4%; background: #C6BDF2; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 6.24s infinite both"></div><div style="width: 12%; background: #E7E2FA; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 6.36s infinite both"></div></div><div style="display: grid; grid-template-columns: 1fr 40px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0EEE8; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.30s infinite both"><span style="display: flex; align-items: center; gap: 8px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #6D5BD0"></i>DR Congo</span><b style="text-align: right">74%</b></div><div style="display: grid; grid-template-columns: 1fr 40px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0EEE8; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.40s infinite both"><span style="display: flex; align-items: center; gap: 8px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #9C8FE6"></i>Indonesia</span><b style="text-align: right">10%</b></div><div style="display: grid; grid-template-columns: 1fr 40px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0EEE8; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.50s infinite both"><span style="display: flex; align-items: center; gap: 8px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #C6BDF2"></i>Russia</span><b style="text-align: right">4%</b></div><div style="display: grid; grid-template-columns: 1fr 40px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0EEE8; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.60s infinite both"><span style="display: flex; align-items: center; gap: 8px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #E7E2FA"></i>Rest of world</span><b style="text-align: right">12%</b></div></div>
+</div></figure>
+</div>
+<div class="proj" data-i="2" data-c="#3BB3CF|#E9F7FA|#A3E7F4|#C7F1F8|#EBFAFD|rgba(20,120,140,.10)|#1E8FA8" hidden>
+<div class="pn2 ctext">
+<div class="chead"><span class="badge" style="background: #3BB3CF; box-shadow: 0 8px 16px -8px #3BB3CF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 13c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 19c3-3 5 3 8 0s5 3 8 0 3-1 4 0"/></svg></span><span class="clabel">GIS &amp; StoryMaps</span><span class="ctag" style="background: #E9F7FA; color: #1E8FA8">Sample figures</span></div>
+<h2 class="ctitle">Volta Basin, Rivers Of Life</h2>
+<p class="cbody">My entry to Esri’s Africa Flash Challenge: an ArcGIS StoryMap with a streamflow viewer, dam locations and water-risk layers for the Volta Basin.</p>
+</div>
+<figure class="pn2 fig2" style="background: #E9F7FA"><div class="figin">
+<div style="position: absolute; inset: 0; background: #EAF3F7; overflow: hidden">
+<svg class="rmap" aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path d="M0 0h400v300H0z" fill="#EDF5EC"/><path class="rflood" d="M70 40c50 10 90 30 100 80s20 90 60 120c-40 20-90 0-110-40S50 90 70 40z" fill="#E8644A" opacity="0"/><path d="M40 0c30 60 90 50 110 110s-10 120 40 190" fill="none" stroke="#B8D9E8" stroke-width="26"/>
+<path class="flow" d="M40 0c30 60 90 50 110 110s-10 120 40 190M150 110c60-10 110 30 160 10s60-60 90-70M190 300c20-60 80-70 120-110" fill="none" stroke="#2C7FB0" stroke-width="3.5" stroke-dasharray="10 8"/>
+<path d="M240 60c40 0 70 20 90 50" fill="none" stroke="#7FB7D4" stroke-width="2" stroke-dasharray="4 4"/>
+<circle class="ping" cx="150" cy="110" r="14" fill="#2C7FB0" opacity=".25"/><circle class="ping" cx="310" cy="120" r="14" fill="#D2603A" opacity=".25" style="animation-delay: .8s"/><circle cx="150" cy="110" r="7" fill="#fff" stroke="#2C7FB0" stroke-width="3"/><circle cx="310" cy="120" r="7" fill="#fff" stroke="#D2603A" stroke-width="3"/><circle cx="215" cy="230" r="7" fill="#fff" stroke="#2C7FB0" stroke-width="3"/></svg>
+<div class="scn s1" style="padding: 14px; justify-content: space-between">
+<div style="align-self: flex-start; background: #fff; border-radius: 10px; padding: 9px 11px; box-shadow: 0 6px 16px -10px rgba(0,0,0,.4)"><b>Volta Basin</b><div style="color: #6B7A76">Streamflow viewer</div></div>
+<div style="align-self: flex-end; background: #fff; border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 6px 16px -10px rgba(0,0,0,.4)"><span style="display: flex; gap: 7px; align-items: center"><i style="width: 9px; height: 9px; border-radius: 50%; border: 2px solid #2C7FB0"></i>Gauge</span><span style="display: flex; gap: 7px; align-items: center"><i style="width: 9px; height: 9px; border-radius: 50%; border: 2px solid #D2603A"></i>Dam</span></div></div>
+<div class="scn s2" style="padding: 0; justify-content: flex-end">
+<div style="background: #fff; border-radius: 18px 18px 0 0; padding: 14px 16px; box-shadow: 0 -10px 24px -14px rgba(0,0,0,.35)"><div style="width: 36px; height: 4px; border-radius: 2px; background: #DDE3E1; margin: 0 auto 10px"></div>
+<div style="display: flex; justify-content: space-between"><b>Gauge 03 · Volta inflow</b><span style="color: #2C7FB0">m³/s</span></div>
+<svg viewBox="0 0 300 70" style="width: 100%; height: 70px; margin-top: 6px"><path d="M0 60 C30 55 50 40 75 42 S120 10 150 14 S200 50 225 46 S270 30 300 34" fill="none" stroke="#2C7FB0" stroke-width="3" pathLength="100" stroke-dasharray="100" style="animation: sdraw 9s cubic-bezier(.2,.8,.3,1) 3.20s infinite both"/><path d="M0 70V60C30 55 50 40 75 42S120 10 150 14S200 50 225 46S270 30 300 34V70z" fill="#2C7FB0" opacity=".1"/></svg>
+<div style="display: flex; justify-content: space-between; color: #8A958F"><span>Jan</span><span>Peak · Sep</span><span>Dec</span></div></div></div>
+<div class="scn s3" style="padding: 14px; align-items: flex-end">
+<div style="background: #fff; border-radius: 12px; padding: 11px 12px; width: 168px; box-shadow: 0 10px 22px -12px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 8px"><b>Layers</b><span style="display: flex; justify-content: space-between; align-items: center">Streamflow<i style="width: 28px; height: 16px; border-radius: 8px; background: #2C7FB0; position: relative"><i style="position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff"></i></i></span><span style="display: flex; justify-content: space-between; align-items: center">Dams<i style="width: 28px; height: 16px; border-radius: 8px; background: #D2603A; position: relative"><i style="position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff"></i></i></span><span style="display: flex; justify-content: space-between; align-items: center">Flood risk<i style="width: 28px; height: 16px; border-radius: 8px; background: #E8644A; position: relative"><i style="position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff"></i></i></span></div></div></div>
+</div></figure>
+</div>
+<div class="proj" data-i="3" data-c="#C7764A|#FCF1EA|#F5CDB0|#F9DFCD|#FEF5EF|rgba(140,70,30,.10)|#A85A2E" hidden>
+<div class="pn2 ctext">
+<div class="chead"><span class="badge" style="background: #C7764A; box-shadow: 0 8px 16px -8px #C7764A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M8 6h8M7 11h10M6 16h12"/></svg></span><span class="clabel">Geotechnical Data</span><span class="ctag" style="background: #FCF1EA; color: #A85A2E">Sample figures</span></div>
+<h2 class="ctitle">Site Characterisation From Borehole Data</h2>
+<p class="cbody">SPT results and laboratory soil tests from boreholes at CSIR-BRRI, corrected, profiled and turned into foundation recommendations for a proposed building.</p>
+<a class="clink" href="/case-studies/geotechnical" style="color: #A85A2E">View case study</a>
+</div>
+<figure class="pn2 fig2" style="background: #FCF1EA"><div class="figin">
+<div class="scn s1"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-size: 13px">BH-03 · SPT N vs depth</b><span style="color: #8A958F">6 boreholes</span></div>
+<svg aria-hidden="true" viewBox="0 0 320 210" style="flex: 1; width: 100%; min-height: 0">
+<rect x="34" y="6" width="280" height="186" fill="#FBF6F1" rx="6"/>
+<g stroke="#EADBCB"><path d="M34 52h280M34 98h280M34 144h280M104 6v186M174 6v186M244 6v186"/></g>
+<polyline points="56,20 78,52 112,80 140,104 170,128 214,152 262,178" fill="none" stroke="#B5673A" stroke-width="3" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" style="animation: sdraw 9s cubic-bezier(.2,.8,.3,1) 0.10s infinite both"/>
+<g fill="#fff" stroke="#B5673A" stroke-width="2.5"><circle cx="56" cy="20" r="4"/><circle cx="78" cy="52" r="4"/><circle cx="112" cy="80" r="4"/><circle cx="140" cy="104" r="4"/><circle cx="170" cy="128" r="4"/><circle cx="214" cy="152" r="4"/><circle cx="262" cy="178" r="4"/></g>
+<g fill="#8A958F" font-size="10" font-family="Inter"><text x="4" y="20">1.5m</text><text x="4" y="104">6m</text><text x="4" y="186">12m</text><text x="250" y="205">N = 40</text></g></svg></div>
+<div class="scn s2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-size: 13px">BH-03 · Soil profile</b><span style="color: #8A958F">From lab tests</span></div>
+<div style="flex: 1; display: flex; gap: 12px; min-height: 0"><div style="width: 54px; display: flex; flex-direction: column; border-radius: 8px; overflow: hidden"><div style="flex: 22; background: #D9B896; transform-origin: top; animation: sgy 9s cubic-bezier(.2,.8,.3,1) 3.00s infinite both"></div><div style="flex: 24; background: #E8D3B4; transform-origin: top; animation: sgy 9s cubic-bezier(.2,.8,.3,1) 3.12s infinite both"></div><div style="flex: 24; background: #B89474; transform-origin: top; animation: sgy 9s cubic-bezier(.2,.8,.3,1) 3.24s infinite both"></div><div style="flex: 30; background: #8E8379; transform-origin: top; animation: sgy 9s cubic-bezier(.2,.8,.3,1) 3.36s infinite both"></div></div><div style="flex: 1; display: flex; flex-direction: column"><div style="flex: 22; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px dashed #EADBCB; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 3.20s infinite both"><b>Lateritic clay</b><span style="color: #8A958F">0 to 3 m</span></div><div style="flex: 24; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px dashed #EADBCB; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 3.32s infinite both"><b>Silty sand</b><span style="color: #8A958F">3 to 6 m</span></div><div style="flex: 24; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px dashed #EADBCB; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 3.44s infinite both"><b>Clayey gravel</b><span style="color: #8A958F">6 to 9 m</span></div><div style="flex: 30; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px dashed #EADBCB; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 3.56s infinite both"><b>Weathered granite</b><span style="color: #8A958F">9 m and below</span></div></div></div></div>
+<div class="scn s3"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-size: 13px">Foundation recommendation</b><span style="color: #8A958F">BH-03</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><div style="background: #FBF1EA; border-radius: 10px; padding: 10px; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.00s infinite both"><div style="color: #9A6A4A">Allowable bearing</div><b style="font-size: 17px">180 kPa</b></div><div style="background: #FBF1EA; border-radius: 10px; padding: 10px; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.12s infinite both"><div style="color: #9A6A4A">Footing</div><b style="font-size: 17px">1.8 × 1.8 m</b></div><div style="background: #FBF1EA; border-radius: 10px; padding: 10px; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.24s infinite both"><div style="color: #9A6A4A">Founding depth</div><b style="font-size: 17px">1.5 m</b></div><div style="background: #FBF1EA; border-radius: 10px; padding: 10px; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.36s infinite both"><div style="color: #9A6A4A">Settlement</div><b style="font-size: 17px">< 25 mm</b></div><div style="display: flex; flex-direction: column; gap: 7px; margin-top: 4px"><span style="display: flex; gap: 8px; align-items: center; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.50s infinite both"><i style="width: 16px; height: 16px; border-radius: 50%; background: #B5673A; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 10px">✓</i>Pad footings suit the load</span><span style="display: flex; gap: 8px; align-items: center; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.62s infinite both"><i style="width: 16px; height: 16px; border-radius: 50%; background: #B5673A; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 10px">✓</i>No groundwater at founding depth</span></div></div>
+</div></figure>
+</div>
+<div class="proj" data-i="4" data-c="#2EB34F|#EAF9EE|#ABEAB8|#CDF3D4|#EEFBF1|rgba(20,110,40,.10)|#1E9E3E" hidden>
+<div class="pn2 ctext">
+<div class="chead"><span class="badge" style="background: #2EB34F; box-shadow: 0 8px 16px -8px #2EB34F"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM18.5 17.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5.5 14l4-7h5l4 7M9.5 7 12 14h-6.5"/></svg></span><span class="clabel">Excel Case Study</span><span class="ctag" style="background: #EAF9EE; color: #1E9E3E">Sample figures</span></div>
+<h2 class="ctitle">How Members And Casual Riders Differ</h2>
+<p class="cbody">Twelve months of Divvy trip data combined in Power Query and analysed with pivot tables, to show how annual members and casual riders use the bikes differently.</p>
+</div>
+<figure class="pn2 fig2" style="background: #EAF9EE"><div class="figin">
+<div class="scn s1"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-size: 13px">Cyclistic · 12 months of trips</b><span style="color: #8A958F">Members vs casual</span></div>
+<div style="flex: 1; display: flex; gap: 18px; align-items: center">
+<div style="width: 120px; height: 120px; flex-shrink: 0; border-radius: 50%; background: conic-gradient(#2E9E62 0 64%, #BFE8D0 64% 100%); display: grid; place-items: center; animation: sspin 9s cubic-bezier(.2,.8,.3,1) 0.00s infinite both"><div style="width: 74px; height: 74px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center"><b style="font-size: 16px">64%</b><span style="color: #8A958F; font-size: 10px; margin-top: -14px">members</span></div></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 7px"><div style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center"><span style="color: #6B7A76">Mon</span><div style="height: 9px; border-radius: 5px; width: 58%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.20s infinite both; background: #2E9E62; opacity: .85"></div></div><div style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center"><span style="color: #6B7A76">Tue</span><div style="height: 9px; border-radius: 5px; width: 62%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.26s infinite both; background: #2E9E62; opacity: .85"></div></div><div style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center"><span style="color: #6B7A76">Wed</span><div style="height: 9px; border-radius: 5px; width: 64%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.32s infinite both; background: #2E9E62; opacity: .85"></div></div><div style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center"><span style="color: #6B7A76">Thu</span><div style="height: 9px; border-radius: 5px; width: 60%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.38s infinite both; background: #2E9E62; opacity: .85"></div></div><div style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center"><span style="color: #6B7A76">Fri</span><div style="height: 9px; border-radius: 5px; width: 68%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.44s infinite both; background: #2E9E62; opacity: .85"></div></div><div style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center"><span style="color: #6B7A76">Sat</span><div style="height: 9px; border-radius: 5px; width: 96%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.50s infinite both; background: #2E9E62; opacity: .85"></div></div><div style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center"><span style="color: #6B7A76">Sun</span><div style="height: 9px; border-radius: 5px; width: 88%; transform-origin: left; animation: sgx 9s cubic-bezier(.2,.8,.3,1) 0.56s infinite both; background: #2E9E62; opacity: .85"></div></div></div></div></div>
+<div class="scn s2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-size: 13px">Average ride length</b><span style="color: #8A958F">Minutes</span></div>
+<div style="flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 40px; border-bottom: 1px solid #EEE; padding-top: 10px"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end"><b style="font-size: 18px">24 min</b><div style="width: 64px; height: 78%; border-radius: 8px 8px 0 0; background: #2E9E62; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.00s infinite both"></div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end"><b style="font-size: 18px">12 min</b><div style="width: 64px; height: 39%; border-radius: 8px 8px 0 0; background: #BFE8D0; transform-origin: bottom; animation: sg 9s cubic-bezier(.2,.8,.3,1) 3.15s infinite both"></div></div></div>
+<div style="display: flex; justify-content: center; gap: 40px; color: #6B7A76"><span style="width: 64px; text-align: center">Casual</span><span style="width: 64px; text-align: center">Member</span></div></div>
+<div class="scn s3"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-size: 13px">Top stations for casual riders</b><span style="color: #8A958F">Trips</span></div>
+<div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #F0F3F1; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.00s infinite both"><b style="color: #2E9E62">1</b><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Streeter Dr & Grand Ave</span><b style="text-align: right">55k</b></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #F0F3F1; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.12s infinite both"><b style="color: #2E9E62">2</b><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">DuSable Lake Shore & Monroe</span><b style="text-align: right">31k</b></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #F0F3F1; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.24s infinite both"><b style="color: #2E9E62">3</b><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Michigan Ave & Oak St</span><b style="text-align: right">24k</b></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #F0F3F1; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.36s infinite both"><b style="color: #2E9E62">4</b><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Millennium Park</span><b style="text-align: right">23k</b></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #F0F3F1; opacity: 0; animation: srow 9s cubic-bezier(.2,.8,.3,1) 6.48s infinite both"><b style="color: #2E9E62">5</b><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Shedd Aquarium</span><b style="text-align: right">20k</b></div>
+</div>
+</div></figure>
+</div>
+</article>
+<nav class="dock2" aria-label="Projects">
+<button type="button" class="tb on" data-tab="0" aria-label="Gold Production Performance Dashboard" aria-current="true" title="Gold Production Performance Dashboard" style="background: #D3A032" data-accent="#D3A032"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20"/></svg></button>
+<button type="button" class="tb" data-tab="1" aria-label="Critical Minerals Supply Risk" aria-current="false" title="Critical Minerals Supply Risk" style="background: transparent" data-accent="#7A62D6"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B302E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5"/></svg></button>
+<button type="button" class="tb" data-tab="2" aria-label="Volta Basin, Rivers Of Life" aria-current="false" title="Volta Basin, Rivers Of Life" style="background: transparent" data-accent="#3BB3CF"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B302E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 13c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 19c3-3 5 3 8 0s5 3 8 0 3-1 4 0"/></svg></button>
+<button type="button" class="tb" data-tab="3" aria-label="Site Characterisation From Borehole Data" aria-current="false" title="Site Characterisation From Borehole Data" style="background: transparent" data-accent="#C7764A"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B302E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M8 6h8M7 11h10M6 16h12"/></svg></button>
+<button type="button" class="tb" data-tab="4" aria-label="How Members And Casual Riders Differ" aria-current="false" title="How Members And Casual Riders Differ" style="background: transparent" data-accent="#2EB34F"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B302E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM18.5 17.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5.5 14l4-7h5l4 7M9.5 7 12 14h-6.5"/></svg></button>
+</nav>
+</div>
 <!-- CMS:END e-projects -->
-      </div>
-    </section>
+</section>
 
-
-    <!-- ============ SKILLS BLOCKS ============ -->
-    <section class="sec" id="skills">
-      <div class="wrap">
-        <!-- CMS:START e-skills -->
-        <div class="sec-eyebrow reveal">Toolkit</div>
-        <h2 class="sec-title reveal" data-d="1">Skills &amp; Certifications.</h2>
-        <p class="sec-sub reveal" data-d="2">The tools, methods and credentials I lean on across data, geoscience and design.</p>
-
-        <div class="skills-blocks">
-
-          <div class="skill-block dark reveal">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3>Data &amp; Analysis</h3>
-            <p class="skill-note">From raw data to a clear finding.</p>
-            <div class="badges">
-              <span class="badge">Excel</span>
-              <span class="badge">Power Query</span>
-              <span class="badge">Power BI</span>
-              <span class="badge">Pivot Tables</span>
-              <span class="badge">Data Cleaning</span>
-              <span class="badge">Data Visualisation</span>
-              <span class="badge">SQL · learning</span>
-              <span class="badge">Python · learning</span>
-            </div>
-          </div>
-
-          <div class="skill-block emerald reveal" data-d="1">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-            </div>
-            <h3>GIS &amp; Geoscience</h3>
-            <p class="skill-note">Spatial data and field practice.</p>
-            <div class="badges">
-              <span class="badge">GIS</span>
-              <span class="badge">QGIS</span>
-              <span class="badge">ArcGIS StoryMaps</span>
-              <span class="badge">Remote Sensing</span>
-              <span class="badge">Geological Mapping</span>
-              <span class="badge">Geotechnical Investigation</span>
-              <span class="badge">AutoCAD</span>
-            </div>
-          </div>
-
-          <div class="skill-block gold reveal" data-d="2">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 22s-7-4-7-10c0-3 2-5 5-5"/></svg>
-            </div>
-            <h3>Creative</h3>
-            <p class="skill-note">Visual communication and brand systems.</p>
-            <div class="badges">
-              <span class="badge">Adobe Photoshop</span>
-              <span class="badge">Canva</span>
-              <span class="badge">Brand Identity</span>
-              <span class="badge">Presentation Design</span>
-            </div>
-          </div>
-
-          <div class="skill-block certifications reveal" data-d="1">
-            <div class="skill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <h3>Certifications</h3>
-            <p class="skill-note">Ongoing training and formal credentials.</p>
-            <div class="badges">
-              <span class="badge">Google Data Analytics Certificate</span>
-              <span class="badge">GeoKloud GIS Internship &amp; Mentorship</span>
-              <span class="badge">AusIMM Member</span>
-              <span class="badge">WAIMM Member</span>
-              <span class="badge">AI for Creatives · Google Accra</span>
-            </div>
-          </div>
-
-        </div>
+<section id="toolkit">
+<!-- CMS:START e-skills -->
+<div class="sechead"><p class="pillhead"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 13px; height: 16px; display: block; flex-shrink: 0;">Toolkit</p><h2 class="rv">One Analyst.<br>Every Angle</h2></div>
+<div class="tkstack">
+<article class="stack tk" style="background: linear-gradient(160deg, #FFF6D1, #FDEDB8)">
+<div class="ill" aria-hidden="true" style="background-image: linear-gradient(rgba(170,140,40,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(170,140,40,.12) 1px, transparent 1px)"><div class="sheet"><div class="sheet-h" style="background: #8F6B10"><span>Site</span><span>Tonnes</span><span>Grade</span><span>Status</span></div><div class="sheet-r"><span>Tarkwa</span><span>41,200</span><span style="background: #FFF8E2">1.9 g/t</span><span style="color: #1E8F4E">Clean</span></div><div class="sheet-r"><span>Obuasi</span><span>38,750</span><span style="background: #FFF8E2">2.4 g/t</span><span style="color: #1E8F4E">Clean</span></div><div class="sheet-r"><span>Prestea</span><span>12,900</span><span style="background: #FFF8E2">1.2 g/t</span><span style="color: #C0612B">Check unit</span></div><div class="sheet-r"><span>Ahafo</span><span>52,310</span><span style="background: #FFF8E2">1.7 g/t</span><span style="color: #1E8F4E">Clean</span></div></div><span class="floatchip">Power Query · 4 steps applied</span></div>
+<h3>Excel &amp; Power Query</h3>
+<p>Cleaning is most of the job. I merge monthly exports, fix types, gaps and duplicates in Power Query, and build pivot models that still work when next month’s file lands.</p>
+</article>
+<article class="stack tk" style="background: linear-gradient(160deg, #D5F9DF, #BDF2CB)">
+<div class="ill" aria-hidden="true" style="background-image: linear-gradient(rgba(40,150,80,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(40,150,80,.12) 1px, transparent 1px)"><div class="kpis"><div class="kpi"><div class="kl">Output</div><div class="kv">182k</div><div class="kd">+6% vs plan</div></div><div class="kpi"><div class="kl">Recovery</div><div class="kv">91%</div><div class="kd">+1.2 pts</div></div><div class="kpi"><div class="kl">Sites</div><div class="kv">4</div><div class="kd">All reporting</div></div><div class="kbars"><div style="height: 42%; background: #2E9E62"></div><div style="height: 55%; background: #2E9E62"></div><div style="height: 48%; background: #2E9E62"></div><div style="height: 63%; background: #2E9E62"></div><div style="height: 70%; background: #2E9E62"></div><div style="height: 58%; background: #2E9E62"></div><div style="height: 76%; background: #2E9E62"></div><div style="height: 82%; background: #2E9E62"></div><div style="height: 74%; background: #2E9E62"></div><div style="height: 90%; background: #2E9E62"></div></div></div></div>
+<h3>Power BI</h3>
+<p>Interactive reports with DAX measures and drill-through, laid out so a manager gets the answer in five seconds and an analyst can still dig.</p>
+</article>
+<article class="stack tk" style="background: linear-gradient(160deg, #D6EFFB, #C2E7F8)">
+<div class="ill" aria-hidden="true" style="background-image: linear-gradient(rgba(40,120,170,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(40,120,170,.12) 1px, transparent 1px)"><svg viewBox="0 0 480 260" class="gisart"><path d="M30 200c40-60 70-40 110-90s90-60 140-40 80 70 140 30" fill="none" stroke="#C4E6F7" stroke-width="40" stroke-linecap="round"/><path d="M20 60h90l30 40h70l20-30h110l40 60h80M60 230l60-60 80 20 60-50 90 30" fill="none" stroke="#E4EEF3" stroke-width="10"/><path d="M120 40c50 30 30 80 90 100s70 70 140 60" fill="none" stroke="#2C7FB0" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><g fill="#2C7FB0"><path d="M120 28a12 12 0 0 1 12 12c0 10-12 22-12 22s-12-12-12-22a12 12 0 0 1 12-12z"/><path d="M350 188a12 12 0 0 1 12 12c0 10-12 22-12 22s-12-12-12-22a12 12 0 0 1 12-12z"/></g><rect x="330" y="20" width="130" height="64" rx="10" fill="#fff" stroke="#E4EEF3"/><g font-family="Inter, sans-serif" font-size="11"><text x="344" y="44" fill="#0E1513" font-weight="600">Land cover</text><text x="344" y="64" fill="#6B7A76">Change 2016–2026</text></g></svg></div>
+<h3>GIS &amp; Remote Sensing</h3>
+<p>QGIS and ArcGIS for mapping, satellite imagery for land cover and change, and ArcGIS StoryMaps when a map has a story to tell.</p>
+</article>
+<article class="stack tk" style="background: linear-gradient(160deg, #F9E6DA, #F2D4C0)">
+<div class="ill" aria-hidden="true" style="background-image: linear-gradient(rgba(160,90,40,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(160,90,40,.12) 1px, transparent 1px)"><div class="fieldart"><div class="core"><div style="flex: 1; background: #C9DCC2"></div><div style="flex: 2; background: #E2CFAE"></div><div style="flex: 1.4; background: #C69E73"></div><div style="flex: 2.2; background: #8F8274"></div></div><div class="samples"><div><b>S1</b><span style="color: #6B7A76">1.5 m</span><span style="color: #B5673A; font-weight: 600">N = 8</span></div><div><b>S2</b><span style="color: #6B7A76">3.0 m</span><span style="color: #B5673A; font-weight: 600">N = 14</span></div><div><b>S3</b><span style="color: #6B7A76">6.0 m</span><span style="color: #B5673A; font-weight: 600">N = 23</span></div><div><b>S4</b><span style="color: #6B7A76">9.0 m</span><span style="color: #B5673A; font-weight: 600">N = 37</span></div></div></div></div>
+<h3>Field &amp; Lab Data</h3>
+<p>Three months running SPT tests and soil lab work at CSIR-BRRI. I know how field data is collected, and exactly where it tends to go wrong.</p>
+</article>
+<article class="stack tk" style="background: linear-gradient(160deg, #F1E4FC, #E4D0F8)">
+<div class="ill" aria-hidden="true" style="background-image: linear-gradient(rgba(120,70,180,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(120,70,180,.12) 1px, transparent 1px)"><div class="designart"><div class="type"><span>Aa</span><small>Inter Tight · 700</small></div><div class="sw"><div style="background: #14726C"></div><div style="background: #0E1513"></div><div style="background: #F3F9F6"></div><div style="background: #D3A032"></div></div></div></div>
+<h3>Visual Design</h3>
+<p>Six years running Eon Designs, my design studio. Every chart, map and report I hand over is designed to be read, not deciphered.</p>
+<a class="tklink" href="/designs/" style="color: #8A5BC2">Visit Eon Designs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</article>
+<article class="stack tk" style="background: linear-gradient(160deg, #F1FBD0, #E4F6B4)">
+<div class="ill" aria-hidden="true" style="background-image: linear-gradient(rgba(110,140,30,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(110,140,30,.14) 1px, transparent 1px)"><div class="codeart"><div><span style="color: #9BD15C">SELECT</span> member_type, <span style="color: #F2C66D">AVG</span>(ride_length)</div><div><span style="color: #9BD15C">FROM</span> trips</div><div><span style="color: #9BD15C">GROUP BY</span> member_type;</div><div style="color: #5F716B">-- learning, one project at a time</div></div></div>
+<h3>SQL &amp; Python</h3>
+<p>What I am learning now, through real projects rather than tutorials. Querying, cleaning and analysing data in code.</p>
+</article>
+</div>
 <!-- CMS:END e-skills -->
-      </div>
-    </section>
+</section>
 
+<section id="services">
+<!-- CMS:START e-services -->
+<div class="hzpin">
+<div class="sechead"><p class="pillhead"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 13px; height: 16px; display: block; flex-shrink: 0;">What I do</p><h2 class="rv hzh">Collecting data is the easy part.<br>Making it useful is the job</h2></div>
+<div class="hzwrap"><div class="hztrack">
+<article class="hzcard tile"><div class="hzc-top"><span>01</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div><div><h3>Data cleaning &amp; prep</h3><p>Messy exports, field sheets and lab logs turned into one tidy, documented dataset.</p></div></article>
+<article class="hzcard tile"><div class="hzc-top"><span>02</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div><div><h3>Dashboards &amp; KPIs</h3><p>Excel and Power BI reports that lead with the number that matters.</p></div></article>
+<article class="hzcard tile"><div class="hzc-top"><span>03</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div><div><h3>Spatial analysis</h3><p>Maps, overlays and site comparisons where location changes the answer.</p></div></article>
+<article class="hzcard tile"><div class="hzc-top"><span>04</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div><div><h3>Geotechnical reporting</h3><p>SPT and lab results corrected, profiled and written up for engineers.</p></div></article>
+<article class="hzcard tile"><div class="hzc-top"><span>05</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div><div><h3>Automation</h3><p>Repetitive jobs, like 500 named certificates, done in minutes.</p></div></article>
+<article class="hzcard tile"><div class="hzc-top"><span>06</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1513" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div><div><h3>Data storytelling</h3><p>StoryMaps, decks and one-page briefs that non-technical teams act on.</p></div></article>
+</div></div>
+</div>
+<!-- CMS:END e-services -->
+</section>
 
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="sec" id="experience">
-      <div class="wrap">
-        <!-- CMS:START e-experience -->
-        <div class="exp-head">
-          <div>
-            <div class="sec-eyebrow reveal">Experience</div>
-            <h2 class="sec-title reveal" data-d="1">Work <span class="accent">Experience</span></h2>
-            <p class="sec-sub reveal" data-d="2">Where the work has happened.</p>
-          </div>
-          <div class="exp-actions reveal" data-d="2">
-            <a class="exp-pill" href="https://www.linkedin.com/in/edwin-gyasi" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
+<section id="crafts" class="sec">
+<!-- CMS:START e-crafts -->
+<div class="sechead"><p class="pillhead"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 13px; height: 16px; display: block; flex-shrink: 0;">AI Crafts</p><h2 class="rv">Things I Built With AI</h2><p class="secsub">Small apps and systems I designed and built with AI tools. Open one and try it.</p></div>
+<div class="crafts few">
+<a class="craft ap" href="/case-studies/certibatch"><div class="craft-img"><img src="/images/certibatch/card.webp" alt="Certificate Studio with the AusIMM Tarkwa chapter's certificate designs" loading="lazy"></div><div class="craft-body"><span class="craft-tag">Built with AI</span><h3>Certificate Studio</h3><p>A spreadsheet and a design go in, and every attendee’s print-ready certificate comes out. Built for the AusIMM Tarkwa Student Chapter, which needed 500+ named certificates for its 11th Annual Conference.</p><div class="craft-tools"><span>Python</span><span>FastAPI</span><span>React</span></div><span class="craft-link">See how it works<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div></a>
+</div>
+<!-- CMS:END e-crafts -->
+</section>
 
-        <div class="timeline">
+<section id="sectors" class="sec">
+<!-- CMS:START e-sectors -->
+<div class="sechead"><p class="pillhead dark"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 13px; height: 16px; display: block; flex-shrink: 0; filter: brightness(0) invert(1);">Where it applies</p><h2 class="rvw">Find Your Sector</h2></div>
+<div class="sectors">
+<div class="ap sector"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2FB39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M14 4l6 6M4 20l9-9M15 3c3 0 6 3 6 6-2-1-4-1-6 1l-2-2c2-2 2-4 2-5z"/></svg><div><h3>Mining &amp; Exploration</h3><p>Production, grade, assay and supply data.</p></div></div>
+<div class="ap sector"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2FB39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5"/></svg><div><h3>Geotechnical Engineering</h3><p>Borehole logs, SPT results and lab tests.</p></div></div>
+<div class="ap sector"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2FB39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 2.7s7 7.3 7 12.3a7 7 0 1 1-14 0c0-5 7-12.3 7-12.3z"/></svg><div><h3>Water &amp; River Basins</h3><p>Streamflow, dams and water risk.</p></div></div>
+<div class="ap sector"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2FB39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M2 20h20M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg><div><h3>Construction Materials</h3><p>Material test results and quality records.</p></div></div>
+<div class="ap sector"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2FB39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 16-10 16M4 21c3-6 6-9 11-12"/></svg><div><h3>Environment</h3><p>Monitoring data, land cover and site impact.</p></div></div>
+<div class="ap sector"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2FB39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M3 21h18M5 21V7l6-4v18M19 21V11l-8-4"/></svg><div><h3>Public Works</h3><p>Infrastructure, permits and asset records.</p></div></div>
+</div>
+<!-- CMS:END e-sectors -->
+</section>
 
-          <div class="exp-row">
-            <div class="exp-main">
-              <h3 class="exp-role">National Service, Works Department</h3>
-              <div class="exp-org">Kumasi Metropolitan Assembly</div>
-            </div>
-            <div class="exp-date">2026 – Present</div>
-          </div>
+<section id="certs" class="sec">
+<!-- CMS:START e-certs -->
+<div class="sechead"><p class="pillhead"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 13px; height: 16px; display: block; flex-shrink: 0;">Certification</p><h2 class="rv">Certified By Google</h2></div>
+<article class="cert ap noimg"><div class="cert-body"><div class="cert-by"><span class="cert-logo"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 48 48"><path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg></span><span>Google · Coursera</span></div><h3>Google Data Analytics Professional Certificate</h3></div></article>
+<!-- CMS:END e-certs -->
+</section>
 
-          <div class="exp-row">
-            <div class="exp-main">
-              <h3 class="exp-role">GIS Intern (Mentorship Program)</h3>
-              <div class="exp-org">GeoKloud Consulting</div>
-            </div>
-            <div class="exp-date">2026</div>
-          </div>
-
-          <div class="exp-row">
-            <div class="exp-main">
-              <h3 class="exp-role">Creator</h3>
-              <div class="exp-org">Build With Gyasi (YouTube)</div>
-            </div>
-            <div class="exp-date">2026 – Present</div>
-          </div>
-
-          <div class="exp-row">
-            <div class="exp-main">
-              <h3 class="exp-role">Founder &amp; Creative Director</h3>
-              <div class="exp-org">Eon Designs</div>
-            </div>
-            <div class="exp-date">2020 – Present</div>
-          </div>
-
-          <div class="exp-row">
-            <div class="exp-main">
-              <h3 class="exp-role">Public Relations Officer</h3>
-              <div class="exp-org">Australasian Institute of Mining and Metallurgy (AusIMM) Tarkwa Student Chapter</div>
-            </div>
-            <div class="exp-date">2024 – 2026</div>
-          </div>
-
-          <div class="exp-row">
-            <div class="exp-main">
-              <h3 class="exp-role">Geotechnical Intern</h3>
-              <div class="exp-org">CSIR Building &amp; Road Research Institute</div>
-            </div>
-            <div class="exp-date">Summer 2024</div>
-          </div>
-
-          <div class="exp-row">
-            <div class="exp-main">
-              <h3 class="exp-role">Construction Materials Intern</h3>
-              <div class="exp-org">Fragilda Construction Company</div>
-            </div>
-            <div class="exp-date">Summer 2023</div>
-          </div>
-
-        </div>
-<!-- CMS:END e-experience -->
-      </div>
-    </section>
-
-
-    <!-- ============ JOURNAL ============ -->
-    <section class="sec" id="journal">
-      <div class="wrap">
-        <!-- CMS:START e-journal -->
-        <div class="sec-eyebrow reveal">Writing</div>
-        <h2 class="sec-title reveal" data-d="1">Journal</h2>
-        <p class="sec-sub reveal" data-d="2">Field notes on engineering, data, design, and the work in between.</p>
-
-        <div class="journal-grid">
-
-          <a class="journal-card reveal" href="journal/empowering-the-next-gen">
-            <div class="journal-visual">
-              <img src="/designs/Assets/NewJuaben1.webp" alt="Empowering the Next Gen" loading="lazy" />
-            </div>
-            <div class="journal-date"><span class="pin"></span> Dec 09, 2025</div>
-            <h3 class="journal-title">Empowering the Next Gen</h3>
-            <p class="journal-excerpt">Reflecting on my time at New Juaben SHS. The hunger for technology in Ghana is undeniable; our job is simply to provide the roadmap.</p>
-            <span class="journal-arrow">
-              Read article
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </span>
-          </a>
-
-        </div>
+<section id="journal" class="sec">
+<!-- CMS:START e-journal -->
+<div class="sechead"><p class="pillhead"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 13px; height: 16px; display: block; flex-shrink: 0;">Journal</p><h2 class="rv">Notes From The Work</h2><p class="secsub">Writing on data, design, and the work in between.</p></div>
+<div class="journal-grid few">
+<a class="jcard ap" href="/journal/empowering-the-next-gen"><div class="jimg"><img src="/designs/Assets/NewJuaben1.webp" alt="Empowering the Next Gen" loading="lazy"></div><div class="jbody"><span class="jdate">Dec 09, 2025</span><h3>Empowering the Next Gen</h3><p>Reflecting on my time at New Juaben SHS. The hunger for technology in Ghana is undeniable; our job is simply to provide the roadmap.</p><span class="jlink">Read article<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div></a>
+</div>
 <!-- CMS:END e-journal -->
-      </div>
-    </section>
+</section>
 
-
-    <!-- ============ CONTACT ============ -->
-    <section class="sec" id="contact">
-      <div class="wrap">
-        <!-- CMS:START e-contact -->
-        <div class="contact-card reveal">
-          <h2>Let's talk.</h2>
-          <p>Whether it's a project, a collaboration, or a conversation about the work, my inbox is open.</p>
-          <div class="contact-links">
-            <a class="btn primary" href="mailto:gyasiedwin14@gmail.com">
-            Email
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-            <a class="btn ghost" href="https://www.linkedin.com/in/edwin-gyasi" target="_blank" rel="noopener">
-            LinkedIn
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-            <a class="btn ghost" href="/designs/" target="_blank" rel="noopener">
-            Eon Designs
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-          </div>
-        </div>
+<section id="contact">
+<!-- CMS:START e-contact -->
+<div class="stripes" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<div class="cta-in">
+<h2>Bring your data.<br>Get clear answers</h2>
+<p>Open to data analyst and GIS roles · Remote or on site · Replies within a day</p>
+<div class="cta-btns"><a class="pill" href="mailto:gyasiedwin14@gmail.com">Email me<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+</div>
 <!-- CMS:END e-contact -->
-      </div>
-    </section>
+</section>
+</main>
 
-
-    <footer>
-      <div class="wrap foot-inner">
-        <!-- CMS:START e-footer -->
-      <div class="foot-brand">Edwin Gyasi Owusu</div>
-      <div class="foot-note">© 2026 · Kumasi, Ghana</div>
-      <div class="foot-socials">
-          <a href="mailto:gyasiedwin14@gmail.com" aria-label="Email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/edwin-gyasi" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.78C.8 0 0 .77 0 1.73v20.55C0 23.23.8 24 1.78 24h20.44c.98 0 1.78-.77 1.78-1.72V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-          </a>
-          <a href="/designs/" target="_blank" rel="noopener" aria-label="Eon Designs">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </a>
-      </div>
+<footer>
+<!-- CMS:START e-footer -->
+<div class="foot-in">
+<a href="#top" class="foot-brand"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 29px; height: 34px; display: block; filter: brightness(0) invert(1); flex-shrink: 0"><span>Edwin Gyasi Owusu</span></a>
+<p class="foot-tag">Geoscience data,<br><span>made useful.</span></p>
+<div class="foot-cols">
+<div><span>Pages</span><a href="#top">Home</a><a href="#work">Projects</a><a href="#toolkit">Toolkit</a><a href="#services">What I do</a></div>
+<div><span>More</span><a href="#crafts">AI Crafts</a><a href="#certs">Certification</a><a href="#journal">Journal</a><a href="/designs/">Eon Designs</a></div>
+<div><span>Connect</span><a href="https://www.linkedin.com/in/edwin-gyasi" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/results?search_query=Build+With+Gyasi" target="_blank" rel="noopener">Build With Gyasi</a><a href="mailto:gyasiedwin14@gmail.com">Email</a></div>
+</div>
+<div class="foot-base"><span>© 2026 Edwin Gyasi Owusu</span></div>
+</div>
 <!-- CMS:END e-footer -->
-      </div>
-    </footer>
+</footer>
 
-  </main>
+<!-- CMS:START e-fab -->
+<div class="fab">
+<div class="fab-links" id="fab-links" hidden>
+<a class="fabi" href="https://www.youtube.com/results?search_query=Build+With+Gyasi" target="_blank" rel="noopener" aria-label="YouTube, Build With Gyasi" style="background: radial-gradient(circle at 35% 28%, #FF8A80, #FF1F1F 45%, #B80000); box-shadow: inset 0 -4px 8px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.45), 0 10px 20px -8px rgba(184,0,0,.6)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M9 7.5v9l8-4.5z"/></svg></a>
+<a class="fabi" href="https://www.linkedin.com/in/edwin-gyasi" target="_blank" rel="noopener" aria-label="LinkedIn" style="background: radial-gradient(circle at 35% 28%, #7FC0FF, #1A7FE0 45%, #0A4E9B); box-shadow: inset 0 -4px 8px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.45), 0 10px 20px -8px rgba(10,78,155,.6)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg></a>
+<a class="fabi" href="mailto:gyasiedwin14@gmail.com" aria-label="Email" style="background: radial-gradient(circle at 35% 28%, #A9D4FF, #4A90E2 50%, #2B62B0); box-shadow: inset 0 -4px 8px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.45), 0 10px 20px -8px rgba(43,98,176,.6)"><svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="1" width="24" height="18" rx="3" fill="#fff"/><path d="M2 3l11 8 11-8" fill="none" stroke="#4A90E2" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+</div>
+<span class="tip">Chat with me</span>
+<button type="button" class="fab-btn" aria-label="Open contact links" aria-expanded="false" aria-controls="fab-links" data-fab><svg class="fab-open" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M7 9h10M7 12.5h6" stroke="#14726C" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="fab-close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<!-- CMS:END e-fab -->
 
-  <script>
-    (function () {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* ---- 1. Wrap section titles for masked line-rise ---- */
-      if (!reduced) {
-        document.querySelectorAll('.sec-title, .contact-card h2').forEach(t => {
-          const inner = document.createElement('span');
-          inner.className = 'tw';
-          while (t.firstChild) inner.appendChild(t.firstChild);
-          t.appendChild(inner);
-        });
-      }
+  /* Phone menu */
+  var menu = document.getElementById('site-menu');
+  var opener = document.querySelector('[data-menu-open]');
+  function setMenu(open) {
+    if (!menu) return;
+    menu.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (opener) opener.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { var x = menu.querySelector('[data-menu-close]'); if (x) x.focus(); }
+    else if (opener) opener.focus();
+  }
+  if (opener) opener.addEventListener('click', function () { setMenu(true); });
+  if (menu) {
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('[data-menu-close]') || e.target.closest('a')) setMenu(false);
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu && !menu.hidden) setMenu(false);
+  });
 
-      /* ---- 2. Auto-stagger grid children ---- */
-      document.querySelectorAll('.projects-grid, .skills-blocks, .about-stats, .journal-grid').forEach(grid => {
-        Array.from(grid.children).forEach((child, i) => {
-          child.style.setProperty('--stagger', i);
-        });
+  /* Live Ghana clock in the menu */
+  var clock = document.querySelector('[data-clock]');
+  function tick() {
+    if (!clock) return;
+    try {
+      clock.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Accra' });
+    } catch (e) {}
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* Hero: the dot-matrix word cycles */
+  var dw = document.querySelector('.dw[data-words]');
+  if (dw && !reduce) {
+    var words = []; try { words = JSON.parse(dw.getAttribute('data-words')) || []; } catch (e) {}
+    var wi = 0;
+    if (words.length > 1) setInterval(function () {
+      wi = (wi + 1) % words.length;
+      dw.textContent = words[wi];
+      dw.classList.remove('swap'); void dw.offsetWidth; dw.classList.add('swap');
+    }, 2200);
+  }
+
+  /* Project showcase: scrolling through the pinned section picks the
+     project; tapping a dock icon jumps straight to it. */
+  var show = document.getElementById('work');
+  if (show) {
+    var pin = show.querySelector('.pinv');
+    var projs = [].slice.call(show.querySelectorAll('.proj'));
+    var tabs = [].slice.call(show.querySelectorAll('[data-tab]'));
+    var N = projs.length, cur = 0;
+    function colours(i) { return (projs[i].getAttribute('data-c') || '').split('|'); }
+    function apply(i) {
+      if (i === cur || !projs[i]) return;
+      projs[cur].hidden = true; projs[i].hidden = false;
+      var c = colours(i);
+      show.style.setProperty('--top', c[2]); show.style.setProperty('--bot', c[3]);
+      show.style.setProperty('--base', c[4]); show.style.setProperty('--dock', c[5]);
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-current', on ? 'true' : 'false');
+        t.style.background = on ? t.getAttribute('data-accent') : 'transparent';
+        var svg = t.querySelector('svg'); if (svg) svg.setAttribute('stroke', on ? '#fff' : '#2B302E');
       });
+      cur = i;
+    }
+    function range() {
+      var r = show.getBoundingClientRect();
+      var span = show.offsetHeight - pin.offsetHeight;
+      var top = parseFloat(getComputedStyle(pin).top) || 0;
+      return { r: r, span: span, top: top };
+    }
+    function sync() {
+      var p = range(); if (p.span <= 0 || !N) return;
+      var prog = Math.min(0.9999, Math.max(0, (p.top - p.r.top) / p.span));
+      apply(Math.floor(prog * N));
+    }
+    var raf = 0;
+    function onScroll() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; sync(); }); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        var p = range();
+        apply(i);
+        window.scrollTo({ top: window.scrollY + p.r.top - p.top + p.span * ((i + 0.5) / N), behavior: 'instant' });
+      });
+    });
+    sync();
+  }
 
-      /* ---- 3. Reveal observer (fade-up + blur, title masks, images) ---- */
-      const revealEls = document.querySelectorAll('.reveal, .project-card, .timeline');
-      if (!('IntersectionObserver' in window) || reduced) {
-        revealEls.forEach(el => el.classList.add('in'));
-      } else {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach(e => {
-            if (e.isIntersecting) {
-              e.target.classList.add('in');
-              io.unobserve(e.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
-        revealEls.forEach(el => io.observe(el));
-      }
-
-      /* ---- 4. Count-up stat numbers ---- */
-      const stats = document.querySelectorAll('.stat .n');
-      if (stats.length && 'IntersectionObserver' in window && !reduced) {
-        const cio = new IntersectionObserver((entries) => {
-          entries.forEach(e => {
-            if (!e.isIntersecting) return;
-            cio.unobserve(e.target);
-            const el = e.target;
-            /* Grab the leading integer, keep any suffix node (the gold +) */
-            const textNode = el.childNodes[0];
-            const target = parseInt(textNode.textContent, 10);
-            if (isNaN(target)) return;
-            const dur = 1100;
-            const start = performance.now();
-            const ease = t => 1 - Math.pow(1 - t, 3); /* easeOutCubic */
-            function tick(now) {
-              const p = Math.min((now - start) / dur, 1);
-              textNode.textContent = Math.round(ease(p) * target);
-              if (p < 1) requestAnimationFrame(tick);
-            }
-            requestAnimationFrame(tick);
-          });
-        }, { threshold: 0.6 });
-        stats.forEach(el => cio.observe(el));
-      }
-
-      /* ---- 5. Mobile menu ---- */
-      const menuBtn = document.querySelector('[data-menu-open]');
-      const menu = document.getElementById('site-menu');
-      if (menuBtn && menu) {
-        const setMenu = (open) => {
-          document.body.classList.toggle('menu-open', open);
-          menuBtn.setAttribute('aria-expanded', String(open));
-        };
-        menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-        const closeBtn = menu.querySelector('[data-menu-close]');
-        if (closeBtn) closeBtn.addEventListener('click', () => setMenu(false));
-        // Every link closes it. The targets are same-page anchors, so without
-        // this the overlay stays up and covers the section it just scrolled to.
-        menu.querySelectorAll('a[href^="#"]').forEach(a =>
-          a.addEventListener('click', () => setMenu(false))
-        );
-        document.addEventListener('keydown', e => {
-          if (e.key === 'Escape') setMenu(false);
-        });
-        // The dock is a desktop element and the overlay a phone one. Passing
-        // the breakpoint with the menu open would otherwise leave body
-        // overflow:hidden locked on with nothing visible to close.
-        const bp = window.matchMedia('(min-width: 900px)');
-        bp.addEventListener('change', e => { if (e.matches) setMenu(false); });
-      }
-
-      /* ---- 6. Local clock in the menu ---- */
-      // Ghana is UTC+0 year round with no daylight saving, so the offset is a
-      // constant and the time can be read straight off the UTC clock rather
-      // than depending on the visitor's own timezone.
-      const clock = document.querySelector('[data-clock]');
-      if (clock) {
-        const tick = () => {
-          const d = new Date();
-          clock.textContent =
-            String(d.getUTCHours()).padStart(2, '0') + ':' +
-            String(d.getUTCMinutes()).padStart(2, '0');
-        };
-        tick();
-        setInterval(tick, 30000);
-      }
-
-    })();
-  </script>
-
+  /* Floating chat button */
+  var fab = document.querySelector('.fab');
+  if (fab) {
+    var fbtn = fab.querySelector('[data-fab]');
+    var flinks = fab.querySelector('.fab-links');
+    fbtn.addEventListener('click', function () {
+      var open = !fab.classList.contains('open');
+      fab.classList.toggle('open', open);
+      flinks.hidden = !open;
+      fbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fbtn.setAttribute('aria-label', open ? 'Close contact links' : 'Open contact links');
+    });
+  }
+})();
+</script>
 </body>
 </html>

@@ -83,7 +83,7 @@ commits content there without rebuilding and Vercel rebuilds on deploy.
 ## 3. How content reaches the page
 
 ```
-content/engineering/*.json  ──►  build.js  ──►  index.html            (10 regions)
+content/engineering/*.json  ──►  build.js + build-home.js  ──►  index.html  (13 regions)
 content/engineering/journal/*.json ──► build.js ──► journal/<slug>.html
 content/engineering/case-studies/*.json ──► build.js ──► case-studies/<slug>.html
 content/designs/*.json      ──►  build.js  ──►  designs/index.html    (12 regions)
@@ -103,8 +103,13 @@ touched by the build. The build is idempotent: running it twice changes nothing.
 `admin/config.yml` defines the fields, `admin/index.html` carries the theme and
 the preview renderers. Collections:
 
-- **engineering** — 10 files: meta, nav, hero, about, projects, skills,
-  experience, journal (heading only), contact, footer
+- **engineering** — 12 files: meta, nav, hero, projects, skills (Toolkit),
+  services (What I do), crafts (AI Crafts), sectors, certs, journal (heading
+  only), contact (also the floating chat button and CV upload), footer. The
+  home page markup for all of them is in `build-home.js`; the animated
+  project pictures are in `build-figures.js`. Colours and icons are picked by
+  name from tables in `build-home.js`, so add a name there before offering it
+  in `admin/config.yml`.
 - **journal_posts** — a *folder* collection, one file per post in
   `content/engineering/journal/`
 - **case_studies** — a *folder* collection, one file per case study in

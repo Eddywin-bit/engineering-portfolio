@@ -31,15 +31,25 @@ sign in with GitHub. You will see three groups in the sidebar.
 | Entry | What it controls |
 |---|---|
 | 1. Page Title & SEO | Browser tab title, and the description Google shows |
-| 2. Navigation Bar | Your name, the menu links, the Contact button, your location |
-| 3. Hero | Your name, portrait photo, the two labels beside it, the tagline, the buttons |
-| 4. About | The heading, the paragraphs, the four statistics |
-| 5. Projects & Case Studies | The project cards |
-| 6. Skills & Certifications | Skill blocks and badges |
-| 7. Experience | Your roles: title, organisation, dates |
-| 8. Journal Section | Only the heading above the articles |
-| 9. Contact | Email, LinkedIn, CV link, the Eon Designs link |
-| 10. Footer | Footer text and social links |
+| 2. Navigation & Menu | Your name, the menu links, the dock button, the LinkedIn link in the phone menu |
+| 3. Hero | Your photo, the label under it, the headline and its changing words, the sentence under it |
+| 4. Projects | The scrolling project cards. Each has a colour, a dock icon, a picture, and a Status tag |
+| 5. Toolkit | The stacked skill cards. The Visual Design card links to Eon Designs |
+| 6. What I Do | The cards that slide sideways |
+| 7. AI Crafts | Apps you built with AI, for people to open and try |
+| 8. Sectors | The dark "Find Your Sector" list |
+| 9. Certification | Your certificates, with an optional picture of each |
+| 10. Journal Section | Only the heading above the articles |
+| 11. Contact & Chat Button | The big contact band, the CV upload, and the round chat button's links |
+| 12. Footer | The footer text and link columns |
+
+**Status tags on projects.** Every project card can show a small tag such as
+"Concept", "In progress" or "Sample figures". Keep it there while a project is
+not finished or its picture shows example numbers, and clear it once it is
+real. Recruiters read the site, so the tag keeps it honest.
+
+**Adding your own project.** In 4. Projects, choose "Add project", set
+Picture to "My own image" and upload a landscape screenshot under 1 MB.
 
 ### Journal Posts
 
@@ -163,21 +173,11 @@ So before you upload, pick one:
 
 Once you have decided, the upload itself is no longer a code job.
 
-The CV appears in three places: the **Resume** button in the hero, the **CV**
-button in Contact, and the **Download CV** pill beside Experience. All three are
-currently empty and therefore hidden. To bring them back:
+The CV button sits in the contact band near the bottom of the home page,
+beside "Email me". It is hidden until you upload a file:
 
-1. **Contact → Buttons → CV → Or upload a file.** Upload your PDF. This lights
-   up the Contact button and the Experience pill together, because the pill
-   reads its file from here.
-2. **Hero → Buttons → Resume → Or upload a file.** Pick the same PDF from the
-   media library. It is already uploaded from step 1, so you are choosing it,
-   not uploading it twice.
-
-Every button on those two entries has both a **Link** field and an **Or upload
-a file** field. Use one or the other, not both. A button with neither is simply
-not shown on the site, so it can sit in the panel waiting for the file without
-anyone seeing a dead button.
+1. **11. Contact & Chat Button → CV File.** Upload your PDF and click Publish.
+2. To hide it again, clear the field and Publish.
 
 ### Change your photo
 Hero → Portrait Photo. Upload an upright picture, roughly 3 wide by 4 tall.
@@ -296,7 +296,9 @@ what carries your Google ranking across.
 ## 8. When something goes wrong
 
 **The site looks broken after a change.**
-Every version is saved. In GitHub, open the repository, click **Commits**, find
+To go back to the site exactly as it was before the December 2026 redesign,
+ask Copilot: "revert main to the tag pre-redesign and push". Otherwise, every
+version is saved. In GitHub, open the repository, click **Commits**, find
 the last one that was fine, and revert the ones after it. Or ask Copilot: "revert
 the last commit and push". The site returns to its previous state in about a
 minute.

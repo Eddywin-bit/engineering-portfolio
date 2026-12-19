@@ -51,7 +51,9 @@ What is actually deployed:
 - HTML / CSS / vanilla JavaScript, no framework, no build step beyond `build.js`
 - `build.js` needs only Node's `fs` and `path`; the repo root has no dependencies
 - Tailwind via CDN on `/designs/` only; the engineering site is hand-written CSS
-- Clash Display, self-hosted at `fonts/clash-display-var.woff2`
+- Home page: Inter Tight, Inter and Doto from Google Fonts (since 2026-12-19).
+  Journal and case study pages still use Clash Display, self-hosted at
+  `fonts/clash-display-var.woff2`
 - Vercel hosting, auto-deploys from `main`, build command `node build.js`
 
 Planned for EON v2 and therefore **not present in this repository**: Cloudinary,
@@ -136,7 +138,7 @@ build command in `vercel.json`), which renders that JSON into marked regions of
 the HTML. Content ends up in the static HTML, so SEO and link previews stay correct.
 
 ```
-/content/engineering/*.json ──► build.js ──► index.html          (9 regions)
+/content/engineering/*.json ──► build.js ──► index.html          (13 regions, via build-home.js)
 /content/designs/*.json     ──► build.js ──► designs/index.html  (12 regions)
                                           └► designs/js/data.js  (regenerated)
 ```
@@ -152,10 +154,11 @@ The build is idempotent, and it fails loudly if a marker goes missing.
 | **Engineering Site** | `content/engineering/` | `index.html` |
 | **Eon Designs Site** | `content/designs/` | `designs/index.html` + `designs/js/data.js` |
 
-Engineering entries: Page Title & SEO, Navigation, Hero, About, Projects &
-Case Studies, Skills & Certifications, Experience, Contact, Footer, plus two
-folder collections, Journal Posts and Case Studies, which each generate a real
-page per entry.
+Engineering entries (since the 2026-12-19 redesign): Page Title & SEO,
+Navigation & Menu, Hero, Projects (scrolling showcase), Toolkit, What I Do,
+AI Crafts, Sectors, Certification, Journal Section, Contact & Chat Button,
+Footer, plus two folder collections, Journal Posts and Case Studies, which
+each generate a real page per entry.
 
 Eon Designs entries: Page Title/SEO/Logo, Navigation, Hero, Selected Works,
 The Vault, About, Journal, Contact & Footer.
@@ -1539,3 +1542,56 @@ Outside the repo, and only the owner can do these:
   The Eon strip label "Visit edwingyasi.me" was wrong for a /designs/ link and
   is now "Visit the studio". Data projects (critical minerals, Rivers of Life
   StoryMap) are to be added as cards once they have a link and a cover image.
+
+- 2026-12-19: **The home page is the costoma.io-style redesign now, live on
+  main.** Built from the Claude Design mockup as plain HTML/CSS/JS, owner's
+  request ("push this to main... Decap should be updated as well so I can make
+  edits anytime"). `main` before this change is tagged **`pre-redesign`**, so
+  the whole thing reverts with `git revert` of the merge, or by redeploying
+  that commit in Vercel.
+
+  Structure:
+
+  - `index.html` is hand-written CSS + one script, with 13 CMS regions:
+    e-head, e-nav, e-hero, e-projects, e-skills, e-services, e-crafts,
+    e-sectors, e-certs, e-journal, e-contact, e-footer, e-fab.
+  - `build-home.js` renders every region except e-head from
+    `content/engineering/*.json`. Colours, icons and pictures are chosen **by
+    name** from tables in that file (SHOW, TOOL, ICONS), so the panel offers
+    select lists and nobody types markup or hex codes. Unknown names fall back
+    to a default rather than throwing, because a thrown error fails the whole
+    deploy.
+  - `build-figures.js` holds the five animated project pictures (gold,
+    minerals, river, spt, bike), each a three-scene CSS loop. A project can
+    instead pick "My own image" and upload one.
+  - `about.json` and `experience.json` are **deleted**; the design has no such
+    sections. New files: services, crafts (AI Crafts), sectors, certs.
+
+  Decisions worth keeping:
+
+  - **Every project card has a Status tag** ("Concept", "In progress",
+    "Sample figures"). The gold dashboard is a made-up project and every
+    picture shows sample numbers; the owner is job hunting, and the site is
+    public. Clear the tag only when the project and its numbers are real.
+  - **Certificate Studio moved out of Projects into AI Crafts**, a new section
+    for apps he built with AI tools, at his request. Same disclosure spirit as
+    the 2026-08-06 entry: the section title says it was built with AI.
+  - **Visual Design toolkit card links to `/designs/`**, replacing the old Eon
+    strip, plus an Eon Designs link in the footer. The owner wants the design
+    studio reachable from the data portfolio.
+  - **The showcase is pinned**: `#work` is `--n` x 300px taller than the
+    viewport, and the script maps scroll progress to a project. Dock taps jump
+    with `behavior: 'instant'`, because smooth scrolling runs through every
+    project in between. `--n` and the first colours come from a `<style>` the
+    region emits, since the `<section>` tag sits outside the region.
+  - **Headings must not carry counts**: the mockup said "Six Ways In"; it is
+    "Every Angle" here, per the hard rule above.
+  - **The CV button survives** as `cv_file` in Contact (a file widget). Empty
+    means no button. The hint warns the repo is public.
+  - Location was removed from the menu, footer and meta at the owner's request.
+  - Admin previews for the engineering sections are a **content outline**
+    (`Outline()` in admin/index.html), not a replica: the live sections are
+    scroll-pinned and animated, which a preview pane cannot reproduce. Hero
+    has its own small renderer. Verified against `npx decap-server`: all 12
+    entries open and preview with no errors.
+
