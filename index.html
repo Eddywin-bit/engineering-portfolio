@@ -180,10 +180,10 @@ h1,h2,h3{font-family:'Inter Tight',sans-serif}
 #crafts{background:radial-gradient(50% 40% at 80% 0%,#EEF2FB,transparent),#fff}
 .crafts{max-width:1000px;margin:48px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
 .crafts.few{grid-template-columns:repeat(auto-fit,minmax(280px,440px));justify-content:center}
-.craft{display:flex;flex-direction:column;background:#F4FAF7;border:1px solid #E1EEE9;border-radius:32px;overflow:hidden;text-decoration:none;color:#0E1513;transition:transform .3s,box-shadow .3s}
-a.craft:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(14,21,19,.4);color:#0E1513}
-.craft-img{aspect-ratio:16/10;background:#E6F3EE;overflow:hidden}.craft-img img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
-.craft-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.craft{display:flex;flex-direction:column;background:#F4FAF7;border:1px solid #E1EEE9;border-radius:28px;padding:12px;overflow:hidden;text-decoration:none;color:#0E1513;transition:border-color .25s,background .25s}
+a.craft:hover{border-color:#BFDCD2;background:#EEF7F3;color:#0E1513}
+.craft-img{aspect-ratio:16/10;background:#E6F3EE;overflow:hidden;border-radius:18px;border:1px solid #E6EFEB}.craft-img img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+.craft-body{padding:16px 10px 8px;display:flex;flex-direction:column;gap:8px}
 .craft-tag{align-self:flex-start;font-size:12.5px;font-weight:500;background:#DCEEE8;color:#0F5A55;padding:5px 11px;border-radius:999px}
 .craft h3{margin:4px 0 0;font-size:21px;font-weight:700;letter-spacing:-.03em}.craft p{margin:0;font-size:15px;line-height:1.55;color:#5A6864}
 .craft-tools{display:flex;flex-wrap:wrap;gap:6px}.craft-tools span{font-size:12.5px;border:1px solid #CFE3DC;border-radius:999px;padding:4px 10px;color:#45524E}
@@ -197,15 +197,18 @@ a.craft:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(14,21
 
 /* ---- certification ---- */
 #certs{background:radial-gradient(50% 40% at 50% 0%,#E6F4EE,transparent),#fff}
-.cert{max-width:1040px;margin:60px auto 0;background:#F4FAF7;border:1px solid #E1EEE9;border-radius:40px;padding:28px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
-.cert+.cert{margin-top:24px}
-.cert-img{flex:1 1 420px;min-width:0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -28px rgba(14,21,19,.35)}.cert-img img{display:block;width:100%;height:auto}
-.cert-body{flex:1 1 320px;min-width:0;padding:8px 12px}
-.cert.noimg .cert-body{text-align:center}.cert.noimg .cert-by{justify-content:center}
-.cert-by{display:flex;align-items:center;gap:12px;font-size:15px;color:#45524E}
-.cert-logo{width:48px;height:48px;border-radius:13px;background:#fff;box-shadow:0 6px 16px -10px rgba(0,0,0,.35);display:grid;place-items:center}
-.cert h3{margin:18px 0 0;font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
-.cert-link{margin-top:18px;display:inline-flex;align-items:center;gap:6px;color:#14726C;font-weight:500}
+.certs{max-width:1100px;margin:60px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.certs.one{max-width:620px;grid-template-columns:1fr}
+.certs.two{max-width:960px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cert{display:flex;flex-direction:column;background:#F4FAF7;border:1px solid #E1EEE9;border-radius:28px;padding:12px;margin:0}
+.cert-img{border-radius:18px;overflow:hidden;background:#fff;border:1px solid #E6EFEB;aspect-ratio:1076/829}
+.cert-img img{display:block;width:100%;height:100%;object-fit:contain}
+.cert-img.empty{display:grid;place-items:center}.cert-img.empty svg{width:56px;height:56px;opacity:.5}
+.cert-body{padding:16px 10px 8px}
+.cert-by{display:flex;align-items:center;gap:10px;font-size:14px;color:#45524E}
+.cert-logo{width:34px;height:34px;border-radius:10px;background:#fff;box-shadow:0 4px 12px -8px rgba(0,0,0,.35);display:grid;place-items:center}.cert-logo svg{width:19px;height:19px}
+.cert h3{margin:12px 0 0;font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.cert-link{margin-top:12px;display:inline-flex;align-items:center;gap:6px;color:#14726C;font-weight:500;font-size:14px}
 
 /* ---- journal ---- */
 #journal{background:#fff;padding-top:40px}
@@ -355,10 +358,10 @@ section[id]{scroll-margin-top:0}
 .tkstack{margin-top:40px;gap:22px}
 .tk{padding:14px 14px 20px;border-radius:22px}.ill{height:150px}.floatchip{display:none}.sheet{font-size:10px}.sheet-h span,.sheet-r span{padding:6px 8px}.tk h3{font-size:17px;line-height:1;margin-top:16px;letter-spacing:-.02em}.tk p{font-size:10.8px;line-height:1.54;margin-top:8px}.tklink{font-size:12px;margin-top:10px}
 .sectors{margin-top:36px;gap:0}.sector{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}.sector h3{font-size:14.4px;font-weight:600;letter-spacing:-.025em}.sector p{font-size:10.8px;line-height:1.63;margin-top:3px}.sector svg{width:24px;height:24px}
-.cert{padding:16px;border-radius:26px;gap:16px;margin-top:36px}.cert h3{font-size:19px;margin-top:14px}.cert-by{font-size:13px}.cert-logo{width:36px;height:36px;border-radius:10px}.cert-logo svg{width:20px;height:20px}
+.certs{margin-top:36px;gap:16px}.cert{padding:10px;border-radius:24px}.cert-img{border-radius:16px}.cert-body{padding:14px 8px 6px}.cert h3{font-size:17px;margin-top:10px}.cert-by{font-size:12.5px}.cert-logo{width:30px;height:30px;border-radius:9px}.cert-logo svg{width:17px;height:17px}
 .crafts,.journal-grid{margin-top:40px;gap:18px}
 .craft,.jcard{border-radius:24px}
-.craft-body,.jbody{padding:18px 18px 20px}
+.craft{padding:10px}.craft-img{border-radius:16px}.craft-body{padding:14px 8px 6px}.jbody{padding:18px 18px 20px}
 .craft h3,.jcard h3{font-size:19px;letter-spacing:-.02em}.craft p,.jcard p{font-size:13px;line-height:1.5}.craft-tag,.jdate,.craft-tools span{font-size:11px}.craft-link,.jlink{font-size:13px}
 #contact{padding:72px 36px 58px}
 .cta-in h2{font-size:32.4px;line-height:1.1;letter-spacing:-.025em}.cta-in p{font-size:12.6px;margin-top:16px}.cta-btns{margin-top:26px}.pill{height:43px;padding:0 25px;font-size:12.6px}
@@ -631,7 +634,9 @@ html{scroll-behavior:auto}
 <section id="certs" class="sec">
 <!-- CMS:START e-certs -->
 <div class="sechead"><p class="pillhead"><img src="/images/logo-mark.png" alt="" aria-hidden="true" style="width: 13px; height: 16px; display: block; flex-shrink: 0;">Certification</p><h2 class="rv">Certified By Google</h2></div>
-<article class="cert ap noimg"><div class="cert-body"><div class="cert-by"><span class="cert-logo"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 48 48"><path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg></span><span>Google · Coursera</span></div><h3>Google Data Analytics Professional Certificate</h3></div></article>
+<div class="certs one">
+<article class="cert ap"><div class="cert-img"><img src="/images/certs/google-data-analytics.webp" alt="Google Data Analytics Professional Certificate awarded to Edwin Gyasi Owusu, Coursera, 6 August 2026" loading="lazy"></div><div class="cert-body"><div class="cert-by"><span class="cert-logo"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 48 48"><path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg></span><span>Google · Coursera</span></div><h3>Google Data Analytics Professional Certificate</h3></div></article>
+</div>
 <!-- CMS:END e-certs -->
 </section>
 

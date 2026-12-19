@@ -1641,3 +1641,18 @@ Outside the repo, and only the owner can do these:
   - Dock buttons are 43px tap targets. AI Crafts moved before Journal, and the
     nav and footer lists follow the page order.
 
+- 2026-12-19: **Certification is a grid now, and AI Crafts cards are flat.**
+  Owner: "I'd add others so work on the size and scaling". `certs()` emits a
+  `.certs` grid of equal cards with the certificate image on top; one card is
+  centred at 620px max, two at 960px, three or more fill
+  `repeat(auto-fill,minmax(300px,1fr))`. A card with no image shows a faint
+  Google mark in the same frame so mixed rows stay aligned.
+
+  The Google Data Analytics certificate is his own screenshot, cropped (a 1px
+  black line at the top), upscaled 2x with Lanczos and unsharp-masked, saved
+  as `images/certs/google-data-analytics.webp` (2152x1658, 248 KB). Its
+  Coursera verify link stays off the page at his earlier request.
+
+  AI Crafts cards lost the lift-and-shadow hover; they are inset-image cards
+  like the certificate cards, with only a border/background change on hover.
+

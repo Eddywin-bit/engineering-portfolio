@@ -333,14 +333,19 @@ function sectors(s) {
 const GOOGLE = `<svg aria-hidden="true" width="26" height="26" viewBox="0 0 48 48"><path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg>`;
 
 function certs(s) {
-  const cards = list(s.items)
-    .filter((c) => str(c.title))
+  // A grid of equal cards, certificate picture on top, so adding more
+  // certificates in the panel just fills the next slot. One or two cards are
+  // centred and capped in width rather than stretched across the page.
+  const items = list(s.items).filter((c) => typeof c === 'object' && str(c.title));
+  const cards = items
     .map((c) => {
       const img = str(c.image);
       const href = safeUrl(c.href);
       return (
-        `<article class="cert ap${img ? '' : ' noimg'}">` +
-        (img ? `<div class="cert-img"><img src="${attr(img)}" alt="${attr(c.image_alt || c.title)}" loading="lazy"></div>` : '') +
+        `<article class="cert ap">` +
+        (img
+          ? `<div class="cert-img"><img src="${attr(img)}" alt="${attr(c.image_alt || c.title)}" loading="lazy"></div>`
+          : `<div class="cert-img empty" aria-hidden="true">${GOOGLE}</div>`) +
         `<div class="cert-body"><div class="cert-by">` +
         (c.logo === 'google' ? `<span class="cert-logo">${GOOGLE}</span>` : '') +
         `<span>${esc(c.issuer)}</span></div><h3>${esc(c.title)}</h3>` +
@@ -349,7 +354,10 @@ function certs(s) {
       );
     })
     .join('\n');
-  return `<div class="sechead">${pill(s.badge)}<h2 class="rv">${lines(s.title)}</h2></div>\n${cards}`;
+  return (
+    `<div class="sechead">${pill(s.badge)}<h2 class="rv">${lines(s.title)}</h2></div>\n` +
+    `<div class="certs${items.length === 1 ? ' one' : items.length === 2 ? ' two' : ''}">\n${cards}\n</div>`
+  );
 }
 
 function journal(j, posts) {
