@@ -27,7 +27,6 @@
   -->
   <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml" />
 
-  <link rel="preload" href="/fonts/clash-display-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1197,13 +1196,12 @@
          else. The preview iframe resolves /fonts/... against the site root,
          which is where the file actually is. */
       CMS.registerPreviewStyle([
-        "@font-face{font-family:'Clash Display';src:url('/fonts/clash-display-var.woff2') format('woff2');",
-        'font-weight:200 700;font-style:normal;font-display:swap}',
+        "@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap');",
         ':root{--bg:#FAFAF8;--bg-elev:#FFF;--bg-tint:#F3F1EB;--ink:#1C1C1C;--ink-soft:#3D3D3D;',
-        '--ink-mute:#666;--ink-faint:#A8A8A8;--emerald:#0F766E;--emerald-deep:#0A5952;',
-        '--emerald-tint:#E8F2F0;--gold:#C89B3C;--gold-deep:#A17F30;--gold-tint:#F7EFD9;',
+        '--ink-mute:#666;--ink-faint:#A8A8A8;--emerald:#14726C;--emerald-deep:#0B4A46;',
+        '--emerald-tint:#EAF4F2;--gold:#C89B3C;--gold-deep:#A17F30;--gold-tint:#F7EFD9;',
         '--line:rgba(28,28,28,.10);--line-soft:rgba(28,28,28,.06);--radius:16px;--radius-sm:10px;',
-        "--fh:'Clash Display',system-ui,sans-serif;--fb:'Clash Display',system-ui,sans-serif}",
+        "--fh:'Inter Tight',system-ui,sans-serif;--fb:'Inter Tight',system-ui,sans-serif}",
 
         '*{box-sizing:border-box}',
         'body{background:var(--bg);color:var(--ink);font-family:var(--fb);margin:0;',

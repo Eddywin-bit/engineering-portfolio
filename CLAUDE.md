@@ -1851,3 +1851,29 @@ Outside the repo, and only the owner can do these:
   40ms after Back, browser Back and a direct `/#crafts` load at 390 and 1440:
   constant from the first sample, no animation. Do not put
   `scroll-behavior:smooth` back on `html`.
+
+- 2026-12-19: **QA pass with three independent agents** (phone, desktop,
+  build/links/CMS). No blockers; back navigation confirmed instant. Fixed:
+  - Geotechnical case study: removed its three Unsplash stock photos (one was a
+    hotel bedroom). It has no hero now, which the template handles; it shares
+    `og-card.jpg`. Title spelling matched to the home card ("Characterisation").
+    Add real photos from the internship if any exist; never stock.
+  - `/designs/` lost `class="scroll-smooth"` on `<html>` for the same Back
+    reason as the main site; its menu still scrolls smoothly via
+    `scrollToSection()` in app.js.
+  - Three missing `yt-thumb-1..3.webp` dropped from the YouTube work's gallery
+    in `content/designs/works.json`; only `yt-thumb-main.webp` exists.
+  - Pinned sections (`.show`/`.pinv`, `#services`/`.hzpin`) are a full `100vh`
+    on desktop instead of capped at 900/860px, which left a strip of the next
+    section showing at 1920x1080.
+  - Land-cover credit line is 10px on desktop (`.tk .lcc-src`); it had picked
+    up the 18px `.tk p` body rule.
+  - Keyboard focus inside a buried toolkit card scrolls that card to the top of
+    the pile (`focusin` handler in the stack script); at 1024 the "Visit Eon
+    Designs" link was focusable but covered.
+  - Feature images on case studies cap at `100vh - header - 3.5rem` so the
+    whole Ghana map and its caption fit on a laptop screen.
+  - `.clink` and `.tklink` underline on hover; `.secsub` uses
+    `text-wrap:balance` so a subtitle does not end on one orphaned word.
+  - Admin preview uses Inter Tight and the teal palette, and no longer
+    preloads the retired Clash Display file.
