@@ -1824,3 +1824,13 @@ Outside the repo, and only the owner can do these:
   real app screens (Map, Locate, Log) on the site's pale teal, rendered from an
   HTML page in headless Chrome like the share cards. Regenerate it the same way
   if the app screens change.
+
+- 2026-12-19: **The two AI Crafts case studies are short now.** Owner: "too
+  much content... keep it brief and simple". CertiBatch went from ~1,750 words
+  to ~310, GeoField from ~980 to ~230, and both titles are just the product
+  name. Kept: the try/source links, the problem, how it works, the three
+  screenshots, the one headline result (500 certificates, 6 s, 1 MB), and the
+  AI-assisted disclosure in both the Role cell and the body, per the
+  2026-08-06 rule. The long engineering write-ups (normalised coordinates,
+  PDF sizing, privacy design, basemap ranged downloads) are in git history if
+  wanted again. The home page cards were left exactly as they were.
