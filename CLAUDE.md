@@ -1780,3 +1780,21 @@ Outside the repo, and only the owner can do these:
   in Inter Tight 600, the hero line beneath with "clear decisions" in teal,
   and the domain under a hairline. Renamed again (from `og-home.jpg`) for the
   same cache reason as before. Keep it to the name; do not add pictures.
+
+- 2026-12-19: **Toolkit stack now piles into a single card, as on
+  costoma.io.** Measured there with Playwright at 390 and 1440: six `li`s, all
+  `position:sticky` at the same top (76px CSS, 68px rendered under their 0.9
+  zoom), inside one list, **all exactly the same height (231px)**, no scale,
+  fade or transform. Each card covers the last completely, the pile reads as
+  one card, and it leaves as one block when the list ends; scrolling up peels
+  them off in reverse. Our cards already used the same sticky mechanics, but
+  they were different heights (258 to 340px on phones, one 561 among 522s on
+  desktop), so a shorter card left the taller one's bottom showing beneath it
+  and the pile broke apart unevenly on exit.
+
+  Fix: a small scoped script sets `--tkh` on `.tkstack` to the tallest card's
+  height (re-measured on resize and after fonts load) and `.tk` takes it as
+  `min-height`; the picture area (`.tk>.ill`) grows to absorb the spare
+  height, so text stays at the bottom and there is no empty gap. Phone and
+  tablet cards pin at 78px, just under the 70px top bar. Do not add per-card
+  heights or transforms; equal height is what makes the pile read as one.
