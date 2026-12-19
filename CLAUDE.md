@@ -1611,3 +1611,33 @@ Outside the repo, and only the owner can do these:
   animation never runs. The case study back link goes to #crafts when an AI
   Crafts app links to that case study.
 
+- 2026-12-19: **Phone proportions now match costoma.io, measured, not eyeballed.**
+  Owner: "learn from costoma... small fonts and proportion sizes... theirs is
+  tight, mine is too open". Sizes were taken from the live site with
+  Playwright at 390x844, then checked by three independent agents.
+
+  The key discovery: **Costoma sets `html{zoom:0.9}`**, so every on-screen size
+  is 0.9 x its CSS. Copying its raw CSS numbers made everything ~11% too big.
+  Compare rendered sizes (getBoundingClientRect), never computed CSS, when
+  matching that site again.
+
+  - Phone values in index.html are the rendered ones: section h2 30.6px,
+    sectors/services h2 28.8, pills 10px x 25px tall, showcase title 25 and
+    body 14.5, toolkit card 17 / 10.8, sector 14.4 / 10.8 with dividers, CTA
+    32.4 with a 43px button, footer 13.5, hero paragraph 11.7. Desktop sizes
+    stay near Costoma's desktop, which is large; the reduction is phones only.
+  - Body type is Inter Tight with slight negative tracking, the closest open
+    match to Costoma's Helvetica Now. Weight 400 is loaded for it.
+  - The phone **top bar is 70px** (Costoma's height), their glass (blur 40,
+    saturate 1.9), and **slides away on scroll down** (`.away`), returning on
+    scroll up. That is why the showcase can use the whole screen.
+  - The showcase card is **one fixed size**: every `.proj` shares one grid
+    cell, hidden ones use `visibility:hidden` (still out of tab order and the
+    accessibility tree), the active one has `.on`, and animations restart when
+    `.on` is added. Text-to-picture gap is a constant 29px; the picture
+    absorbs spare height. `.pinv` clears the 70px bar (padding-top 84) so the
+    returning bar never covers the card, and the picture's minimum height is
+    `clamp(110px, 100svh - 488px, 288px)` so the card fits from 320x568 up.
+  - Dock buttons are 43px tap targets. AI Crafts moved before Journal, and the
+    nav and footer lists follow the page order.
+
