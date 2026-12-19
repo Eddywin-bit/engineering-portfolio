@@ -163,8 +163,11 @@ h1,h2,h3{font-family:'Inter Tight',sans-serif}
 .lcc-line::after{content:"";position:absolute;top:50%;left:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .lcc-y{position:absolute;top:10px;font:600 12px/1 'Inter Tight',sans-serif;color:#fff;background:rgba(14,21,19,.72);padding:5px 8px;border-radius:999px;pointer-events:none}
 .lcc-y.l{left:10px}.lcc-y.r{right:10px}
-.lcc-stat{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;font:500 12px/1 'Inter Tight',sans-serif;color:#0E1513;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px;pointer-events:none}
-.lcc-stat b{font-weight:700}.lcc-stat span{color:#6B7A76}
+.lcc-stat{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 20px);white-space:nowrap;font:500 12px/1 'Inter Tight',sans-serif;color:#0E1513;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px;pointer-events:none}
+.lcc-stat b{font-weight:700}.lcc-stat span{color:#6B7A76}.lcc-stat [data-lcc-name]{color:#0E1513;font-weight:600}.lcc-stat em{font-style:normal;color:#4C5A56}
+.lcc img{transition:opacity .45s ease}.lcc.swap img{opacity:0}
+.lcc-next{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#0E1513;font:600 11.5px/1 'Inter Tight',sans-serif;padding:6px 10px;min-height:28px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.lcc-next:hover{background:#fff;color:#14726C}
 .lcc-key{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:5px;font:500 11px/1 'Inter Tight',sans-serif;color:#0E1513;background:rgba(255,255,255,.9);padding:6px 9px;border-radius:999px;pointer-events:none}
 .lcc-key i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-left:4px}.lcc-key i:first-child{margin-left:0}
 .lcc-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
@@ -371,7 +374,7 @@ section[id]{scroll-margin-top:0}
 .hzwrap{margin-top:26px}
 .hzcard{width:250px;height:200px;padding:22px;border-radius:22px}.hzcard h3{font-size:19px;letter-spacing:-.02em}.hzcard p{font-size:13px;line-height:1.5}.hzc-top span{font-size:20px}
 .tkstack{margin-top:40px;gap:22px}
-.tk{padding:14px 14px 20px;border-radius:22px}.ill{height:150px}.lcc-key{display:none}.lcc-stat{font-size:11px;padding:5px 8px}.lcc-y{font-size:11px;top:8px}.lcc-src{font-size:9.5px;line-height:14px;white-space:normal;height:34px;display:flex;align-items:flex-end}.ill-live .lcc{bottom:38px}.ill-live{height:232px}.floatchip{display:none}.sheet{font-size:10px}.sheet-h span,.sheet-r span{padding:6px 8px}.tk h3{font-size:17px;line-height:1;margin-top:16px;letter-spacing:-.02em}.tk p{font-size:10.8px;line-height:1.54;margin-top:8px}.tklink{font-size:12px;margin-top:10px}
+.tk{padding:14px 14px 20px;border-radius:22px}.ill{height:150px}.lcc-key{display:none}.lcc-stat{font-size:10.5px;padding:5px 8px;gap:4px}.lcc-next{font-size:10.5px;padding:5px 9px;min-height:26px}.lcc-y{font-size:11px;top:8px}.lcc-src{font-size:9.5px;line-height:14px;white-space:normal;height:34px;display:flex;align-items:flex-end}.ill-live .lcc{bottom:38px}.ill-live{height:232px}.floatchip{display:none}.sheet{font-size:10px}.sheet-h span,.sheet-r span{padding:6px 8px}.tk h3{font-size:17px;line-height:1;margin-top:16px;letter-spacing:-.02em}.tk p{font-size:10.8px;line-height:1.54;margin-top:8px}.tklink{font-size:12px;margin-top:10px}
 .sectors{margin-top:36px;gap:0}.sector{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}.sector h3{font-size:14.4px;font-weight:600;letter-spacing:-.025em}.sector p{font-size:10.8px;line-height:1.63;margin-top:3px}.sector svg{width:24px;height:24px}
 .certs{margin-top:36px;gap:16px}.cert{padding:10px;border-radius:24px}.cert-img{border-radius:16px}.cert-body{padding:14px 8px 6px}.cert h3{font-size:17px;margin-top:10px}.cert-by{font-size:12.5px}.cert-logo{width:30px;height:30px;border-radius:9px}.cert-logo svg{width:17px;height:17px}
 .crafts,.journal-grid{margin-top:40px;gap:18px}
@@ -604,7 +607,7 @@ html{scroll-behavior:auto}
 <p>Interactive reports with DAX measures and drill-through, laid out so a manager gets the answer in five seconds and an analyst can still dig.</p>
 </article>
 <article class="stack tk" style="background: linear-gradient(160deg, #D6EFFB, #C2E7F8)">
-<div class="ill ill-live"><div class="lcc" data-lcc data-bbox="-203781,733546,-155781,760426" data-latest="2025"><img class="lcc-a" src="/images/landcover/kumasi-2017.webp" alt="Land cover around Kumasi in 2017, classified from Sentinel-2" width="1000" height="560" loading="lazy"><div class="lcc-b"><img src="/images/landcover/kumasi-2025.webp" alt="Land cover around Kumasi in 2025, classified from Sentinel-2" width="1000" height="560" loading="lazy" data-lcc-top></div><div class="lcc-line"></div><span class="lcc-y l">2017</span><span class="lcc-y r" data-lcc-year>2025</span><div class="lcc-stat">Built area <b data-lcc-sa>46%</b><span>→</span><b data-lcc-sb>60%</b></div><div class="lcc-key"><i style="background: #ED022A"></i>Built<i style="background: #358221"></i>Trees<i style="background: #EFCFA8"></i>Rangeland<i style="background: #FFDB5C"></i>Crops</div><input class="lcc-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare Kumasi land cover between 2017 and the latest year"></div><p class="lcc-src">Kumasi · Sentinel-2 10m land cover © Impact Observatory, Microsoft, Esri (CC BY 4.0)</p></div>
+<div class="ill ill-live"><div class="lcc" data-lcc="{&quot;palette&quot;:{&quot;1&quot;:&quot;#4C9BC0&quot;,&quot;2&quot;:&quot;#3F7F6E&quot;,&quot;4&quot;:&quot;#8DBFB3&quot;,&quot;5&quot;:&quot;#E6CF8B&quot;,&quot;7&quot;:&quot;#D9906F&quot;,&quot;8&quot;:&quot;#EADDC8&quot;,&quot;9&quot;:&quot;#FFFFFF&quot;,&quot;10&quot;:&quot;#DDE3E1&quot;,&quot;11&quot;:&quot;#BFCF9F&quot;},&quot;scenes&quot;:[{&quot;id&quot;:&quot;kumasi&quot;,&quot;name&quot;:&quot;Kumasi&quot;,&quot;bbox&quot;:&quot;-203781,733546,-155781,760426&quot;,&quot;cls&quot;:7,&quot;label&quot;:&quot;Built area&quot;,&quot;a&quot;:46,&quot;b&quot;:60},{&quot;id&quot;:&quot;accra&quot;,&quot;name&quot;:&quot;Accra&quot;,&quot;bbox&quot;:&quot;-60735,610944,-12735,637824&quot;,&quot;cls&quot;:7,&quot;label&quot;:&quot;Built area&quot;,&quot;a&quot;:56,&quot;b&quot;:68},{&quot;id&quot;:&quot;volta&quot;,&quot;name&quot;:&quot;Lake Volta&quot;,&quot;bbox&quot;:&quot;-9302,761015,42698,790135&quot;,&quot;cls&quot;:1,&quot;label&quot;:&quot;Water&quot;,&quot;a&quot;:39,&quot;b&quot;:44},{&quot;id&quot;:&quot;tarkwa&quot;,&quot;name&quot;:&quot;Tarkwa mining belt&quot;,&quot;bbox&quot;:&quot;-248205,586345,-208205,608745&quot;,&quot;cls&quot;:2,&quot;label&quot;:&quot;Tree cover&quot;,&quot;a&quot;:87,&quot;b&quot;:82},{&quot;id&quot;:&quot;atewa&quot;,&quot;name&quot;:&quot;Atewa forest&quot;,&quot;bbox&quot;:&quot;-80565,684811,-48565,702731&quot;,&quot;cls&quot;:2,&quot;label&quot;:&quot;Tree cover&quot;,&quot;a&quot;:94,&quot;b&quot;:88}]}" data-latest="2025"><img class="lcc-a" src="/images/landcover/kumasi-2017.webp" alt="Land cover, Kumasi, 2017, classified from Sentinel-2" width="1000" height="560" loading="lazy"><div class="lcc-b"><img src="/images/landcover/kumasi-2025.webp" alt="Land cover, Kumasi, 2025, classified from Sentinel-2" width="1000" height="560" loading="lazy" data-lcc-top></div><div class="lcc-line"></div><span class="lcc-y l">2017</span><span class="lcc-y r" data-lcc-year>2025</span><div class="lcc-stat"><span data-lcc-name>Kumasi</span><em data-lcc-label>Built area</em><b data-lcc-sa>46%</b><span>→</span><b data-lcc-sb>60%</b></div><div class="lcc-key"><i style="background: #D9906F"></i>Built<i style="background: #3F7F6E"></i>Trees<i style="background: #4C9BC0"></i>Water<i style="background: #BFCF9F"></i>Rangeland<i style="background: #E6CF8B"></i>Crops</div><input class="lcc-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare land cover between 2017 and the latest year"><button class="lcc-next" type="button" aria-label="Show another place">Next place<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></button></div><p class="lcc-src">Sentinel-2 10m land cover © Impact Observatory, Microsoft, Esri (CC BY 4.0)</p></div>
 <h3>GIS &amp; Remote Sensing</h3>
 <p>QGIS and ArcGIS for mapping, satellite imagery for land cover and change, and ArcGIS StoryMaps when a map has a story to tell.</p>
 </article>
@@ -864,17 +867,85 @@ html{scroll-behavior:auto}
     });
   }
 
-  /* Live land cover compare (GIS card). Drag to compare; drifts gently on its
-     own until touched. Asks the Esri service for its newest year and swaps it
-     in, so the card follows the data without a redeploy. */
+  /* Live land cover compare (GIS card). Real Sentinel-2 land cover for five
+     places, shown at random and rotated every few seconds until the visitor
+     touches it. Drag to compare 2017 with the newest year. Asks the Esri
+     service for its newest year; if it is newer than the baked images, the
+     raw class codes are fetched and recoloured here in the site palette. */
+  (function () {
   var lcc = document.querySelector('[data-lcc]');
   if (lcc) {
-    var range = lcc.querySelector('.lcc-range'), top = lcc.querySelector('[data-lcc-top]');
-    var touched = false, t0 = null, visible = false;
+    var cfg; try { cfg = JSON.parse(lcc.getAttribute('data-lcc')); } catch (e) { cfg = null; }
+    var range = lcc.querySelector('.lcc-range'), imgA = lcc.querySelector('.lcc-a'), imgB = lcc.querySelector('[data-lcc-top]');
+    var q = function (sel) { return lcc.querySelector(sel); };
+    var touched = false, t0 = null, visible = false, latest = +lcc.getAttribute('data-latest'), live = 0, liveCache = {};
     var setP = function (v) { lcc.style.setProperty('--p', v + '%'); };
-    range.addEventListener('input', function () { touched = true; setP(range.value); });
-    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { range.addEventListener(ev, function () { touched = true; }, { passive: true }); });
+    var stop = function () { touched = true; };
+    range.addEventListener('input', function () { stop(); setP(range.value); });
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { range.addEventListener(ev, stop, { passive: true }); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(lcc);
+    var SVC = 'https://ic.imagery1.arcgis.com/arcgis/rest/services/Sentinel2_10m_LandCover/ImageServer';
+    var lut = {};
+    if (cfg) Object.keys(cfg.palette).forEach(function (k) { var h = cfg.palette[k]; lut[k] = [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; });
+    /* Raw class PNG for one place and year -> recoloured data URL + share. */
+    var liveScene = function (sc, yr, done) {
+      var key = sc.id + yr; if (liveCache[key]) return done(liveCache[key]);
+      var t1 = Date.UTC(yr, 0, 1), t2 = Date.UTC(yr, 11, 31, 23, 59, 59);
+      var url = SVC + '/exportImage?bbox=' + sc.bbox + '&bboxSR=3857&imageSR=3857&size=1000,560&format=png&pixelType=U8&interpolation=RSP_NearestNeighbor&time=' + t1 + ',' + t2 +
+        '&renderingRule=' + encodeURIComponent('{"rasterFunction":"None"}') + '&f=image';
+      var im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = function () {
+        try {
+          var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+          var g = c.getContext('2d'); g.drawImage(im, 0, 0);
+          var id = g.getImageData(0, 0, c.width, c.height), d = id.data, n = 0, hit = 0;
+          for (var i = 0; i < d.length; i += 4) {
+            var v = d[i], col = lut[v] || [233, 239, 236];
+            if (v > 0 && v < 250 && v !== 10) { n++; if (v === sc.cls) hit++; }
+            d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+          }
+          g.putImageData(id, 0, 0);
+          if (n < 1000) return;
+          liveCache[key] = { src: c.toDataURL('image/png'), pct: Math.round(hit / n * 100) };
+          done(liveCache[key]);
+        } catch (e) {}
+      };
+      im.src = url;
+    };
+    var order = cfg ? cfg.scenes.map(function (_, i) { return i; }) : [];
+    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+    var cur = -1, pos = -1;
+    var show = function (idx) {
+      var sc = cfg.scenes[idx]; cur = idx;
+      var a = new Image(), b = new Image(), ready = 0;
+      var go = function () {
+        if (++ready < 2) return;
+        lcc.classList.add('swap');
+        setTimeout(function () {
+          imgA.src = a.src; imgB.src = b.src;
+          imgA.alt = 'Land cover, ' + sc.name + ', 2017, classified from Sentinel-2';
+          imgB.alt = 'Land cover, ' + sc.name + ', ' + (live || latest) + ', classified from Sentinel-2';
+          q('[data-lcc-name]').textContent = sc.name; q('[data-lcc-label]').textContent = sc.label;
+          q('[data-lcc-sa]').textContent = sc.a + '%'; q('[data-lcc-sb]').textContent = sc.b + '%';
+          q('[data-lcc-year]').textContent = latest;
+          lcc.classList.remove('swap');
+          if (live) liveScene(sc, live, function (r) {
+            if (cur !== idx) return;
+            imgB.src = r.src; q('[data-lcc-sb]').textContent = r.pct + '%'; q('[data-lcc-year]').textContent = live;
+            imgB.alt = 'Land cover, ' + sc.name + ', ' + live + ', classified from Sentinel-2';
+          });
+        }, 450);
+      };
+      a.onload = b.onload = go;
+      a.src = '/images/landcover/' + sc.id + '-2017.webp'; b.src = '/images/landcover/' + sc.id + '-' + latest + '.webp';
+    };
+    var next = function () { pos = (pos + 1) % order.length; show(order[pos]); };
+    if (cfg && order.length) {
+      /* Start on a random place, then rotate while it is on screen. */
+      pos = 0; if (order[0] !== 0) show(order[0]); else cur = 0;
+      q('.lcc-next').addEventListener('click', function () { stop(); next(); });
+      setInterval(function () { if (!touched && visible && !document.hidden && !reduce) next(); }, 8000);
+    }
     if (!reduce) {
       var drift = function (ts) {
         if (touched) return;
@@ -883,36 +954,20 @@ html{scroll-behavior:auto}
       };
       requestAnimationFrame(drift);
     }
-    var builtPct = function (img, out) {
-      try {
-        var w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
-        var g = c.getContext('2d'); g.drawImage(img, 0, 0);
-        var d = g.getImageData(0, 0, w, h).data, n = 0, b = 0;
-        for (var i = 0; i < d.length; i += 4) { if (d[i + 3] < 128) continue; n++; if (d[i] > 190 && d[i + 1] < 80 && d[i + 2] < 90) b++; }
-        if (n > 1000) out.textContent = Math.round(b / n * 100) + '%';
-      } catch (e) {}
-    };
-    var measure = function (img, sel) { var o = lcc.querySelector(sel); if (img.complete && img.naturalWidth) builtPct(img, o); else img.addEventListener('load', function () { builtPct(img, o); }, { once: true }); };
-    measure(lcc.querySelector('.lcc-a'), '[data-lcc-sa]');
-    measure(top, '[data-lcc-sb]');
-    var SVC = 'https://ic.imagery1.arcgis.com/arcgis/rest/services/Sentinel2_10m_LandCover/ImageServer';
-    if (window.fetch) fetch(SVC + '?f=json').then(function (r) { return r.json(); }).then(function (j) {
+    if (cfg && window.fetch) fetch(SVC + '?f=json').then(function (r) { return r.json(); }).then(function (j) {
       var end = j && j.timeInfo && j.timeInfo.timeExtent && j.timeInfo.timeExtent[1];
       var yr = end ? new Date(end).getUTCFullYear() : 0;
-      if (!(yr > +lcc.getAttribute('data-latest'))) return;
-      var t1 = Date.UTC(yr, 0, 1), t2 = Date.UTC(yr, 11, 31, 23, 59, 59);
-      var url = SVC + '/exportImage?bbox=' + lcc.getAttribute('data-bbox') + '&bboxSR=3857&imageSR=3857&size=1000,560&format=png&time=' + t1 + ',' + t2 +
-        '&renderingRule=' + encodeURIComponent('{"rasterFunction":"Cartographic Renderer for Visualization and Analysis"}') + '&f=image';
-      var img = new Image(); img.crossOrigin = 'anonymous';
-      img.onload = function () {
-        top.crossOrigin = 'anonymous'; top.src = url; top.alt = 'Land cover around Kumasi in ' + yr + ', classified from Sentinel-2';
-        lcc.querySelector('[data-lcc-year]').textContent = yr;
-        range.setAttribute('aria-label', 'Drag to compare Kumasi land cover between 2017 and ' + yr);
-        builtPct(img, lcc.querySelector('[data-lcc-sb]'));
-      };
-      img.src = url;
+      if (!(yr > latest)) return;
+      live = yr;
+      var sc = cfg.scenes[cur];
+      liveScene(sc, yr, function (r) {
+        if (cfg.scenes[cur] !== sc) return;
+        imgB.src = r.src; q('[data-lcc-sb]').textContent = r.pct + '%'; q('[data-lcc-year]').textContent = yr;
+        range.setAttribute('aria-label', 'Drag to compare land cover between 2017 and ' + yr);
+      });
     }).catch(function () {});
   }
+  })();
 })();
 </script>
 </body>

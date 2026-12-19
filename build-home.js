@@ -239,24 +239,26 @@ function toolArt(k, accent) {
       );
     }
     case 'gis':
-      /* Real data, not an illustration: Sentinel-2 10m land cover around
-         Kumasi from the Impact Observatory / Microsoft / Esri annual series.
-         The two images in /images/landcover/ are baked copies so the card
-         loads instantly; the page script then asks the service for its
-         newest year and swaps it in, so the card updates itself every time
-         Esri publishes a new year. Built-area figures are measured from the
-         images in the browser; the numbers here are the baked fallback. */
+      /* Real data, not an illustration: Sentinel-2 10m land cover from the
+         Impact Observatory / Microsoft / Esri annual series (CC BY 4.0),
+         for five places in Ghana. Raw class codes are recoloured in the site's
+         own muted palette (the service's stock red/green was too loud).
+         Baked 2017 and 2025 copies live in /images/landcover/; the page
+         script rotates through the places at random and, when the service
+         publishes a newer year, fetches its raw classes and recolours them
+         in the browser. Scene list, palette and baked figures: data-lcc. */
       return (
-        `<div class="lcc" data-lcc data-bbox="-203781,733546,-155781,760426" data-latest="2025">` +
-        `<img class="lcc-a" src="/images/landcover/kumasi-2017.webp" alt="Land cover around Kumasi in 2017, classified from Sentinel-2" width="1000" height="560" loading="lazy">` +
-        `<div class="lcc-b"><img src="/images/landcover/kumasi-2025.webp" alt="Land cover around Kumasi in 2025, classified from Sentinel-2" width="1000" height="560" loading="lazy" data-lcc-top></div>` +
+        `<div class="lcc" data-lcc="{&quot;palette&quot;:{&quot;1&quot;:&quot;#4C9BC0&quot;,&quot;2&quot;:&quot;#3F7F6E&quot;,&quot;4&quot;:&quot;#8DBFB3&quot;,&quot;5&quot;:&quot;#E6CF8B&quot;,&quot;7&quot;:&quot;#D9906F&quot;,&quot;8&quot;:&quot;#EADDC8&quot;,&quot;9&quot;:&quot;#FFFFFF&quot;,&quot;10&quot;:&quot;#DDE3E1&quot;,&quot;11&quot;:&quot;#BFCF9F&quot;},&quot;scenes&quot;:[{&quot;id&quot;:&quot;kumasi&quot;,&quot;name&quot;:&quot;Kumasi&quot;,&quot;bbox&quot;:&quot;-203781,733546,-155781,760426&quot;,&quot;cls&quot;:7,&quot;label&quot;:&quot;Built area&quot;,&quot;a&quot;:46,&quot;b&quot;:60},{&quot;id&quot;:&quot;accra&quot;,&quot;name&quot;:&quot;Accra&quot;,&quot;bbox&quot;:&quot;-60735,610944,-12735,637824&quot;,&quot;cls&quot;:7,&quot;label&quot;:&quot;Built area&quot;,&quot;a&quot;:56,&quot;b&quot;:68},{&quot;id&quot;:&quot;volta&quot;,&quot;name&quot;:&quot;Lake Volta&quot;,&quot;bbox&quot;:&quot;-9302,761015,42698,790135&quot;,&quot;cls&quot;:1,&quot;label&quot;:&quot;Water&quot;,&quot;a&quot;:39,&quot;b&quot;:44},{&quot;id&quot;:&quot;tarkwa&quot;,&quot;name&quot;:&quot;Tarkwa mining belt&quot;,&quot;bbox&quot;:&quot;-248205,586345,-208205,608745&quot;,&quot;cls&quot;:2,&quot;label&quot;:&quot;Tree cover&quot;,&quot;a&quot;:87,&quot;b&quot;:82},{&quot;id&quot;:&quot;atewa&quot;,&quot;name&quot;:&quot;Atewa forest&quot;,&quot;bbox&quot;:&quot;-80565,684811,-48565,702731&quot;,&quot;cls&quot;:2,&quot;label&quot;:&quot;Tree cover&quot;,&quot;a&quot;:94,&quot;b&quot;:88}]}" data-latest="2025">` +
+        `<img class="lcc-a" src="/images/landcover/kumasi-2017.webp" alt="Land cover, Kumasi, 2017, classified from Sentinel-2" width="1000" height="560" loading="lazy">` +
+        `<div class="lcc-b"><img src="/images/landcover/kumasi-2025.webp" alt="Land cover, Kumasi, 2025, classified from Sentinel-2" width="1000" height="560" loading="lazy" data-lcc-top></div>` +
         `<div class="lcc-line"></div>` +
         `<span class="lcc-y l">2017</span><span class="lcc-y r" data-lcc-year>2025</span>` +
-        `<div class="lcc-stat">Built area <b data-lcc-sa>46%</b><span>→</span><b data-lcc-sb>60%</b></div>` +
-        `<div class="lcc-key"><i style="background: #ED022A"></i>Built<i style="background: #358221"></i>Trees<i style="background: #EFCFA8"></i>Rangeland<i style="background: #FFDB5C"></i>Crops</div>` +
-        `<input class="lcc-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare Kumasi land cover between 2017 and the latest year">` +
+        `<div class="lcc-stat"><span data-lcc-name>Kumasi</span><em data-lcc-label>Built area</em><b data-lcc-sa>46%</b><span>→</span><b data-lcc-sb>60%</b></div>` +
+        `<div class="lcc-key"><i style="background: #D9906F"></i>Built<i style="background: #3F7F6E"></i>Trees<i style="background: #4C9BC0"></i>Water<i style="background: #BFCF9F"></i>Rangeland<i style="background: #E6CF8B"></i>Crops</div>` +
+        `<input class="lcc-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare land cover between 2017 and the latest year">` +
+        `<button class="lcc-next" type="button" aria-label="Show another place">Next place${ARROW(14)}</button>` +
         `</div>` +
-        `<p class="lcc-src">Kumasi · Sentinel-2 10m land cover © Impact Observatory, Microsoft, Esri (CC BY 4.0)</p>`
+        `<p class="lcc-src">Sentinel-2 10m land cover © Impact Observatory, Microsoft, Esri (CC BY 4.0)</p>`
       );
     case 'field': {
       const s = [['S1', '1.5 m', '8'], ['S2', '3.0 m', '14'], ['S3', '6.0 m', '23'], ['S4', '9.0 m', '37']];

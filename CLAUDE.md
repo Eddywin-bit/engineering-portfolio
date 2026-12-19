@@ -1721,3 +1721,32 @@ Outside the repo, and only the owner can do these:
   `toolArt('gis')` in build-home.js. The 2017 side is fixed; only the newest
   side moves. The card is the one toolkit `.ill` without `aria-hidden`,
   because it is interactive and its images carry real alt text.
+
+- 2026-12-19: **The land cover card rotates through five places and uses the
+  site's own palette.** Owner: the service's red/green "looks like Christmas
+  colours", and it should change between different data (water, vegetation).
+
+  Places and the class each one tracks: Kumasi and Accra (built area), Lake
+  Volta (water), Tarkwa mining belt and Atewa forest (tree cover). Bui was
+  tried and dropped: almost no change 2017 to 2025. A random place shows on
+  load, it moves on every 8s while on screen, and stops once touched. A
+  "Next place" button moves on by hand.
+
+  Colour comes from **raw class codes** (`rasterFunction: None`,
+  `pixelType=U8`, nearest neighbour), recoloured with one palette: built
+  #D9906F, trees #3F7F6E, water #4C9BC0, rangeland #BFCF9F, crops #E6CF8B,
+  flooded vegetation #8DBFB3, bare #EADDC8. The palette, scene bboxes and the
+  baked percentages are one JSON in the card's `data-lcc` attribute, written
+  by `toolArt('gis')`. Baked files: `images/landcover/<place>-2017.webp` and
+  `-2025.webp`, lossless. When the service reports a year newer than
+  `data-latest`, the script fetches that year's raw classes, recolours them on
+  a canvas and measures the share from the class codes directly.
+
+  Adding a place: fetch raw classes for 2017 and the latest year at
+  1000x560 over a bbox with a 0.56 aspect, recolour with the palette, save
+  lossless, add an entry to the scenes list. Shares exclude no-data and
+  clouds (class 10).
+
+  The script block is wrapped in its own function: an earlier `var show`
+  in it silently replaced a variable of the same name used by the page's
+  chrome script. Keep new page code scoped the same way.
